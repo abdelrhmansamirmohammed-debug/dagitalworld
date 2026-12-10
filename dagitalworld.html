@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العالم الرقمي | Digital World (DW) — قانون مور وطاقة الخوادم</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- الخطوط العربية والإنجليزية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Changa:wght@600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        display: ['Changa', 'Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        voidBlack: '#040108',
+                        abyssPurple: '#0c0418',
+                        cardPurple: '#160829',
+                        neonPurple: '#a855f7',
+                        electricFuchsia: '#d946ef',
+                        deepViolet: '#7c3aed',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-void: #040108;
+            --bg-abyss: #0c0418;
+            --bg-card: #160829;
+            --purple-neon: #a855f7;
+            --fuchsia-glow: #d946ef;
+            --violet-deep: #7c3aed;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: #f5ebff;
+            overflow-x: hidden;
+        }
+
+        /* ================= مؤثرات الخلفية المرعبة الفاخرة ================= */
+        .crt-scanlines {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.38) 50%),
+                        linear-gradient(90deg, rgba(168, 85, 247, 0.03), rgba(0, 0, 0, 0.02), rgba(217, 70, 239, 0.03));
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        .horror-vignette {
+            box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.96), inset 0 0 70px rgba(124, 58, 237, 0.42);
+            pointer-events: none;
+        }
+
+        @keyframes fogDrift {
+            0% { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.35; }
+            50% { transform: translate3d(4%, -3%, 0) scale(1.08); opacity: 0.6; }
+            100% { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.35; }
+        }
+        .creeping-fog {
+            background: radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.24), transparent 55%),
+                        radial-gradient(circle at 80% 70%, rgba(124, 58, 237, 0.32), transparent 60%),
+                        radial-gradient(circle at 50% 50%, rgba(217, 70, 239, 0.14), transparent 65%);
+            animation: fogDrift 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* ================= تأثيرات النصوص المتوهجة والمرعبة ================= */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 0 14px rgba(168, 85, 247, 0.85), 0 0 32px rgba(217, 70, 239, 0.5);
+            animation: textTremor 5s infinite;
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #d946ef;
+            animation: glitchAnim1 3s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: 2px 0 #7c3aed;
+            animation: glitchAnim2 2.4s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitchAnim1 {
+            0% { clip-path: inset(15% 0 70% 0); transform: translate(-2px, 1px); }
+            25% { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+            50% { clip-path: inset(35% 0 45% 0); transform: translate(-1px, 2px); }
+            75% { clip-path: inset(80% 0 5% 0); transform: translate(2px, 0); }
+            100% { clip-path: inset(25% 0 55% 0); transform: translate(-2px, -1px); }
+        }
+
+        @keyframes glitchAnim2 {
+            0% { clip-path: inset(65% 0 15% 0); transform: translate(2px, -1px); }
+            30% { clip-path: inset(10% 0 65% 0); transform: translate(-2px, 1px); }
+            60% { clip-path: inset(50% 0 25% 0); transform: translate(1px, -2px); }
+            100% { clip-path: inset(70% 0 10% 0); transform: translate(2px, 1px); }
+        }
+
+        @keyframes textTremor {
+            0%, 93%, 100% { transform: translate(0, 0) skew(0deg); }
+            94% { transform: translate(-2px, 1px) skew(-1.2deg); }
+            95% { transform: translate(2px, -1px) skew(1.2deg); }
+            96% { transform: translate(-1px, -1px) skew(0deg); }
+        }
+
+        @keyframes horrorFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 12px rgba(168, 85, 247, 0.9), 0 0 28px rgba(217, 70, 239, 0.6);
+            }
+            20%, 24%, 55% {
+                opacity: 0.5;
+                text-shadow: none;
+            }
+        }
+        .horror-flicker {
+            animation: horrorFlicker 5.5s infinite;
+        }
+
+        @keyframes float3D {
+            0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-4deg); }
+            50% { transform: translateY(-8px) rotateX(-4deg) rotateY(4deg); }
+        }
+        .dw-3d-badge {
+            transform-style: preserve-3d;
+            animation: float3D 4.5s ease-in-out infinite;
+            box-shadow: 0 0 35px rgba(168, 85, 247, 0.65), inset 0 0 18px rgba(217, 70, 239, 0.45);
+        }
+
+        /* ================= البطاقات والتوهج البنفسجي ================= */
+        .purple-glow {
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.28), inset 0 0 18px rgba(124, 58, 237, 0.32);
+        }
+
+        .card-abyss {
+            background: linear-gradient(145deg, rgba(22, 8, 41, 0.94), rgba(12, 4, 24, 0.97));
+            border: 1px solid rgba(168, 85, 247, 0.32);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-abyss:hover {
+            border-color: rgba(217, 70, 239, 0.72);
+            box-shadow: 0 12px 38px -5px rgba(168, 85, 247, 0.45);
+            transform: translateY(-3px);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #040108; }
+        ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d946ef; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-fuchsia-600 selection:text-white relative min-h-screen">
+
+    <!-- ================= طبقات الخلفية المتحركة (الشبكة الرقمية + البرق البنفسجي) ================= -->
+    <canvas id="digitalNetworkCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <canvas id="lightningCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <div id="lightningScreenFlash" class="fixed inset-0 bg-purple-400/0 pointer-events-none z-0 transition-opacity duration-150"></div>
+    <div class="fixed inset-0 creeping-fog z-0"></div>
+    <div class="fixed inset-0 crt-scanlines z-40"></div>
+    <div class="fixed inset-0 horror-vignette z-40"></div>
+
+    <!-- ================= 1. واجهة الدخول الترحيبية السينمائية ================= -->
+    <div id="welcomeOverlay" class="fixed inset-0 z-50 bg-[#040108] flex flex-col items-center justify-center p-4 sm:p-6 text-center transition-all duration-700 overflow-y-auto">
+        <div class="absolute inset-0 creeping-fog opacity-90"></div>
+        <div class="absolute inset-0 crt-scanlines"></div>
+
+        <div class="relative z-10 max-w-2xl w-full p-6 sm:p-10 rounded-3xl bg-[#0c0418]/95 border border-purple-500/60 purple-glow backdrop-blur-xl my-auto">
+            <!-- شارة (DW) -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#160829] border border-purple-500/50 text-purple-300 font-mono text-xs tracking-widest uppercase mb-5 horror-flicker">
+                <i class="fa-solid fa-bolt text-fuchsia-400"></i>
+                <span>DIGITAL WORLD • (DW) SYSTEM GATEWAY</span>
+            </div>
+
+            <!-- شعار (DW) ثلاثي الأبعاد المتوهج -->
+            <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-[#160829] via-[#240b42] to-[#0c0418] border-2 border-purple-400/80 flex items-center justify-center dw-3d-badge">
+                <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="dw3dGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#ffffff"/>
+                            <stop offset="45%" stop-color="#d946ef"/>
+                            <stop offset="100%" stop-color="#7c3aed"/>
+                        </linearGradient>
+                    </defs>
+                    <polygon points="40,4 74,22 74,58 40,76 6,58 6,22" stroke="url(#dw3dGrad)" stroke-width="3" fill="rgba(124,58,237,0.25)"/>
+                    <polygon points="40,12 66,26 66,54 40,68 14,54 14,26" stroke="#a855f7" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+                    <text x="40" y="48" text-anchor="middle" fill="url(#dw3dGrad)" font-family="JetBrains Mono, monospace" font-weight="900" font-size="26" letter-spacing="1">DW</text>
+                </svg>
+            </div>
+
+            <!-- العنوان الإنجليزي المطلوب -->
+            <h1 dir="ltr" class="font-mono text-2xl sm:text-4xl md:text-5xl font-black text-white mb-3 glitch-text" data-text="Welcome to (Digital World)">
+                Welcome to (Digital World)
+            </h1>
+
+            <p class="text-purple-200 text-base sm:text-xl font-display font-bold mb-4">
+                منصة العالم الرقمي (DW) — بحث قانون مور وطاقة الخوادم
+            </p>
+
+            <!-- بطاقة تعريفية للقائد Leader / Boss -->
+            <div class="p-4 rounded-2xl bg-[#160829]/90 border border-fuchsia-500/50 mb-4 shadow-[0_0_25px_rgba(217,70,239,0.25)]">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-fuchsia-950/90 border border-fuchsia-400/50 text-fuchsia-300 font-mono text-xs font-bold mb-1.5">
+                    <i class="fa-solid fa-crown text-amber-300"></i>
+                    <span>Leader / Boss</span>
+                </div>
+                <div class="text-xl sm:text-2xl font-black text-white">
+                    عبد الرحمن سمير محمد
+                </div>
+            </div>
+
+            <!-- البيانات المدرسية في واجهة الدخول -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] sm:text-xs text-purple-200 mb-6">
+                <div class="p-2.5 rounded-xl bg-black/60 border border-purple-800/60">
+                    <span class="text-purple-400 block text-[10px]">المحافظة</span>
+                    <strong>محافظة الدقهلية</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-black/60 border border-purple-800/60">
+                    <span class="text-purple-400 block text-[10px]">الإدارة</span>
+                    <strong>شرق المنصورة التعليمية</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-black/60 border border-purple-800/60">
+                    <span class="text-purple-400 block text-[10px]">المدرسة</span>
+                    <strong>محلة الدمنة الثانوية المشتركة</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-black/60 border border-purple-800/60">
+                    <span class="text-purple-400 block text-[10px]">الفصل</span>
+                    <strong>فصل 2/9</strong>
+                </div>
+            </div>
+
+            <!-- زر الدخول -->
+            <button id="enterPortalBtn" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#d946ef] hover:from-[#a855f7] hover:to-[#d946ef] text-white font-black text-base sm:text-lg border border-purple-300/60 shadow-[0_0_35px_rgba(168,85,247,0.7)] transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-3 mx-auto cursor-pointer">
+                <span>دخول إلى العالم الرقمي (DW)</span>
+                <i class="fa-solid fa-door-open text-white"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================= 2. قائمة البيانات الإدارية والتواصل في أول الصفحة (أعلى الهيدر) ================= -->
+    <div class="relative z-30 bg-gradient-to-r from-[#040108] via-[#160829] to-[#040108] border-b border-purple-700/60 shadow-[0_4px_25px_rgba(168,85,247,0.25)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 text-xs">
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c0418]/90 border border-purple-800/60">
+                    <i class="fa-solid fa-location-dot text-purple-400"></i>
+                    <div>
+                        <span class="text-purple-400 text-[10px] block">المحافظة</span>
+                        <strong class="text-white font-bold">محافظة الدقهلية</strong>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c0418]/90 border border-purple-800/60">
+                    <i class="fa-solid fa-building-columns text-purple-400"></i>
+                    <div>
+                        <span class="text-purple-400 text-[10px] block">الإدارة التعليمية</span>
+                        <strong class="text-white font-bold">إدارة شرق المنصورة التعليمية</strong>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c0418]/90 border border-purple-800/60">
+                    <i class="fa-solid fa-school text-purple-400"></i>
+                    <div>
+                        <span class="text-purple-400 text-[10px] block">المدرسة</span>
+                        <strong class="text-white font-bold">مدرسة محلة الدمنة الثانوية المشتركة</strong>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0c0418]/90 border border-purple-800/60">
+                    <i class="fa-solid fa-chalkboard-user text-purple-400"></i>
+                    <div>
+                        <span class="text-purple-400 text-[10px] block">الفصل الدراسي</span>
+                        <strong class="text-white font-bold">فصل 2/9</strong>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#160829] to-[#260b47] border border-fuchsia-500/60 shadow-[0_0_15px_rgba(217,70,239,0.2)]">
+                    <i class="fa-solid fa-crown text-amber-300"></i>
+                    <div>
+                        <span class="text-fuchsia-300 font-mono text-[10px] block font-bold">Leader / Boss</span>
+                        <strong class="text-white font-black">عبد الرحمن سمير محمد</strong>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-[#0c0418]/90 border border-purple-700/70">
+                    <a href="mailto:abdelrhmansamirmohammed@gmail.com" class="flex items-center gap-2 min-w-0 hover:text-fuchsia-300 transition-colors" title="مراسلة القائد عبر البريد الإلكتروني">
+                        <i class="fa-solid fa-envelope text-fuchsia-400 shrink-0"></i>
+                        <div class="min-w-0">
+                            <span class="text-purple-400 text-[10px] block">التواصل المباشر</span>
+                            <strong dir="ltr" class="text-purple-200 font-mono text-[10px] block truncate">abdelrhmansamirmohammed@gmail.com</strong>
+                        </div>
+                    </a>
+                    <button onclick="copyTopEmail(this)" class="shrink-0 px-2 py-1 rounded-lg bg-purple-900/70 hover:bg-purple-700 text-purple-200 text-[10px] font-bold border border-purple-500/50 cursor-pointer" title="نسخ البريد الإلكتروني">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= 3. الشريط العلوي والتنقل (Header & Navbar) ================= -->
+    <header class="sticky top-0 z-30 bg-[#040108]/92 backdrop-blur-xl border-b border-purple-800/70 shadow-[0_6px_30px_rgba(124,58,237,0.3)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+                
+                <!-- الشعار (DW) - العالم الرقمي -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group cursor-pointer">
+                    <div class="w-11 h-11 rounded-xl bg-[#160829] border border-purple-500/80 flex items-center justify-center shadow-[0_0_20px_rgba(168,85,247,0.5)] group-hover:border-fuchsia-400 transition-all">
+                        <span class="font-mono font-black text-lg text-transparent bg-clip-text bg-gradient-to-r from-white via-purple-300 to-fuchsia-400 tracking-tighter">DW</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-black text-base sm:text-xl text-white leading-none glitch-text" data-text="العالم الرقمي">
+                                العالم الرقمي
+                            </span>
+                            <span class="px-2 py-0.5 rounded bg-[#160829] border border-fuchsia-500/50 font-mono text-[10px] font-bold text-fuchsia-300">
+                                (DW)
+                            </span>
+                        </div>
+                        <div dir="ltr" class="font-mono text-[11px] text-purple-300/80 tracking-wider mt-1">
+                            Digital World • Moore's Law & Server Energy
+                        </div>
+                    </div>
+                </button>
+
+                <!-- زر إعادة فتح واجهة الدخول -->
+                <div class="flex items-center gap-2">
+                    <button onclick="triggerManualLightning()" class="px-3 py-1.5 rounded-xl bg-[#160829] hover:bg-purple-900/60 border border-purple-600/60 text-fuchsia-300 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer" title="إطلاق ومضة برق">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span class="hidden sm:inline">برق رقمي</span>
+                    </button>
+                    <button onclick="showWelcomeGate()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-900 to-[#160829] hover:from-purple-700 hover:to-fuchsia-900 border border-purple-500/60 text-purple-200 text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer" title="عرض واجهة الدخول الترحيبية">
+                        <i class="fa-solid fa-dungeon text-fuchsia-400"></i>
+                        <span>واجهة الدخول</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط التنقل بين جميع الصفحات -->
+            <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 pb-3 pt-1 text-xs sm:text-sm font-bold">
+                <button onclick="navigateTo('home')" data-page="home" class="nav-tab px-3 py-2 rounded-xl bg-purple-700 text-white border border-purple-400/60 shadow-[0_0_15px_rgba(168,85,247,0.45)] transition-all cursor-pointer">
+                    <i class="fa-solid fa-house ml-1"></i>الرئيسية
+                </button>
+                <button onclick="navigateTo('student1')" data-page="student1" class="nav-tab px-3 py-2 rounded-xl bg-[#0c0418] text-purple-200 hover:bg-purple-900/50 border border-fuchsia-600/60 transition-all cursor-pointer">
+                    <i class="fa-solid fa-crown text-amber-300 ml-1"></i>عبد الرحمن سمير محمد (Leader)
+                </button>
+                <button onclick="navigateTo('student2')" data-page="student2" class="nav-tab px-3 py-2 rounded-xl bg-[#0c0418] text-purple-300 hover:bg-purple-900/50 border border-purple-800/60 transition-all cursor-pointer">
+                    <i class="fa-solid fa-fire-flame-curved ml-1"></i>عبد المجيد محمد
+                </button>
+                <button onclick="navigateTo('student3')" data-page="student3" class="nav-tab px-3 py-2 rounded-xl bg-[#0c0418] text-purple-300 hover:bg-purple-900/50 border border-purple-800/60 transition-all cursor-pointer">
+                    <i class="fa-solid fa-cloud-bolt ml-1"></i>إسلام أحمد عبد الغفار
+                </button>
+                <button onclick="navigateTo('student4')" data-page="student4" class="nav-tab px-3 py-2 rounded-xl bg-[#0c0418] text-purple-300 hover:bg-purple-900/50 border border-purple-800/60 transition-all cursor-pointer">
+                    <i class="fa-solid fa-server ml-1"></i>عمر محمد السيد إسماعيل
+                </button>
+                <button onclick="navigateTo('student5')" data-page="student5" class="nav-tab px-3 py-2 rounded-xl bg-[#0c0418] text-purple-300 hover:bg-purple-900/50 border border-purple-800/60 transition-all cursor-pointer">
+                    <i class="fa-solid fa-brain ml-1"></i>أحمد إيهاب
+                </button>
+                <button onclick="navigateTo('interactive')" data-page="interactive" class="nav-tab px-3 py-2 rounded-xl bg-[#0c0418] text-cyan-300 hover:bg-purple-900/50 border border-purple-700/60 transition-all cursor-pointer">
+                    <i class="fa-solid fa-chart-line ml-1"></i>البيانات التفاعلية والمقارنات
+                </button>
+                <button onclick="navigateTo('sources')" data-page="sources" class="nav-tab px-3 py-2 rounded-xl bg-[#0c0418] text-fuchsia-300 hover:bg-purple-900/50 border border-fuchsia-700/60 transition-all cursor-pointer">
+                    <i class="fa-solid fa-book-bookmark ml-1"></i>المصادر والمراجع
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ================= المحتوى الرئيسي الديناميكي ================= -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+        
+        <!-- شريط البحث الفوري الشامل -->
+        <div class="mb-8 max-w-2xl mx-auto">
+            <div class="relative">
+                <input type="text" id="globalSearchInput" placeholder="ابحث في البحث: اسم طالب، قانون مور، تيارات التسرب، PUE، EPYC 9965، المصادر..." class="w-full px-5 py-3.5 pr-12 rounded-2xl bg-[#0c0418]/95 border border-purple-600/60 text-purple-100 placeholder-purple-400/55 focus:outline-none focus:border-fuchsia-400 shadow-[0_0_25px_rgba(168,85,247,0.25)] text-sm">
+                <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-purple-400"></i>
+                <button id="clearSearchBtn" class="hidden absolute left-4 top-1/2 -translate-y-1/2 text-purple-400 hover:text-white text-xs font-bold cursor-pointer">مسح</button>
+            </div>
+            <div id="searchResultsBox" class="hidden mt-3 rounded-2xl bg-[#0c0418] border border-purple-500/70 p-4 max-h-72 overflow-y-auto shadow-2xl space-y-2"></div>
+        </div>
+
+        <!-- حاوية الصفحة الحالية -->
+        <div id="pageContainer" class="space-y-8"></div>
+
+        <!-- ================= لافتة الختام الترحيبية المطلوبة في آخر الصفحة ================= -->
+        <section class="mt-14 rounded-3xl bg-gradient-to-br from-[#160829] via-[#0c0418] to-[#1a0933] border-2 border-purple-500/70 p-7 sm:p-11 purple-glow text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/90 border border-fuchsia-400/50 text-fuchsia-300 font-mono text-xs mb-4">
+                <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-ping"></span>
+                <span>DIGITAL WORLD • (DW)</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-4xl md:text-5xl font-display font-black text-white mb-6 glitch-text" data-text="أهلا بيك في العالم الرقمي (Digital World)">
+                أهلا بيك في العالم الرقمي (Digital World)
+            </h2>
+
+            <!-- إعادة عرض البيانات الإدارية والقيادة وبريد التواصل في لافتة الختام -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto text-right text-xs sm:text-sm">
+                <div class="p-3.5 rounded-2xl bg-black/65 border border-purple-800/70 flex items-center gap-3">
+                    <i class="fa-solid fa-location-dot text-purple-400 text-lg"></i>
+                    <div>
+                        <span class="text-purple-400 text-[11px] block">المحافظة</span>
+                        <strong class="text-white">محافظة الدقهلية</strong>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-black/65 border border-purple-800/70 flex items-center gap-3">
+                    <i class="fa-solid fa-building-columns text-purple-400 text-lg"></i>
+                    <div>
+                        <span class="text-purple-400 text-[11px] block">الإدارة التعليمية</span>
+                        <strong class="text-white">إدارة شرق المنصورة التعليمية</strong>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-black/65 border border-purple-800/70 flex items-center gap-3">
+                    <i class="fa-solid fa-school text-purple-400 text-lg"></i>
+                    <div>
+                        <span class="text-purple-400 text-[11px] block">المدرسة</span>
+                        <strong class="text-white">مدرسة محلة الدمنة الثانوية المشتركة</strong>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-black/65 border border-purple-800/70 flex items-center gap-3">
+                    <i class="fa-solid fa-chalkboard-user text-purple-400 text-lg"></i>
+                    <div>
+                        <span class="text-purple-400 text-[11px] block">الفصل الدراسي</span>
+                        <strong class="text-white">فصل 2/9</strong>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-gradient-to-r from-[#160829] to-[#270c4a] border border-fuchsia-500/70 flex items-center gap-3">
+                    <i class="fa-solid fa-crown text-amber-300 text-lg"></i>
+                    <div>
+                        <span class="text-fuchsia-300 font-mono text-[11px] block font-bold">Leader / Boss</span>
+                        <strong class="text-white">عبد الرحمن سمير محمد</strong>
+                    </div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-black/65 border border-purple-700/70 flex items-center justify-between gap-2">
+                    <a href="mailto:abdelrhmansamirmohammed@gmail.com" class="flex items-center gap-2.5 min-w-0 hover:text-fuchsia-300 transition-colors">
+                        <i class="fa-solid fa-envelope text-fuchsia-400 text-lg shrink-0"></i>
+                        <div class="min-w-0">
+                            <span class="text-purple-400 text-[11px] block">البريد الإلكتروني للتواصل</span>
+                            <strong dir="ltr" class="text-purple-200 font-mono text-xs block truncate">abdelrhmansamirmohammed@gmail.com</strong>
+                        </div>
+                    </a>
+                    <button onclick="copyTopEmail(this)" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-purple-900/80 hover:bg-purple-700 text-purple-200 text-xs font-bold border border-purple-500/50 cursor-pointer" title="نسخ البريد الإلكتروني">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= 5. مساعد الذكاء الاصطناعي تحت شعار (DW) ================= -->
+    <div class="fixed bottom-5 left-5 z-40">
+        <button id="toggleAiBtn" class="group flex items-center gap-3 px-4 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-gradient-to-r from-[#7c3aed] via-[#a855f7] to-[#d946ef] hover:from-[#a855f7] hover:to-[#d946ef] text-white font-bold border border-purple-300/60 shadow-[0_0_32px_rgba(168,85,247,0.75)] transition-all transform hover:scale-105 cursor-pointer">
+            <div class="w-8 h-8 rounded-lg bg-black/65 border border-purple-300/60 flex items-center justify-center font-mono text-xs font-black text-fuchsia-300">
+                DW
+            </div>
+            <span class="text-xs sm:text-sm">مساعد (DW) الذكي</span>
+            <i class="fa-solid fa-bolt text-amber-200 animate-pulse"></i>
+        </button>
+
+        <!-- نافذة محادثة مساعد الذكاء الاصطناعي -->
+        <div id="aiChatWindow" class="hidden fixed bottom-22 left-4 right-4 sm:right-auto sm:w-96 rounded-3xl bg-[#080212]/98 border border-purple-500/80 shadow-[0_0_55px_rgba(124,58,237,0.88)] backdrop-blur-xl overflow-hidden flex flex-col max-h-[75vh]">
+            <div class="p-4 bg-gradient-to-r from-[#160829] via-[#270c4a] to-[#160829] border-b border-purple-600/60 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-purple-950 border border-fuchsia-400/60 flex items-center justify-center font-mono font-black text-fuchsia-300 text-sm shadow-[0_0_15px_rgba(217,70,239,0.5)]">
+                        DW
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-white text-sm flex items-center gap-1.5">
+                            <span>مساعد العالم الرقمي (DW)</span>
+                            <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-ping"></span>
+                        </h4>
+                        <span class="font-mono text-[10px] text-purple-300">DIGITAL WORLD • AI RESEARCH CORE</span>
+                    </div>
+                </div>
+                <button id="closeAiBtn" class="w-8 h-8 rounded-lg bg-black/60 hover:bg-purple-800/60 text-purple-300 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="aiMessages" class="p-4 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm max-h-80">
+                <div class="p-3.5 rounded-2xl rounded-tr-none bg-[#160829] border border-purple-600/50 text-purple-100 leading-relaxed">
+                    أهلاً بك في <strong class="text-fuchsia-300">العالم الرقمي (Digital World) — DW</strong> ⚡.<br>
+                    أنا مساعدك الذكي المبرمج للإجابة بدقة عن كافة أجزاء بحث <strong>"قانون مور وطاقة الخوادم"</strong>، ومقارنات المعالجات، ومؤشر PUE، وأقسام الطلاب الخمسة. اسألني أي شيء!
+                </div>
+            </div>
+
+            <!-- أسئلة سريعة مقترحة -->
+            <div class="px-3 py-2 bg-[#040108] border-t border-purple-900/60 flex gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="askQuickQuestion('ما هو السؤال الرئيس للبحث؟')" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#160829] hover:bg-purple-800 text-purple-200 text-[11px] border border-purple-700/60 cursor-pointer">السؤال الرئيس</button>
+                <button onclick="askQuickQuestion('قارن بين Xeon X5680 و EPYC 9965')" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#160829] hover:bg-purple-800 text-purple-200 text-[11px] border border-purple-700/60 cursor-pointer">Xeon vs EPYC</button>
+                <button onclick="askQuickQuestion('من هم طلاب البحث والقائد؟')" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#160829] hover:bg-purple-800 text-purple-200 text-[11px] border border-purple-700/60 cursor-pointer">الطلاب والقائد</button>
+                <button onclick="askQuickQuestion('ما الفرق بين CPU و GPU و TPU؟')" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#160829] hover:bg-purple-800 text-purple-200 text-[11px] border border-purple-700/60 cursor-pointer">GPU و TPU</button>
+                <button onclick="askQuickQuestion('ما هو مؤشر PUE وأثر الارتداد؟')" class="shrink-0 px-2.5 py-1 rounded-lg bg-[#160829] hover:bg-purple-800 text-purple-200 text-[11px] border border-purple-700/60 cursor-pointer">PUE والارتداد</button>
+            </div>
+
+            <form id="aiChatForm" class="p-3 bg-[#0c0418] border-t border-purple-700/60 flex gap-2">
+                <input type="text" id="aiUserInput" placeholder="اكتب سؤالك حول البحث هنا..." class="flex-1 px-3.5 py-2 rounded-xl bg-black/75 border border-purple-600/60 text-purple-100 text-xs focus:outline-none focus:border-fuchsia-400">
+                <button type="submit" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-fuchsia-600 text-white font-bold text-xs cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= البيانات والمنطق البرمجي الكامل ================= -->
+    <script>
+        // 1. إدارة واجهة الدخول الترحيبية
+        const welcomeOverlay = document.getElementById('welcomeOverlay');
+        const enterPortalBtn = document.getElementById('enterPortalBtn');
+
+        enterPortalBtn.addEventListener('click', () => {
+            triggerManualLightning();
+            welcomeOverlay.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+            setTimeout(() => {
+                welcomeOverlay.style.display = 'none';
+            }, 700);
+        });
+
+        function showWelcomeGate() {
+            welcomeOverlay.style.display = 'flex';
+            setTimeout(() => {
+                welcomeOverlay.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
+            }, 20);
+        }
+
+        function copyTopEmail(btnEl) {
+            const temp = document.createElement('textarea');
+            temp.value = 'abdelrhmansamirmohammed@gmail.com';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            const oldHtml = btnEl.innerHTML;
+            btnEl.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i>';
+            setTimeout(() => { btnEl.innerHTML = oldHtml; }, 2000);
+        }
+
+        // 2. قاعدة بيانات البحث الكاملة بالنصوص غير المختصرة لكل طالب
+        const researchDatabase = {
+            student1: {
+                id: 'student1',
+                studentName: 'عبد الرحمن سمير محمد',
+                roleBadge: 'Leader / Boss',
+                isLeader: true,
+                partBadge: 'الجزء الأول من البحث (كامل)',
+                title: 'تطور المعالجات وطاقة الخوادم منذ الأربعينيات حتى اليوم',
+                icon: 'fa-microchip',
+                summary: 'دراسة شاملة لتاريخ تطور المعالجات والحواسيب من الصمامات المفرغة (ENIAC) إلى الترانزستور والدوائر المتكاملة والمعالجات الدقيقة والحديثة، وتحليل أثر قانون مور وكفاءة الطاقة في الخوادم ومراكز البيانات.',
+                sections: [
+                    {
+                        heading: 'مقدمة',
+                        content: 'أصبحت الحواسيب والخوادم جزءًا أساسيًا من الحياة الحديثة؛ فهي تدير الاتصالات والخدمات المصرفية والتعليم والتجارة الإلكترونية، كما تشغل تطبيقات الذكاء الاصطناعي وتخزن كميات ضخمة من البيانات. ومع اتساع الاعتماد عليها، ارتفع الطلب على القدرة الحاسوبية، وأصبح استهلاك الكهرباء والتبريد من أهم التحديات التي تواجه مراكز البيانات. ومن هنا تظهر أهمية دراسة تطور المعالجات وعلاقته بالطاقة؛ فقد انتقلت الحواسيب خلال أقل من قرن من أجهزة ضخمة تعتمد على الصمامات المفرغة إلى شرائح دقيقة تحتوي على مليارات الترانزستورات.\n\nولم يكن هذا التطور مجرد تصغير في الحجم، بل صاحبه تحسن كبير في السرعة والكفاءة، أي إن الحاسوب أصبح قادرًا على تنفيذ عمليات أكثر باستخدام طاقة أقل لكل عملية في كثير من الحالات.'
+                    },
+                    {
+                        heading: 'أولاً: الصمامات المفرغة وبدايات الحوسبة في الأربعينيات',
+                        content: 'ظهرت الحواسيب الإلكترونية الأولى في أربعينيات القرن العشرين، وكانت تعتمد على الصمامات المفرغة للتحكم في مرور التيار الكهربائي وتمثيل الإشارات المنطقية. وكانت هذه الصمامات كبيرة الحجم، وتنتج حرارة مرتفعة، كما تحتاج إلى طاقة كهربائية كبيرة لتشغيلها وتسخين مكوناتها. لذلك شغلت الحواسيب الأولى غرفًا كاملة، واحتاجت إلى أنظمة تبريد وصيانة مستمرة، وكانت أعطالها أكثر احتمالا مقارنة بالأجهزة الحديثة. ومن أمثلة هذه المرحلة حاسوب ENIAC الذي مثل خطوة مهمة في تاريخ الحوسبة الإلكترونية، لكنه كان يستهلك قدرًا كبيرًا من الكهرباء مقارنة بما يقدمه من قدرة حسابية وفق معايير اليوم.\n\nكان استهلاك الطاقة لكل عملية حسابية مرتفعًا؛ لأن المكونات كانت ضخمة وغير فعالة، ولأن جزءًا كبيرًا من الطاقة يتحول إلى حرارة بدلا من استخدامه في تنفيذ العمليات. ومع ذلك، فتحت هذه المرحلة الطريق أمام بناء آلات قادرة على إجراء الحسابات بسرعة تفوق العمل اليدوي، ومهدت لاكتشاف تقنيات أصغر وأكثر كفاءة.'
+                    },
+                    {
+                        heading: 'ثانياً: الترانزستور وتحسين الكفاءة في الخمسينيات والستينيات',
+                        content: 'مثل اختراع الترانزستور في أواخر الأربعينيات وانتشاره التجاري خلال الخمسينيات تحولا جذريًا. فقد حلّ تدريجيًا محل الصمام المفرغ في كثير من الدوائر، لأنه أصغر حجمًا، ويحتاج إلى طاقة أقل، وينتج حرارة أقل، كما يتميز بعمر تشغيلي أطول وموثوقية أعلى. وبفضل هذه المزايا أمكن تصنيع حواسيب أصغر وأسرع، وتقليل متطلبات الكهرباء والتبريد والصيانة.\n\nأدى استخدام الترانزستورات إلى تحسن واضح في الطاقة اللازمة لتنفيذ العملية الواحدة. فبدلا من تشغيل صمام كبير يستهلك طاقة ملحوظة، أصبح من الممكن التحكم في الإشارات باستخدام عنصر شبه موصل صغير. ومع زيادة أعداد الترانزستورات في الدوائر، ارتفعت القدرة الحسابية دون زيادة مماثلة في الحجم أو استهلاك الطاقة. ومع ذلك، لم تكن الكفاءة قد وصلت إلى مستواها الحديث؛ إذ ظلت الحواسيب كبيرة نسبيا، وكانت تقنيات التصنيع والتوصيل محدودة مقارنة بما ظهر لاحقا.'
+                    },
+                    {
+                        heading: 'ثالثاً: الدوائر المتكاملة وثورة التصغير',
+                        content: 'في أواخر الخمسينيات والستينيات ظهرت الدوائر المتكاملة، التي جمعت عددًا من المكونات الإلكترونية، ومنها الترانزستورات والمقاومات على شريحة واحدة من أشباه الموصلات. وقد غيّر هذا الابتكار طريقة بناء الحواسيب؛ فبدلا من توصيل عدد كبير من العناصر المنفصلة، أصبح بالإمكان وضعها في مساحة صغيرة وربطها داخليًا. أدى ذلك إلى تقليل حجم الأجهزة ووزنها، وتحسين سرعتها وموثوقيتها، وخفض الطاقة المهدرة في التوصيلات الطويلة.\n\nومع تطور تقنيات تصنيع الدوائر المتكاملة، زادت كثافة المكونات على الشريحة، وأصبحت المسافات التي تقطعها الإشارات أقصر. ويساعد تقليل المسافات والسعات الكهربائية في خفض الطاقة المطلوبة لنقل الإشارات، كما يسمح بتشغيل عدد أكبر من الوظائف داخل مساحة محدودة. وبذلك أصبحت الحواسيب أكثر قدرة وأقل استهلاكًا للطاقة لكل عملية مقارنة بالأجيال السابقة، وبدأت تظهر أجهزة أصغر وأكثر انتشارًا في المؤسسات والجامعات والمختبرات.'
+                    },
+                    {
+                        heading: 'رابعاً: المعالجات الدقيقة وظهور الحواسيب الشخصية',
+                        content: 'شهدت السبعينيات ظهور المعالجات الدقيقة، وهي شرائح دمجت وحدة المعالجة المركزية في دائرة متكاملة واحدة. وكان لهذا التطور أثر كبير في انتشار الحواسيب الشخصية؛ إذ أصبح بالإمكان بناء حاسوب صغير نسبيًا وتكلفته أقل من الحواسيب الكبيرة السابقة. ثم تطورت المعالجات خلال الثمانينيات والتسعينيات، وارتفعت سرعاتها وقدرتها على تنفيذ التعليمات، كما تحسنت الذاكرة ووسائل التخزين وأنظمة التشغيل.\n\nساعد تصغير الترانزستورات وتحسين تصميم الدوائر على رفع الأداء وخفض الطاقة اللازمة للعملية الواحدة. وارتبط هذا التطور بما عُرف لاحقا بقانون مور، الذي وصف اتجاها تاريخيًا لزيادة عدد الترانزستورات التي يمكن وضعها على شريحة متكاملة بمعدل سريع عبر الزمن. ومن المهم فهم أن قانون مور ملاحظة عن تطور كثافة الترانزستورات وليس قانونا فيزيائيًا يضمن تلقائيًا انخفاض استهلاك الطاقة في كل جيل. فقد يتطلب تشغيل شريحة أكثر تعقيدًا طاقة إجمالية أكبر، حتى لو أصبحت العملية الحسابية الواحدة أكثر كفاءة.'
+                    },
+                    {
+                        heading: 'خامساً: المعالجات الحديثة وقانون مور',
+                        content: 'منذ بداية الألفية الجديدة، استمرت الشركات في تطوير تقنيات التصنيع، وتحسين بنية المعالجات، وإضافة أنوية متعددة، وذاكرات مخبأة أكبر، ووحدات متخصصة للرسوميات والذكاء الاصطناعي. وأصبحت الشرائح الحديثة تضم مليارات الترانزستورات، وتنفذ مليارات أو تريليونات العمليات في الثانية بحسب نوع المعالج وطبيعة المهمة. وأسهمت تقنيات إدارة الطاقة، مثل تغيير تردد المعالج وجهده بحسب الحمل، في تقليل الاستهلاك عندما لا تكون القدرة القصوى مطلوبة.\n\nلكن تصغير الترانزستورات لم يعد يؤدي إلى مكاسب سهلة كما كان في الماضي. فمع الاقتراب من أبعاد صغيرة جدًا تظهر تحديات فيزيائية وتصنيعية، مثل تسرب التيار وارتفاع كثافة الحرارة وصعوبة إزالة الطاقة الحرارية. لذلك لم يعد تحسين الأداء يعتمد على التصغير وحده؛ بل أصبح يعتمد أيضًا على تصميم المعمارية، وتعدد الأنوية، والتوازي، وتحسين البرمجيات، واستخدام شرائح متخصصة تنفذ مهام معينة بكفاءة أعلى.'
+                    },
+                    {
+                        heading: 'سادساً: أثر تطور المعالجات على استهلاك طاقة الخوادم',
+                        content: 'تضم الخوادم عددًا كبيرًا من المعالجات ووحدات الذاكرة والتخزين ومكونات الشبكات، وتعمل غالبًا على مدار الساعة. ولهذا فإن أي تحسن صغير في كفاءة الطاقة قد يحقق وفرًا كبيرًا عند تطبيقه على آلاف الأجهزة. فعندما تنفذ الشريحة عددًا أكبر من العمليات بالطاقة نفسها، أو تنفذ المهمة نفسها بطاقة أقل، تتحسن كفاءة مركز البيانات وتنخفض تكلفة التشغيل والانبعاثات المرتبطة بإنتاج الكهرباء.\n\nومع ذلك، لا يعني تطور المعالجات أن إجمالي استهلاك الخوادم ينخفض دائما. فزيادة الطلب على الخدمات الرقمية والذكاء الاصطناعي قد تدفع المؤسسات إلى تشغيل عدد أكبر من الخوادم أو استخدام معالجات ومسرعات أقوى. كما تستهلك أنظمة التبريد والطاقة الاحتياطية جزءًا من كهرباء مركز البيانات. لذلك يجب التمييز بين كفاءة المعالج، التي تقاس مثلا بالطاقة لكل عملية أو بالأداء لكل واط، وبين إجمالي استهلاك مركز البيانات، الذي يتأثر بعدد الأجهزة وحجم العمل وكفاءة التبريد وإدارة الموارد.'
+                    },
+                    {
+                        heading: 'سابعاً: وسائل تحسين كفاءة الطاقة في مراكز البيانات',
+                        content: 'يمكن خفض استهلاك الكهرباء في الخوادم من خلال اختيار معالجات مناسبة لطبيعة العمل، وتفعيل أوضاع توفير الطاقة، ودمج أحمال التشغيل على عدد أقل من الأجهزة عند الإمكان، واستخدام المحاكاة الافتراضية والحاويات لرفع الاستفادة من موارد الخادم. كما يساعد تحسين أنظمة التبريد وتدفق الهواء، ورفع كفاءة وحدات إمداد الطاقة، ومراقبة درجات الحرارة والأحمال باستمرار، على تقليل الطاقة المهدرة. وتستطيع مراكز البيانات أيضًا الاستفادة من مصادر الكهرباء المتجددة عندما تكون متاحة، مع التخطيط الجيد لمواعيد تشغيل المهام كثيفة الاستهلاك.\n\nوتبرز أهمية المسرعات المتخصصة، مثل وحدات معالجة الرسوميات وبعض وحدات الذكاء الاصطناعي، في تنفيذ مهام متوازية بكفاءة قد تتفوق على المعالج العام في تطبيقات محددة. لكن الاختيار الصحيح يتوقف على نوع المهمة؛ فالمسرّع غير المناسب قد يستهلك طاقة دون تحقيق فائدة متناسبة.'
+                    }
+                ]
+            },
+            student2: {
+                id: 'student2',
+                studentName: 'عبد المجيد محمد',
+                isLeader: false,
+                partBadge: 'الجزء الثاني من البحث (كامل)',
+                title: 'التحديات الفيزيائية لتصغير المعالجات: تيارات التسرب والحرارة',
+                icon: 'fa-fire-flame-curved',
+                summary: 'تحليل التحديات الفيزيائية التي تهدد استمرار التصغير تطبيقاً لقانون مور، وخاصة تيارات التسرب وارتفاع الحرارة والعلاقة المتبادلة بينهما وأثرها على مراكز البيانات.',
+                sections: [
+                    {
+                        heading: 'سؤال البحث والمطلوب',
+                        content: 'ما أثر استمرار تصغير حجم معالجات الحواسيب تطبيقا لقانون مور على خفض استهلاك الطاقة الكهربائية في أجهزة الخوادم؟ المطلوب تحليل التحديات الفيزيائية التي تهدد استمرار التصغير، وخاصة تيارات التسرب والحرارة، وبيان أثر كل منها على استهلاك الطاقة.'
+                    },
+                    {
+                        heading: 'أولاً: ما المقصود بتيارات التسرب؟',
+                        content: 'يعتمد الترانزستور في المعالج على العمل كمفتاح إلكتروني يسمح بمرور التيار أو يمنعه وفق الإشارة التي تصل إليه. وعندما يكون الترانزستور في حالة الإيقاف، يُفترض أن يمنع مرور التيار بدرجة كبيرة. إلا أن تصغير أبعاد الترانزستور، وخاصة تقليل طول القناة وترقيق طبقات العزل، قد يجعل التحكم في حركة الإلكترونات أكثر صعوبة. وقد تتمكن بعض الإلكترونات من المرور رغم أن الترانزستور في وضع الإيقاف، وينتج عن ذلك ما يسمى بتيار التسرب.\n\nتزداد أهمية هذه الظاهرة عندما تصبح أبعاد المكونات صغيرة جدًا؛ لأن الحواجز العازلة تقل سماكتها والمسافات بين أجزاء الترانزستور تصبح أقصر. وفي هذه الظروف يمكن أن يظهر تسرب للتيار عبر العازل أو بين مناطق الترانزستور المختلفة. ولا يرتبط هذا الاستهلاك بتنفيذ عملية حسابية مفيدة بالضرورة، بل قد يستمر حتى عندما لا يكون الجزء المعني من المعالج نشطا.'
+                    },
+                    {
+                        heading: 'ثانياً: أثر تيارات التسرب على استهلاك الطاقة',
+                        content: 'يؤدي تيار التسرب إلى زيادة استهلاك الطاقة الساكنة، وهي الطاقة التي يستهلكها المعالج لمجرد بقائه في حالة التشغيل، حتى إذا كان الحمل الحسابي منخفضًا أو كانت بعض الدوائر غير مستخدمة. وكلما زاد عدد الترانزستورات داخل الشريحة، يمكن أن يصبح مجموع تيارات التسرب مؤثرًا في استهلاك المعالج الكلي. ولهذا قد تقل الوفورات التي كان من المتوقع تحقيقها من تصغير الترانزستورات.\n\nوتظهر المشكلة بوضوح في الخوادم؛ لأنها تعمل غالبًا لساعات طويلة وعلى مدار اليوم. فإذا استهلك كل معالج مقدارًا إضافيًا من الطاقة بسبب التسرب، فإن هذا الاستهلاك يتراكم عبر عدد كبير من المعالجات والخوادم ويؤدي إلى زيادة الكهرباء المطلوبة لتشغيل مركز البيانات. كما تتحول الطاقة المتسربة في النهاية إلى حرارة داخل الشريحة، فتزداد الحاجة إلى التبريد، ويضاف استهلاك جديد للطاقة فوق ما يستهلكه المعالج نفسه.\n\nولا يعني ذلك أن كل تصغير يؤدي حتما إلى زيادة استهلاك الطاقة؛ فالتصميمات الحديثة تستخدم مواد وبنى ترانزستورية وتقنيات تصنيع تساعد على تقليل التسرب. لكن استمرار تحسين الكفاءة يصبح أصعب، ويتطلب حلولا هندسية أكثر تعقيدًا بدلا من الاعتماد على صغر الحجم وحده.'
+                    },
+                    {
+                        heading: 'ثالثاً: ارتفاع الحرارة داخل المعالجات',
+                        content: 'يمثل ارتفاع الحرارة تحديًا آخر مرتبطا بزيادة كثافة الترانزستورات داخل مساحة صغيرة. فعندما تجمع أعداد كبيرة من العناصر الإلكترونية في الشريحة نفسها وتعمل بترددات مرتفعة، تتركز الطاقة الحرارية في مساحة محدودة. وإذا لم تنتقل هذه الحرارة بعيدًا عن المعالج بكفاءة، ترتفع درجة حرارته وقد تتأثر سرعة التشغيل واستقراره وعمر مكوناته.\n\nوتزداد المشكلة في الخوادم الحديثة التي تنفذ مهامًا كثيفة، مثل معالجة قواعد البيانات وتشغيل الخدمات السحابية وتدريب نماذج الذكاء الاصطناعي. فقد تعمل عدة أنوية أو وحدات معالجة في الوقت نفسه، فتنتج حرارة كبيرة تحتاج إلى أنظمة تبريد مناسبة. كما أن الحرارة لا تنتج فقط من العمليات الحسابية المفيدة، بل قد تزداد أيضًا نتيجة تيارات التسرب وفواقد الدوائر الكهربائية.'
+                    },
+                    {
+                        heading: 'رابعاً: العلاقة المتبادلة بين الحرارة وتيارات التسرب',
+                        content: 'ترتبط الحرارة وتيارات التسرب بعلاقة متبادلة قد تزيد صعوبة التحكم في استهلاك الطاقة. فعندما ترتفع درجة حرارة الترانزستور، يمكن أن تزداد بعض آليات التسرب الكهربائي، فيرتفع الاستهلاك الساكن. ويؤدي مرور تيار إضافي إلى توليد حرارة أخرى، فتتكون حلقة تأثير متبادل: حرارة أعلى قد تعني تسربًا أكبر، وتسرب أكبر قد يؤدي إلى حرارة إضافية.\n\nوتجعل هذه العلاقة تصميم المعالجات وإدارة تشغيلها أمرًا دقيقًا. فرفع الجهد أو التردد قد يزيد الأداء في بعض الظروف، لكنه قد يرفع الطاقة المستهلكة والحرارة أيضًا. لذلك تستخدم المعالجات الحديثة وسائل للتحكم في الجهد والتردد ودرجة الحرارة، وقد تخفض سرعة التشغيل تلقائيا عند الاقتراب من حدود حرارية معينة لحماية الشريحة. وهذا الإجراء يحافظ على سلامة المعالج، لكنه قد يقلل الأداء المتاح أثناء الأحمال الشديدة.'
+                    },
+                    {
+                        heading: 'خامساً: أثر الحرارة على استهلاك الخوادم ومراكز البيانات',
+                        content: 'لا يقتصر أثر الحرارة على المعالج وحده؛ إذ تحتاج الخوادم إلى مراوح ومشتتات حرارية وأنظمة تكييف أو تبريد متخصصة لإخراج الحرارة من غرفة الخوادم. وكلما زادت الحرارة الناتجة عن الأجهزة، زادت الطاقة التي قد تحتاج إليها هذه الأنظمة للمحافظة على درجات تشغيل مناسبة. وبذلك يمكن أن يؤدي ارتفاع الحرارة إلى زيادة غير مباشرة في استهلاك الكهرباء على مستوى مركز البيانات.\n\nوتتضح أهمية ذلك عند تشغيل آلاف الخوادم في مركز واحد. فحتى لو تحسنت كفاءة كل معالج في تنفيذ العملية الحسابية، قد يؤدي ارتفاع كثافة التشغيل أو زيادة التسرب والحرارة إلى تقليل الوفر الفعلي. كما أن التبريد غير الكفء قد يجعل جزءًا كبيرًا من الطاقة المستهلكة يذهب إلى دعم البنية التحتية بدلا من تنفيذ العمليات الحسابية نفسها.'
+                    },
+                    {
+                        heading: 'سادساً: كيف تواجه الصناعة هذه التحديات؟',
+                        content: 'تعمل الشركات ومراكز الأبحاث على مواجهة تيارات التسرب من خلال تطوير مواد عازلة أفضل، وتحسين بنية الترانزستور، واستخدام تصميمات تسمح بالتحكم في القناة الكهربائية بصورة أدق. كما تساعد تقنيات إدارة الطاقة على إيقاف الأجزاء غير المستخدمة أو خفض نشاطها، وتقليل الجهد والتردد عندما لا يحتاج النظام إلى أقصى أداء. وتساهم هذه الإجراءات في تقليل الطاقة الساكنة والديناميكية معا بحسب طبيعة الحمل.\n\nأما مواجهة الحرارة فتتطلب تحسين تصميم الشرائح لتوزيع الحرارة بصورة أفضل، واستخدام مشتتات حرارية ومواد ذات قدرة جيدة على نقل الحرارة، وتنظيم تدفق الهواء داخل الخادم. وفي مراكز البيانات يمكن تحسين ترتيب الأجهزة وممرات الهواء، واستخدام أنظمة تبريد أكثر كفاءة، ومراقبة درجات الحرارة والأحمال باستمرار. كما أن توزيع المهام على الخوادم بطريقة متوازنة يمنع تركز الحمل والحرارة في جهاز واحد دون داع.'
+                    },
+                    {
+                        heading: 'سابعاً: التقييم العام للتحديين',
+                        content: 'يؤثر تيار التسرب في استهلاك الطاقة مباشرة؛ لأنه يسمح بمرور تيار غير مرغوب فيه حتى عندما لا تنفذ الدائرة عملا حسابيًا، كما يضيف حرارة إلى الشريحة. أما ارتفاع الحرارة فيؤثر في الطاقة بطريقتين فهو قد يزيد التسرب ويقلل قدرة المعالج على العمل بأقصى أداء، كما يفرض تشغيل أنظمة تبريد تستهلك كهرباء إضافية. ولذلك فالتحديان مترابطان، ولا يمكن دراسة أحدهما بمعزل عن الآخر.\n\nوتوضح هذه الظواهر أن استمرار تصغير الترانزستورات لا يضمن وحده انخفاض استهلاك الطاقة في الخوادم. فكلما اقتربت المكونات من الحدود النانوية، ازدادت أهمية اختيار المواد المناسبة وتصميم الترانزستور وإدارة الجهد والتردد والتبريد. ومن ثم أصبح تحسين كفاءة الطاقة نتيجة لتكامل عدة حلول تقنية، وليس مجرد تقليل أبعاد المعالج.'
+                    }
+                ]
+            },
+            student3: {
+                id: 'student3',
+                studentName: 'إسلام أحمد عبد الغفار',
+                isLeader: false,
+                partBadge: 'الجزء الثالث من البحث (كامل)',
+                title: 'تقييم أثر النمو في الطلب على الخدمات الرقمية على استهلاك الطاقة في مراكز البيانات',
+                icon: 'fa-cloud-bolt',
+                summary: 'تحليل أثر التوسع في الخدمات السحابية والذكاء الاصطناعي والهواتف الذكية، وشرح أثر الارتداد (Rebound Effect) ومؤشر كفاءة استخدام الطاقة PUE.',
+                sections: [
+                    {
+                        heading: '1. التوسع في الخدمات السحابية',
+                        content: 'أدى انتشار الحوسبة السحابية إلى تغيير طريقة استخدام الأفراد والمؤسسات للحواسيب والبرامج. فبدلا من تخزين الملفات وتشغيل التطبيقات على جهاز المستخدم وحده، أصبحت البيانات والبرامج تحفظ وتعالج على خوادم ضخمة داخل مراكز بيانات متخصصة. وتتيح هذه المراكز الوصول إلى الملفات من أماكن مختلفة، وتشغيل الخدمات على مدار الساعة، وتوفير موارد حاسوبية عند الحاجة. لكن هذه المزايا تعتمد على آلاف أو ملايين الخوادم وأجهزة التخزين والشبكات التي تستهلك الكهرباء باستمرار.\n\nكلما زاد عدد الشركات التي تنقل أنظمتها إلى السحابة، زادت الحاجة إلى قدرة حوسبية أكبر ومساحات تخزين أوسع واتصالات أسرع. كما أن مراكز البيانات لا تستهلك الطاقة في تشغيل المعالجات فقط؛ بل تحتاج أيضًا إلى تشغيل وحدات التخزين ومعدات الشبكات وأنظمة توزيع الكهرباء والتبريد. لذلك فإن توسع الخدمات السحابية يرفع الطلب على الكهرباء بصورة مباشرة، حتى مع تحسن كفاءة الأجهزة الفردية.'
+                    },
+                    {
+                        heading: '2. الذكاء الاصطناعي وزيادة الأحمال الحسابية',
+                        content: 'أصبح الذكاء الاصطناعي من العوامل المهمة في نمو استهلاك الطاقة داخل مراكز البيانات. فتدريب نماذج الذكاء الاصطناعي الكبيرة يتطلب معالجة كميات ضخمة من البيانات وتنفيذ عدد هائل من العمليات الرياضية. وتستخدم لهذا الغرض معالجات متخصصة ووحدات معالجة رسومية تعمل غالبًا بالتوازي، وقد تستمر عمليات التدريب لفترات طويلة. وبعد التدريب، تحتاج مرحلة تشغيل النموذج وتقديم الإجابات للمستخدمين إلى موارد حوسبية متكررة؛ فكل طلب أو صورة أو تحليل قد يستلزم تنفيذ عمليات على الخوادم.\n\nولا يقتصر الأثر على النماذج العملاقة؛ فزيادة استخدام أدوات الترجمة والتعرف على الصور والصوت والمساعدات الذكية في التطبيقات اليومية تعني عددًا أكبر من الطلبات التي تُرسل إلى مراكز البيانات. ومن ثم قد ترتفع الطاقة الإجمالية حتى لو انخفض استهلاك الطاقة اللازم لتنفيذ العملية الواحدة، لأن عدد العمليات نفسها ينمو بسرعة.'
+                    },
+                    {
+                        heading: '3. الهواتف الذكية واتساع قاعدة المستخدمين',
+                        content: 'ساهم انتشار الهواتف الذكية في جعل الخدمات الرقمية جزءًا من النشاط اليومي لمليارات المستخدمين. فالهاتف يتصل باستمرار بخدمات الرسائل والبريد الإلكتروني والخرائط ومشاهدة الفيديو والتخزين السحابي والألعاب والمنصات الاجتماعية. وقد يبدو أن الهاتف هو الجهاز الذي يستهلك الطاقة، لكن كثيرًا من وظائفه تعتمد على خوادم بعيدة لمعالجة البيانات وحفظها وتوزيع المحتوى.\n\nوتؤدي زيادة عدد الهواتف وتكرار استخدامها إلى نمو حركة البيانات عبر الإنترنت. فمشاهدة الفيديو عالي الدقة، ورفع الصور، ومزامنة الملفات، وإجراء المكالمات المرئية، كلها أنشطة تتطلب نقل البيانات وتخزينها ومعالجتها. ويترتب على ذلك ضغط إضافي على الخوادم وأجهزة الشبكات ومعدات الاتصالات، كما تحتاج البيانات إلى مراكز توزيع وتخزين قريبة من المستخدمين لتقليل زمن الاستجابة وتحسين جودة الخدمة.'
+                    },
+                    {
+                        heading: '4. لماذا يرتفع الاستهلاك الكلي رغم تحسن كفاءة المعالجات؟',
+                        content: 'يساعد استمرار تطور المعالجات وتصغير الترانزستورات على إنجاز عدد أكبر من العمليات بسرعة أعلى، وقد يقلل الطاقة اللازمة لكل عملية حسابية. لكن كفاءة الجهاز الواحد لا تكفي وحدها لتحديد استهلاك القطاع كله. فالاستهلاك الكلي يتأثر بعدد الخوادم العاملة، وقوة كل خادم، ومعدل تشغيله، وحجم البيانات التي يعالجها، والطاقة التي تحتاجها أنظمة التبريد والبنية التحتية.\n\nيمكن توضيح ذلك بمثال مبسط: إذا أصبحت المعالجات أكثر كفاءة واستهلكت طاقة أقل لتنفيذ المهمة نفسها، ثم تضاعف عدد المهام عدة مرات بسبب انتشار الخدمات الرقمية، فقد يزيد مجموع الكهرباء المستهلكة رغم التحسن التقني. ويُعرف هذا التحدي أحيانًا بأثر الارتداد؛ إذ تؤدي الكفاءة الأعلى إلى خفض تكلفة تشغيل الخدمة أو تحسين سرعتها، فيزداد الإقبال عليها ويتوسع استخدامها، وهو ما قد يعوض جزءًا من الوفر المتوقع في الطاقة.'
+                    },
+                    {
+                        heading: '5. التبريد والبنية التحتية لمراكز البيانات',
+                        content: 'تتحول نسبة كبيرة من الكهرباء التي تستخدمها الخوادم إلى حرارة، ولذلك لا بد من التخلص من هذه الحرارة للحفاظ على استقرار الأجهزة ومنع تلفها أو انخفاض أدائها. وتستخدم مراكز البيانات أنظمة تكييف وتبريد ومراوح ومضخات، وقد تعتمد بعض المنشآت على التبريد السائل أو تصميمات تسمح باستغلال الهواء الخارجي عندما تكون الظروف مناسبة. وكلما زادت كثافة الخوادم والقدرة الحسابية في مساحة محدودة، أصبح التحكم في الحرارة أكثر أهمية وقد يتطلب طاقة إضافية.\n\nكذلك توجد خسائر في وحدات تحويل الكهرباء وتوزيعها، وتحتاج أنظمة النسخ الاحتياطي والحماية والمراقبة إلى طاقة. لذلك ينبغي عند تقييم استهلاك مركز البيانات ألا نكتفي بقياس الكهرباء التي تصل إلى المعالجات، بل ننظر إلى المنشأة كلها. وقد يساعد تحسين تدفق الهواء، ورفع كفاءة وحدات التبريد واستخدام معدات حديثة، وتشغيل الخوادم بمعدلات استخدام مناسبة على تقليل الطاقة غير المرتبطة بالحسابات مباشرة.'
+                    },
+                    {
+                        heading: '6. تقييم حجم التأثير والعوامل التي تحد منه',
+                        content: 'يمكن تقييم أثر النمو في الخدمات الرقمية بأنه تأثير كبير ومتزايد، لكنه ليس متساويًا في جميع أنواع الخدمات أو مراكز البيانات. فالذكاء الاصطناعي كثيف الحسابات قد يرفع الطلب على الكهرباء بسرعة، بينما تختلف احتياجات التخزين السحابي أو استضافة المواقع أو بث الفيديو بحسب حجم البيانات وعدد المستخدمين وطريقة تقديم الخدمة. كما تختلف الكفاءة بين مركز بيانات حديث وآخر قديم، وبين منشأة تستخدم مصادر طاقة منخفضة الانبعاثات وأخرى تعتمد بدرجة أكبر على الوقود الأحفوري.\n\nومع ذلك، لا يعني ارتفاع الطلب الرقمي أن استهلاك الطاقة يجب أن يرتفع بالمعدل نفسه دائمًا. فهناك وسائل للحد من الزيادة، مثل استخدام خوادم أكثر كفاءة، ورفع نسبة الاستفادة من قدرة الأجهزة بدل تركها تعمل دون حمل مفيد، وتطوير البرمجيات لتقليل العمليات غير الضرورية، واختيار مواقع مناسبة لمراكز البيانات، وتحسين أنظمة التبريد، والاستفادة من الطاقة المتجددة. كما يمكن توزيع الأحمال على المراكز المختلفة وفق أوقات الطلب ودرجة الحرارة وتوافر الكهرباء.\n\nومن المهم التمييز بين كفاءة الطاقة والاستهلاك الإجمالي. الكفاءة تقيس مقدار الطاقة اللازمة لإنجاز مهمة معينة، أما الاستهلاك الإجمالي فيقيس مجموع الطاقة المستخدمة لتشغيل جميع المهام والأجهزة والمنشآت. وقد تتحسن الكفاءة باستمرار، بينما يرتفع الاستهلاك الإجمالي إذا كان نمو عدد المستخدمين والمهام أسرع من معدل التحسن. ولهذا فإن تقييم أثر السحابة والذكاء الاصطناعي والهواتف الذكية يتطلب النظر إلى جانبي المعادلة معًا: مقدار الطاقة لكل خدمة، والحجم الكلي للخدمات المقدمة.'
+                    },
+                    {
+                        heading: '7. مؤشرات تساعد على قياس الاستهلاك',
+                        content: 'يمكن متابعة استهلاك مراكز البيانات من خلال أكثر من مؤشر، من أهمها إجمالي الكهرباء المستهلكة خلال فترة زمنية، والطاقة المستخدمة مقارنة بحجم العمل المنجز، وكفاءة استخدام الطاقة في المنشأة (PUE)، وهي تقارن إجمالي طاقة مركز البيانات بالطاقة التي تصل إلى معدات تقنية المعلومات. وكلما اقترب هذا المؤشر من الواحد، دل ذلك عمومًا على أن جزءًا أقل من الكهرباء يذهب إلى التبريد والخدمات المساندة. لكنه لا يوضح وحده كفاءة المعالجات أو مقدار الطاقة اللازمة لكل عملية حسابية.\n\nومن المفيد أيضًا قياس استهلاك الخوادم أثناء أوقات الذروة وخارجها، ومتابعة نسبة تشغيلها، ومقارنة الطاقة المستخدمة بعدد الطلبات أو العمليات المنفذة. وتساعد هذه المؤشرات على معرفة ما إذا كانت الزيادة ناتجة عن نمو الاستخدام، أو ضعف كفاءة الأجهزة، أو ارتفاع احتياجات التبريد، كما تساعد على تحديد الإجراءات الأكثر فاعلية لتقليل الاستهلاك.'
+                    }
+                ]
+            },
+            student4: {
+                id: 'student4',
+                studentName: 'عمر محمد السيد إسماعيل',
+                isLeader: false,
+                partBadge: 'الجزء الرابع من البحث (كامل)',
+                title: 'مقارنة خوادم عام 2010 بالخوادم الحديثة من حيث الأداء والذاكرة والطاقة',
+                icon: 'fa-server',
+                summary: 'مقارنة تقنية شاملة بين خادم مؤسسي من عام 2010 يعتمد على معالجي Intel Xeon X5680 وخادم حديث يعتمد على معالج AMD EPYC 9965.',
+                hasServerTable: true,
+                sections: [
+                    {
+                        heading: '1. نموذج المقارنة',
+                        content: 'لإجراء مقارنة عملية، يمكن استخدام خادم مؤسسي نموذجي من عام 2010 يعتمد على معالجين Intel Xeon X5680، ومقارنته بخادم حديث يعتمد على معالج AMD EPYC 9965 واحد أو معالجين حسب تصميم الخادم. هذه أمثلة تمثيلية وليست مقارنة بين كل الخوادم؛ فالمواصفات تختلف باختلاف الشركة وطراز الجهاز وعدد المعالجات ووسائط التخزين.'
+                    },
+                    {
+                        heading: '2. مقارنة المواصفات الأساسية (الجدول التفصيلي)',
+                        content: 'توضح المقارنة بين خادم نموذجي من عام 2010 (بمعالجي Intel Xeon X5680) والخادم الحديث (بمعالج AMD EPYC 9965) الفجوة الهائلة في الكثافة الحسابية وسعة الذاكرة وعرض النطاق الترددي كما هو موضح في الجدول التفصيلي.'
+                    },
+                    {
+                        heading: '3. الأداء وعدد العمليات في الثانية',
+                        content: 'كان خادم عام 2010 المزود بمعالجين Xeon X5680 يمتلك 12 نواة فعلية إجمالا، مع إمكانية تنفيذ أكثر من مسار عمل بفضل تقنية تعدد الخيوط. أما المعالج الحديث EPYC 9965 فيضم 192 نواة و 384 خيطًا في معالج واحد. وهذا يعني زيادة كبيرة جدًا في عدد وحدات التنفيذ المتاحة لتشغيل المهام المتوازية، مثل قواعد البيانات والخدمات السحابية وتحليل البيانات.\n\nلا يمكن إعطاء رقم واحد دقيق لعدد العمليات في الثانية لكل خادم اعتمادًا على عدد الأنوية أو التردد فقط؛ لأن النتيجة تختلف حسب نوع العملية والبرنامج وحجم البيانات والتعليمات المستخدمة، كما تختلف بين العمليات الصحيحة والعمليات العشرية. لذلك تعتمد المقارنة العلمية على اختبارات معيارية موحدة مثل SPEC CPU أو اختبارات الأداء الخاصة بالتطبيق المستهدف. وبوجه عام، يستطيع الخادم الحديث تنفيذ عدد أكبر بكثير من العمليات المتوازية في الزمن نفسه، لكن مقدار التفوق الدقيق يجب أن يُقاس باختبار محدد وعلى تكوينين معلومين.'
+                    },
+                    {
+                        heading: '4. سعة الذاكرة وسرعتها',
+                        content: 'اعتمدت خوادم 2010 غالبًا على ذاكرة DDR3، وكانت سعتها وعرض نطاقها محدودين مقارنة بالمنصات الحديثة. وقد أدى تطور الذاكرة إلى زيادة السعة التي يمكن تركيبها في الخادم، ورفع سرعة نقل البيانات بين الذاكرة والمعالج. ويمثل دعم EPYC 9965 لذاكرة DDR5 عبر 12 قناة، وبسعة تصل إلى 6 تيرابايت للمعالج وفق مواصفات الشركة، قفزة كبيرة تتيح تشغيل قواعد بيانات أكبر وعدد أكبر من الآلات الافتراضية وأحمال الذكاء الاصطناعي والبيانات.'
+                    },
+                    {
+                        heading: '5. استهلاك الطاقة والكفاءة',
+                        content: 'لا يعني أن المعالج الحديث يستهلك كهرباء أقل بصورة مطلقة من معالج 2010؛ فالمعالج الحديث القوي قد تكون قدرته الحرارية أعلى. فمثلا تبلغ قدرة Xeon X5680 الحرارية 130 واط لكل معالج، بينما تصل إلى 500 واط في EPYC 9965. لكن المعالج الحديث يقدم عددًا أكبر بكثير من الأنوية والقدرة الحسابية داخل شريحة واحدة. ولذلك فالمقارنة الأهم هي مقدار العمل المنجز مقابل كل واط، وليس رقم الواط وحده.\n\nقد ينجز خادم حديث مهام كانت تحتاج إلى عدة خوادم قديمة، مما يسمح بتقليل عدد الأجهزة ومراوحها ووحدات الطاقة والمساحة المطلوبة، وقد يخفض الاستهلاك الكلي عند استبدال مجموعة من الخوادم القديمة بخادم أو عدد أقل من الخوادم الحديثة. ومع ذلك، إذا استخدمت القدرة الإضافية لتشغيل تطبيقات أكثر أو نماذج ذكاء اصطناعي أكبر، فقد يرتفع استهلاك الطاقة الإجمالي لمركز البيانات.'
+                    },
+                    {
+                        heading: '6. خلاصة المقارنة ومصادر المقارنة',
+                        content: 'توضح المقارنة أن التطور منذ عام 2010 رفع كثافة الأداء وعدد الأنوية وسعة الذاكرة وسرعة نقل البيانات بدرجة كبيرة. وفي المقابل، ارتفعت القدرة الكهربائية القصوى لبعض المعالجات الحديثة، لكن كمية العمل التي يمكن إنجازها لكل جهاز أصبحت أكبر بكثير. لذلك تحسنت كفاءة الطاقة لكل مهمة في كثير من الاستخدامات، بينما يتوقف خفض فاتورة الكهرباء الفعلية على حجم الحمل وعدد الخوادم وطريقة تشغيلها وكفاءة التبريد ومصدر الطاقة.\n\nمصادر المقارنة:\n• Intel: Intel Xeon Processor 5600 Series (مواصفات 2010 Xeon X5680، 6 أنوية، 3.33 GHz، TDP 130W).\n• Intel: "New servers deliver more performance, more savings, and faster estimated ROI" (مثال خادم ثنائي المقبس من جيل 5600 واستهلاك 383W أثناء النشاط).\n• AMD: "EPYC 9005 Series Processors Datasheet" (مواصفات المعالج الحديث، 192 نواة و 384 خيطًا و TDP 500W وقنوات DDR5 والسعة القصوى للذاكرة).'
+                    }
+                ]
+            },
+            student5: {
+                id: 'student5',
+                studentName: 'أحمد إيهاب',
+                isLeader: false,
+                partBadge: 'الجزء الخامس من البحث (كامل)',
+                title: 'تقييم دور المعالجات المتخصصة GPU و TPU في تحسين كفاءة الطاقة',
+                icon: 'fa-brain',
+                summary: 'تقييم شامل لدور وحدات معالجة الرسوميات (GPU) ووحدات معالجة الموترات (TPU) في تسريع الذكاء الاصطناعي ومعالجة حدود قانون مور ومعايير القياس.',
+                hasAcceleratorTable: true,
+                sections: [
+                    {
+                        heading: '1. لماذا ظهرت أهمية المعالجات المتخصصة؟',
+                        content: 'مع تباطؤ الزيادة التقليدية في سرعة المعالجات العامة نتيجة صعوبة تصغير الترانزستورات باستمرار وارتفاع التحديات المتعلقة بالطاقة والحرارة، اتجهت صناعة الحوسبة إلى تحسين الأداء بطرق أخرى. ومن أهم هذه الطرق تصميم معالجات متخصصة تنفذ أنواعًا محددة من العمليات بكفاءة أعلى من المعالج المركزي (CPU). ويُعد كل من معالج الرسوميات (GPU) ووحدة معالجة الموترات (TPU) مثالين بارزين؛ إذ صمما لتسريع العمليات المتوازية والحسابات المستخدمة بكثرة في الذكاء الاصطناعي.\n\nالفكرة الأساسية ليست أن هذه الوحدات تلغي الحاجة إلى المعالج المركزي، بل إنها تعمل معه. يتولى CPU إدارة النظام والمهام العامة، بينما ينفذ GPU أو TPU العمليات الحسابية المتكررة والواسعة بالتوازي. وعندما يكون التطبيق مناسبًا لطبيعة الوحدة المتخصصة، يمكن إنجاز عمل أكبر في وقت أقل وبطاقة أقل لكل عملية أو لكل نتيجة.'
+                    },
+                    {
+                        heading: '2. كيف يساعد GPU في كفاءة الطاقة؟',
+                        content: 'تحتوي وحدات معالجة الرسوميات على عدد كبير من وحدات الحساب الصغيرة التي تستطيع تنفيذ عمليات كثيرة في الوقت نفسه. وقد جعلها ذلك مناسبة لمعالجة الصور والفيديو والمحاكاة العلمية وتدريب نماذج التعلم العميق وتشغيلها. ففي الذكاء الاصطناعي تتكرر عمليات المصفوفات والمتجهات، ويمكن توزيع أجزاء كبيرة منها على آلاف وحدات التنفيذ بدل تنفيذها بالتتابع على عدد محدود من أنوية CPU.\n\nتتحقق فائدة الطاقة عندما يستطيع GPU إنجاز المهمة بسرعة وكفاءة أعلى من البديل العام. فقد يقل زمن تشغيل الخادم، أو يقل عدد الخوادم المطلوبة لتقديم مستوى معين من الأداء، أو ترتفع كمية العمل المنجز لكل واط. وتعرف هذه المقاييس باسم الأداء لكل واط أو الطاقة لكل عملية / طلب. لكن GPU نفسه قد يستهلك طاقة كهربائية مرتفعة أثناء الحمل الكامل، ولذلك لا يصح الحكم على كفاءته من قدرته الكهربائية القصوى وحدها؛ بل يجب مقارنة الطاقة المستهلكة لإنجاز المهمة نفسها.'
+                    },
+                    {
+                        heading: '3. دور TPU في تسريع الذكاء الاصطناعي',
+                        content: 'وحدة معالجة الموترات (TPU) هي معالج متخصص صمم لتسريع عمليات التعلم الآلي، وبخاصة عمليات ضرب المصفوفات والحسابات العددية التي تعتمد عليها الشبكات العصبية. ويستفيد تصميمها من وحدات حسابية متخصصة ومسارات بيانات وذاكرة عالية السرعة لتغذية العمليات بالبيانات وتقليل الوقت الضائع في نقلها.\n\nتساعد TPU على رفع كفاءة الطاقة عندما يكون الحمل مناسبًا لها، مثل تدريب نماذج التعلم العميق أو تشغيلها على نطاق واسع. فالتخصص يسمح بتقليل بعض الأعمال العامة غير الضرورية وتوجيه الموارد إلى العمليات الأكثر استخدامًا في النموذج. كما يمكن تشغيل عدد كبير من وحدات TPU ضمن منظومات مترابطة لتوزيع العمل. ومع ذلك، فإن الفائدة الفعلية تعتمد على تصميم النموذج والبرمجيات وحجم الدفعات وسرعة نقل البيانات، ولا تعني أن TPU هي الخيار الأفضل لكل تطبيق.'
+                    },
+                    {
+                        heading: '4. مقارنة موجزة بين CPU و GPU و TPU',
+                        content: 'يبين الجدول التوضيحي الفروق الجوهرية بين المعالج المركزي (CPU) ووحدة معالجة الرسوميات (GPU) ووحدة معالجة الموترات (TPU) من حيث الاستخدام الأبرز ونقاط القوة وحدود الاستخدام.'
+                    },
+                    {
+                        heading: '5. أبرز حدود المعالجات المتخصصة',
+                        content: '• أولاً: ليست كل البرامج قابلة للتوازي. فبعض المهام تعتمد على خطوات متتابعة أو عمليات منطقية متنوعة، وقد لا تستفيد كثيرًا من آلاف وحدات الحساب المتوازية. في هذه الحالات قد يكون CPU أكثر ملاءمة، وقد تؤدي إضافة GPU أو TPU إلى استهلاك طاقة إضافية دون تحسن متناسب في الأداء.\n\n• ثانياً: نقل البيانات قد يصبح عنق زجاجة. تحتاج الوحدات المتخصصة إلى نقل البيانات بينها وبين الذاكرة والمعالج أو بين وحدات متعددة. وقد يستهلك نقل البيانات وقتًا وطاقة، كما قد تبقى وحدات الحساب منتظرة إذا لم تصلها البيانات بالسرعة المطلوبة. لذلك تعتمد الكفاءة على الذاكرة وعرض النطاق والاتصال بين المكونات وليس على قوة المعالج وحدها.\n\n• ثالثاً: ارتفاع القدرة الكهربائية والحرارة. يمكن أن تستهلك مسرعات الذكاء الاصطناعي طاقة كبيرة عند تشغيلها بكامل طاقتها، وتنتج حرارة تتطلب تبريدًا فعالا. ويضيف التبريد ومعدات توزيع الكهرباء استهلاكًا إلى استهلاك المعالج نفسه. لذلك يجب حساب الطاقة على مستوى الخادم أو مركز البيانات، لا على مستوى الشريحة فقط.\n\n• رابعاً: التكلفة والتوافق والبرمجيات. قد تحتاج GPU و TPU إلى أدوات برمجية ومكتبات خاصة، وقد يتطلب نقل برنامج قائم إلى منصة متخصصة وقتًا وجهدًا. كما أن بعض وحدات التسريع تكون مرتبطة ببيئة برمجية أو بنية معينة، مما يقلل مرونة الاختيار ويزيد صعوبة نقل التطبيقات بين الأنظمة.\n\n• خامساً: الاستفادة غير الكاملة من العتاد. إذا كان حجم المهمة صغيرًا أو كان عدد الطلبات قليلا، فقد لا تعمل الوحدة المتخصصة بكفاءة عالية. كما أن تشغيل المسرّع دون استغلال كامل قدرته قد يجعل الطاقة المستهلكة لكل نتيجة أعلى مما هو متوقع. ويتطلب تحقيق الفائدة تجميع المهام وجدولتها وضبط حجم البيانات بما يناسب الجهاز.'
+                    },
+                    {
+                        heading: '6. تقييم مدى التحسن في كفاءة الطاقة',
+                        content: 'ساعدت المعالجات المتخصصة بدرجة كبيرة في رفع كفاءة الطاقة للأحمال التي صممت من أجلها، وخصوصا عمليات الذكاء الاصطناعي والحسابات المتوازية. فهي تتيح زيادة الأداء لكل واط، وتقلل الوقت اللازم لبعض المهام، وقد تمكّن مركز البيانات من إنجاز عمل أكبر بعدد أقل من الخوادم مقارنة باستخدام المعالجات العامة وحدها. ولهذا أصبحت جزءًا أساسيًا من البنية الحديثة للحوسبة عالية الأداء والذكاء الاصطناعي.\n\nلكن هذا التحسن ليس مطلقًا ولا يضمن انخفاض الاستهلاك الكلي لمراكز البيانات. فقد يؤدي انخفاض تكلفة تنفيذ المهمة أو تسارعها إلى زيادة استخدام التطبيقات وتشغيل نماذج أكبر وخدمة أعداد أكثر من المستخدمين. كذلك قد تكون قدرة المسرّع الواحد مرتفعة، وتضاف إليها طاقة الذاكرة والشبكات والتبريد. ومن ثم قد تتحسن كفاءة كل عملية، بينما ترتفع الكهرباء الإجمالية بسبب النمو الكبير في حجم العمل.\n\nالتقييم المتوازن هو أن GPU و TPU عالجا جزءًا مهما من آثار تباطؤ قانون مور عبر التخصص والتوازي، وحققا مكاسب واضحة في الأداء لكل واط عند اختيار الحمل المناسب. لكنهما لا يمثلان حلا شاملا لمشكلة الطاقة؛ إذ تتوقف النتيجة على نوع المهمة، وكفاءة البرمجيات، واستغلال العتاد، ونقل البيانات، والتبريد، ومعدل نمو الطلب على الخدمات الرقمية.'
+                    },
+                    {
+                        heading: '7. معايير الحكم على الكفاءة ومصادر هذا الجزء',
+                        content: 'لإجراء تقييم علمي عادل، ينبغي قياس الطاقة اللازمة لإنجاز مهمة محددة، مثل عدد الصور المعالجة أو عدد الرموز التي ينتجها نموذج ذكاء اصطناعي أو عدد العمليات الحسابية في الثانية لكل واط. كما ينبغي تثبيت ظروف الاختبار، مثل حجم النموذج ودقة الحساب وحجم البيانات وزمن الاستجابة، ومقارنة النظام الكامل بما فيه المعالج والذاكرة والشبكة والتبريد. بهذه الطريقة لا نقارن أرقام القدرة القصوى فقط، بل نقيس مقدار العمل المفيد الذي نحصل عليه مقابل الكهرباء المستهلكة.\n\nمصادر هذا الجزء:\n• Google Cloud: Cloud TPU documentation — وصف وحدات TPU واستخدامها في تدريب وتشغيل نماذج التعلم الآلي.\n• NVIDIA GPU Computing / Data Center GPU documentation — مبادئ الحوسبة المتوازية واستخدام وحدات GPU في مراكز البيانات.\n• US Department of Energy: reports and resources on data center energy efficiency — أهمية قياس استهلاك الطاقة على مستوى مركز البيانات.\n• SPEC: SPECpower_ssj2008 — معيار لقياس كفاءة الطاقة في خوادم المؤسسات تحت مستويات أداء مختلفة.'
+                    }
+                ]
+            }
+        };
+
+        // 3. قائمة المصادر والمراجع الكاملة (12 مرجعاً علمياً وتقنياً)
+        const referencesList = [
+            {
+                category: 'قانون مور',
+                title: 'Cramming More Components onto Integrated Circuits',
+                author: 'Moore, Gordon E. (1965)',
+                details: 'Electronics, Volume 38, Number 8 — المرجع التأسيسي لقانون مور وتطور كثافة الترانزستورات على الشرائح المتكاملة.',
+                url: 'https://newsroom.intel.com'
+            },
+            {
+                category: 'مواصفات المعالجات',
+                title: 'Intel Xeon Processor X5680 Product Specifications',
+                author: 'Intel Corporation (2010)',
+                details: 'مواصفات معالج Xeon X5680 بما في ذلك عدد الأنوية (6 أنوية / 12 خيطاً) والتردد (3.33 GHz) والقدرة الحرارية (TDP 130W).',
+                url: 'https://www.intel.com'
+            },
+            {
+                category: 'كفاءة الخوادم',
+                title: 'New servers deliver more performance, more savings, and faster estimated ROI',
+                author: 'Intel Corporation',
+                details: 'ورقة تقنية توضح مثال خادم ثنائي المقبس من جيل Xeon 5600 واستهلاك 383W أثناء النشاط مقارنة بالأجيال الأحدث.',
+                url: 'https://www.intel.com'
+            },
+            {
+                category: 'مواصفات المعالجات',
+                title: 'AMD EPYC 9965 & EPYC 9005 Series Processors Datasheet',
+                author: 'AMD (Advanced Micro Devices)',
+                details: 'مواصفات المعالج الحديث: 192 نواة و 384 خيطًا، و 12 قناة ذاكرة DDR5 حتى 6 تيرابايت، وقدرة حرارية TDP 500W.',
+                url: 'https://www.amd.com'
+            },
+            {
+                category: 'الذكاء الاصطناعي و TPU',
+                title: 'In-Datacenter Performance Analysis of a Tensor Processing Unit',
+                author: 'Jouppi, Norman P., et al. (2017)',
+                details: 'ISCA / ACM — دراسة علمية لتحليل الأداء وكفاءة الطاقة لوحدات معالجة الموترات (TPU) داخل مراكز البيانات.',
+                url: 'https://doi.org/10.1145/3140659.3080246'
+            },
+            {
+                category: 'الذكاء الاصطناعي و TPU',
+                title: 'Cloud TPU Documentation',
+                author: 'Google Cloud',
+                details: 'الوثائق الرسمية لوصف وحدات TPU ومعماريتها واستخدامها في تدريب وتشغيل نماذج التعلم الآلي والشبكات العصبية.',
+                url: 'https://cloud.google.com/tpu/docs'
+            },
+            {
+                category: 'الحوسبة المتوازية GPU',
+                title: 'GPU Computing / Data Center GPU Documentation',
+                author: 'NVIDIA Corporation',
+                details: 'مبادئ الحوسبة المتوازية واستخدام وحدات معالجة الرسوميات (GPU) في مراكز البيانات والذكاء الاصطناعي.',
+                url: 'https://docs.nvidia.com/cuda'
+            },
+            {
+                category: 'كفاءة مراكز البيانات',
+                title: 'Policies for Data Centre Energy Efficiency: Scope, Trends and Availability of Data',
+                author: 'International Energy Agency (IEA) 4E (2023)',
+                details: 'تقرير وكالة الطاقة الدولية حول اتجاهات استهلاك الطاقة وسياسات تحسين الكفاءة في مراكز البيانات العالمية.',
+                url: 'https://www.iea-4e.org'
+            },
+            {
+                category: 'كفاءة مراكز البيانات',
+                title: 'Efficiency and Power Usage Effectiveness (PUE)',
+                author: 'Google Data Centers',
+                details: 'شرح مؤشر كفاءة استخدام الطاقة PUE وطرق تقليل الطاقة المهدرة في التبريد والبنية التحتية لمراكز البيانات.',
+                url: 'https://www.datacenters.google/efficiency'
+            },
+            {
+                category: 'معايير القياس',
+                title: 'SPECpower_ssj2008 Benchmark Standard',
+                author: 'Standard Performance Evaluation Corporation (SPEC)',
+                details: 'معيار قياس أداء الخوادم مقابل استهلاك الطاقة تحت مستويات أداء وحمل مختلفة.',
+                url: 'https://www.spec.org/power_ssj2008'
+            },
+            {
+                category: 'كفاءة مراكز البيانات',
+                title: 'Reports and Resources on Data Center Energy Efficiency',
+                author: 'US Department of Energy (DOE)',
+                details: 'تقارير وموارد وزارة الطاقة الأمريكية حول أهمية قياس استهلاك الطاقة والتبريد على مستوى مركز البيانات الكامل.',
+                url: 'https://www.energy.gov'
+            },
+            {
+                category: 'هندسة الحوسبة',
+                title: 'The Datacenter as a Computer: Designing Warehouse-Scale Machines',
+                author: 'Barroso, Luiz André, Urs Hölzle, and Parthasarathy Ranganathan',
+                details: 'Morgan & Claypool — مرجع هندسي شامل يتناول فصول كفاءة الطاقة وقياس مؤشرات PUE و SPUE في مراكز البيانات.',
+                url: 'https://research.google'
+            }
+        ];
+
+        // 4. نظام التنقل بين الصفحات
+        let currentPage = 'home';
+
+        function navigateTo(pageId) {
+            currentPage = pageId;
+            
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.page === pageId) {
+                    btn.className = 'nav-tab px-3 py-2 rounded-xl bg-gradient-to-r from-[#7c3aed] to-[#a855f7] text-white border border-purple-300/70 shadow-[0_0_18px_rgba(168,85,247,0.55)] transition-all cursor-pointer';
+                } else {
+                    btn.className = 'nav-tab px-3 py-2 rounded-xl bg-[#0c0418] text-purple-200 hover:bg-purple-900/50 border border-purple-800/60 transition-all cursor-pointer';
+                }
+            });
+
+            const container = document.getElementById('pageContainer');
+            
+            if (pageId === 'home') {
+                container.innerHTML = renderHomePage();
+            } else if (pageId === 'interactive') {
+                container.innerHTML = renderInteractivePage();
+                recalculateSimulator();
+            } else if (pageId === 'sources') {
+                container.innerHTML = renderSourcesPage();
+            } else if (researchDatabase[pageId]) {
+                container.innerHTML = renderStudentPage(researchDatabase[pageId]);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // قالب الصفحة الرئيسية
+        function renderHomePage() {
+            const studentsList = Object.values(researchDatabase);
+            return `
+                <!-- بانر العنوان الرئيسي -->
+                <section class="rounded-3xl card-abyss p-7 sm:p-11 purple-glow relative overflow-hidden">
+                    <div class="max-w-4xl">
+                        <div class="flex flex-wrap items-center gap-2 mb-4">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#160829] border border-purple-500/60 text-purple-200 font-mono text-xs">
+                                <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-ping"></span>
+                                <span>العالم الرقمي • Digital World (DW)</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-fuchsia-950/90 border border-fuchsia-400/60 text-fuchsia-200 text-xs font-bold">
+                                <i class="fa-solid fa-crown text-amber-300"></i>
+                                <span>Leader / Boss: عبد الرحمن سمير محمد</span>
+                            </span>
+                        </div>
+
+                        <h1 class="text-3xl sm:text-5xl font-display font-black text-white leading-tight mb-3 glitch-text" data-text="قانون مور وطاقة الخوادم">
+                            قانون مور وطاقة الخوادم
+                        </h1>
+                        <h2 class="text-lg sm:text-2xl font-bold text-purple-300 mb-6 horror-flicker">
+                            بين كفاءة المعالجات والطلب المتزايد على الحوسبة
+                        </h2>
+                        <div class="p-5 rounded-2xl bg-black/70 border-r-4 border-fuchsia-500 text-purple-100/95 text-sm sm:text-base leading-relaxed">
+                            <strong class="text-fuchsia-300 block mb-1.5"><i class="fa-solid fa-circle-question ml-1.5"></i>السؤال الرئيس للبحث:</strong>
+                            ما أثر استمرار تصغير حجم معالجات الحواسيب تطبيقا لقانون مور على خفض استهلاك الطاقة الكهربائية في أجهزة الخوادم؟ وكيف تطورت المعالجات والحواسيب منذ الأربعينيات حتى اليوم، وما أثر كل جيل في استهلاك الطاقة لكل عملية حسابية؟
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 mt-6">
+                            <button onclick="navigateTo('interactive')" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#d946ef] hover:opacity-95 text-white font-bold text-xs sm:text-sm border border-purple-300/60 shadow-[0_0_20px_rgba(168,85,247,0.45)] flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <span>البيانات التفاعلية والمقارنات</span>
+                            </button>
+                            <button onclick="navigateTo('sources')" class="px-5 py-3 rounded-2xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 font-bold text-xs sm:text-sm border border-fuchsia-500/50 flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-book-bookmark"></i>
+                                <span>المصادر والمراجع (12 مرجعاً)</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- بطاقات الطلاب المستقلة -->
+                <section>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+                        <h3 class="text-xl sm:text-2xl font-display font-black text-white flex items-center gap-2.5">
+                            <i class="fa-solid fa-users-viewfinder text-fuchsia-400"></i>
+                            <span>أعضاء فريق العالم الرقمي (DW) وأبحاثهم الكاملة</span>
+                        </h3>
+                        <span class="text-xs text-purple-300 font-mono">اضغط على اسم أي طالب لعرض جزئه كاملاً</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${studentsList.map(st => `
+                            <div onclick="navigateTo('${st.id}')" class="rounded-3xl card-abyss ${st.isLeader ? 'border-fuchsia-400/70 shadow-[0_0_30px_rgba(217,70,239,0.28)]' : ''} p-6 flex flex-col justify-between cursor-pointer group">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-4">
+                                        <span class="px-3 py-1 rounded-full bg-[#160829] border border-purple-600/60 text-purple-200 text-xs font-bold">
+                                            ${st.partBadge}
+                                        </span>
+                                        ${st.isLeader ? `
+                                            <span class="px-2.5 py-1 rounded-full bg-fuchsia-950 border border-fuchsia-400/70 text-amber-300 font-mono text-[11px] font-bold flex items-center gap-1">
+                                                <i class="fa-solid fa-crown"></i> Leader
+                                            </span>
+                                        ` : `
+                                            <div class="w-10 h-10 rounded-xl bg-purple-950/80 border border-purple-500/40 flex items-center justify-center text-purple-300 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                                                <i class="fa-solid ${st.icon}"></i>
+                                            </div>
+                                        `}
+                                    </div>
+                                    <h4 class="text-xl font-black text-white mb-2 group-hover:text-fuchsia-300 transition-colors">
+                                        ${st.studentName}
+                                    </h4>
+                                    <h5 class="text-sm font-bold text-purple-300 mb-3 leading-snug">
+                                        ${st.title}
+                                    </h5>
+                                    <p class="text-xs text-purple-200/75 leading-relaxed mb-5">
+                                        ${st.summary}
+                                    </p>
+                                </div>
+                                <div class="pt-3 border-t border-purple-800/60 flex items-center justify-between text-xs font-bold text-fuchsia-300 group-hover:text-white">
+                                    <span>قراءة الجزء الكامل للطالب</span>
+                                    <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+                                </div>
+                            </div>
+                        `).join('')}
+
+                        <!-- بطاقة صفحة المصادر المستقلة -->
+                        <div onclick="navigateTo('sources')" class="rounded-3xl bg-gradient-to-br from-[#230b42] to-[#0c0418] border border-fuchsia-500/60 p-6 flex flex-col justify-between cursor-pointer group hover:shadow-[0_0_32px_rgba(217,70,239,0.4)] transition-all">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="px-3 py-1 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/50 text-fuchsia-200 text-xs font-bold">
+                                        صفحة مستقلة
+                                    </span>
+                                    <div class="w-10 h-10 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/50 flex items-center justify-center text-fuchsia-300">
+                                        <i class="fa-solid fa-book-bookmark"></i>
+                                    </div>
+                                </div>
+                                <h4 class="text-xl font-black text-white mb-2">
+                                    المصادر والمراجع العلمية
+                                </h4>
+                                <p class="text-xs text-purple-200/80 leading-relaxed mb-5">
+                                    صفحة مستقلة تضم جميع المراجع الأكاديمية والتقنية الـ 12 الواردة في البحث (Gordon Moore 1965، Intel، AMD، Google TPU، NVIDIA، IEA 4E، SPECpower) مع التصفية ونسخ التوثيق.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-purple-800/60 flex items-center justify-between text-xs font-bold text-fuchsia-300">
+                                <span>فتح صفحة المصادر والمراجع</span>
+                                <i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // قالب صفحة الطالب المستقلة بالنص الكامل غير المختصر
+        function renderStudentPage(student) {
+            const keys = Object.keys(researchDatabase);
+            const currentIndex = keys.indexOf(student.id);
+            const prevStudent = currentIndex > 0 ? researchDatabase[keys[currentIndex - 1]] : null;
+            const nextStudent = currentIndex < keys.length - 1 ? researchDatabase[keys[currentIndex + 1]] : null;
+
+            return `
+                <!-- رأس صفحة الطالب -->
+                <div class="rounded-3xl card-abyss ${student.isLeader ? 'border-fuchsia-400/70' : ''} p-6 sm:p-10 purple-glow">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-4 py-1.5 rounded-full bg-purple-900/75 border border-purple-500/60 text-purple-200 text-xs font-bold">
+                                ${student.partBadge}
+                            </span>
+                            ${student.isLeader ? `
+                                <span class="px-3.5 py-1.5 rounded-full bg-fuchsia-950 border border-fuchsia-400/70 text-amber-300 font-mono text-xs font-bold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-crown"></i>
+                                    <span>Leader / Boss</span>
+                                </span>
+                            ` : ''}
+                        </div>
+                        <button onclick="navigateTo('home')" class="text-xs font-bold text-purple-300 hover:text-white flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>العودة للرئيسية</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-[#160829] border border-fuchsia-500/70 flex items-center justify-center text-fuchsia-300 text-2xl shrink-0 shadow-[0_0_20px_rgba(217,70,239,0.35)]">
+                            <i class="fa-solid ${student.icon}"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-purple-400 font-bold mb-1">إعداد الطالب:</div>
+                            <h1 class="text-2xl sm:text-4xl font-display font-black text-white glitch-text" data-text="${student.studentName}">
+                                ${student.studentName}
+                            </h1>
+                        </div>
+                    </div>
+
+                    <h2 class="text-lg sm:text-xl font-bold text-purple-300 mt-2">
+                        ${student.title}
+                    </h2>
+                </div>
+
+                <!-- جداول البحث الأصلية عند الطالب الرابع والخامس -->
+                ${student.hasServerTable ? renderServerComparisonTable() : ''}
+                ${student.hasAcceleratorTable ? renderAcceleratorComparisonTable() : ''}
+
+                <!-- فقرات البحث الكاملة الخاصة بالطالب -->
+                <div class="space-y-5">
+                    ${student.sections.map((sec, i) => `
+                        <article class="rounded-2xl card-abyss p-6 sm:p-7">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-fuchsia-300 mb-3.5 flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-purple-900/85 border border-purple-500/60 text-xs font-mono flex items-center justify-center text-white shrink-0">
+                                    ${i + 1}
+                                </span>
+                                <span>${sec.heading}</span>
+                            </h3>
+                            <div class="text-purple-100/95 text-sm sm:text-base leading-loose whitespace-pre-line">
+                                ${sec.content}
+                            </div>
+                        </article>
+                    `).join('')}
+                </div>
+
+                <!-- أزرار التنقل بين الطلاب -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
+                    ${prevStudent ? `
+                        <button onclick="navigateTo('${prevStudent.id}')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl card-abyss text-purple-200 hover:text-white text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>السابق: ${prevStudent.studentName}</span>
+                        </button>
+                    ` : '<div></div>'}
+
+                    ${nextStudent ? `
+                        <button onclick="navigateTo('${nextStudent.id}')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#a855f7] hover:opacity-95 text-white text-sm font-bold border border-purple-300/60 shadow-[0_0_20px_rgba(168,85,247,0.45)] flex items-center justify-center gap-2 cursor-pointer">
+                            <span>التالي: ${nextStudent.studentName}</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    ` : `
+                        <button onclick="navigateTo('interactive')" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#7c3aed] to-[#d946ef] text-white text-sm font-bold border border-purple-300/60 shadow-[0_0_20px_rgba(168,85,247,0.45)] flex items-center justify-center gap-2 cursor-pointer">
+                            <span>الانتقال إلى البيانات التفاعلية والمقارنات</span>
+                            <i class="fa-solid fa-chart-line"></i>
+                        </button>
+                    `}
+                </div>
+            `;
+        }
+
+        function renderServerComparisonTable() {
+            return `
+                <div class="rounded-3xl card-abyss p-6 sm:p-8 border border-purple-500/60 purple-glow">
+                    <h3 class="text-xl font-black text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-table text-fuchsia-400"></i>
+                        <span>جدول مقارنة المواصفات الأساسية (خادم 2010 مقابل خادم حديث)</span>
+                    </h3>
+                    <div class="overflow-x-auto rounded-2xl border border-purple-700/60">
+                        <table class="w-full text-right text-xs sm:text-sm">
+                            <thead class="bg-[#160829] text-purple-200">
+                                <tr>
+                                    <th class="p-3.5 border-b border-purple-700">عنصر المقارنة</th>
+                                    <th class="p-3.5 border-b border-purple-700">خادم نموذجي عام 2010</th>
+                                    <th class="p-3.5 border-b border-purple-700 text-fuchsia-300">خادم حديث (مثال: EPYC 9965)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-purple-900/60 bg-black/60 text-purple-100">
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-300">المعالج</td>
+                                    <td class="p-3.5">معالجان Intel Xeon X5680</td>
+                                    <td class="p-3.5 font-semibold">معالج AMD EPYC 9965 واحد</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-300">الأنوية / الخيوط</td>
+                                    <td class="p-3.5">12 نواة / 24 خيطًا إجمالاً</td>
+                                    <td class="p-3.5 font-semibold text-fuchsia-300">192 نواة / 384 خيطًا</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-300">التردد</td>
+                                    <td class="p-3.5">3.33 جيجاهرتز لكل معالج</td>
+                                    <td class="p-3.5">أساسي 2.25 جيجاهرتز ويصل إلى 3.7 جيجاهرتز</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-300">الذاكرة</td>
+                                    <td class="p-3.5">ذاكرة DDR3 السعة القصوى تعتمد على اللوحة وعدد وحدات الذاكرة وكانت أقل بكثير من منصات اليوم</td>
+                                    <td class="p-3.5">ذاكرة DDR5 يدعم المعالج حتى 6 تيرابايت وفق مواصفات AMD</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-300">عرض نطاق الذاكرة</td>
+                                    <td class="p-3.5">أقل بكثير من منصات DDR5 الحديثة</td>
+                                    <td class="p-3.5">12 قناة ذاكرة DDR5، وسرعة تصل إلى 6400</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-300">قدرة المعالج الحرارية (TDP)</td>
+                                    <td class="p-3.5">130 واط لكل معالج (260 واط للمعالجين)</td>
+                                    <td class="p-3.5">500 واط للمعالج</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-bold text-purple-300">استهلاك الخادم الكامل</td>
+                                    <td class="p-3.5">قدرته إنتل في مثال خادم ثنائي المقبس من جيل Xeon 5600 بنحو 383 واط أثناء النشاط</td>
+                                    <td class="p-3.5">لا يوجد رقم ثابت؛ يعتمد على اللوحة والذاكرة والأقراص والمراوح ومزودات الطاقة والحمل الفعلي</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAcceleratorComparisonTable() {
+            return `
+                <div class="rounded-3xl card-abyss p-6 sm:p-8 border border-purple-500/60 purple-glow">
+                    <h3 class="text-xl font-black text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-table text-fuchsia-400"></i>
+                        <span>جدول مقارنة موجزة بين CPU و GPU و TPU</span>
+                    </h3>
+                    <div class="overflow-x-auto rounded-2xl border border-purple-700/60">
+                        <table class="w-full text-right text-xs sm:text-sm">
+                            <thead class="bg-[#160829] text-purple-200">
+                                <tr>
+                                    <th class="p-3.5 border-b border-purple-700">نوع المعالج</th>
+                                    <th class="p-3.5 border-b border-purple-700">الاستخدام الأبرز</th>
+                                    <th class="p-3.5 border-b border-purple-700">نقطة القوة</th>
+                                    <th class="p-3.5 border-b border-purple-700">حدود الاستخدام</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-purple-900/60 bg-black/60 text-purple-100">
+                                <tr>
+                                    <td class="p-3.5 font-mono font-bold text-purple-300">CPU</td>
+                                    <td class="p-3.5">مهام النظام والبرامج العامة</td>
+                                    <td class="p-3.5">مرونة عالية وتنوع في المهام</td>
+                                    <td class="p-3.5 text-purple-300/85">أقل كفاءة في بعض الأحمال المتوازية الضخمة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-mono font-bold text-fuchsia-300">GPU</td>
+                                    <td class="p-3.5">الرسوميات والحوسبة المتوازية والذكاء الاصطناعي</td>
+                                    <td class="p-3.5">عدد كبير من وحدات الحساب المتوازية</td>
+                                    <td class="p-3.5 text-purple-300/85">استهلاك مرتفع عند الحمل الكبير، وليس مثاليًا لكل مهمة</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3.5 font-mono font-bold text-cyan-300">TPU</td>
+                                    <td class="p-3.5">تدريب وتشغيل نماذج التعلم الآلي والشبكات العصبية</td>
+                                    <td class="p-3.5">تسريع عمليات الموترات الشائعة في الشبكات العصبية</td>
+                                    <td class="p-3.5 text-purple-300/85">تخصص أكبر واعتماد على توافق البرامج</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 5. قالب صفحة البيانات التفاعلية والمقارنات والمحاكي الهندسي
+        function renderInteractivePage() {
+            return `
+                <div class="rounded-3xl card-abyss p-6 sm:p-10 purple-glow">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <span class="px-4 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-400/50 text-cyan-300 text-xs font-bold">
+                            لوحة البيانات التفاعلية والمحاكاة الهندسية
+                        </span>
+                        <button onclick="navigateTo('home')" class="text-xs font-bold text-purple-300 hover:text-white flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>العودة للرئيسية</span>
+                        </button>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-4xl font-display font-black text-white mb-3 glitch-text" data-text="البيانات التفاعلية والمقارنات">
+                        البيانات التفاعلية والمقارنات
+                    </h1>
+                    <p class="text-purple-200/85 text-sm sm:text-base">
+                        محاكي هندسي لحساب استهلاك الطاقة السنوي ومؤشر <strong class="text-cyan-300">PUE</strong> وتوفير الطاقة عند دمج الخوادم القديمة (2010) بخوادم حديثة (EPYC 9965)، مع رسوم بيانية تفاعلية ومقارنات المعالجات.
+                    </p>
+                </div>
+
+                <!-- المحاكي الهندسي لحساب الطاقة السنوية ومؤشر PUE وتوفير دمج الخوادم -->
+                <div class="rounded-3xl card-abyss p-6 sm:p-8 border border-purple-500/60 purple-glow">
+                    <h2 class="text-xl sm:text-2xl font-black text-white mb-2 flex items-center gap-2.5">
+                        <i class="fa-solid fa-sliders text-fuchsia-400"></i>
+                        <span>المحاكي الهندسي لاستهلاك الطاقة السنوي ومؤشر PUE ودمج الخوادم</span>
+                    </h2>
+                    <p class="text-xs text-purple-300/80 mb-6">
+                        اضبط معاملات مركز البيانات لمحاكاة التوفير السنوي بالكيلوواط/ساعة عند استبدال خوادم عام 2010 بخادم حديث عالي الكثافة:
+                    </p>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                        <div class="p-4 rounded-2xl bg-black/65 border border-purple-800/70">
+                            <div class="flex justify-between text-xs font-bold mb-2">
+                                <span class="text-purple-300">عدد خوادم 2010 القديمة المستبدلة:</span>
+                                <span id="oldServersLabel" class="font-mono text-fuchsia-300 text-sm">10 خوادم</span>
+                            </div>
+                            <input type="range" id="oldServersSlider" min="2" max="32" value="10" oninput="recalculateSimulator()" class="w-full accent-fuchsia-500 cursor-pointer">
+                            <p class="text-[11px] text-purple-400/80 mt-2">كل خادم 2010 ثنائي المقبس يستهلك ~383W أثناء النشاط (12 نواة).</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-black/65 border border-purple-800/70">
+                            <div class="flex justify-between text-xs font-bold mb-2">
+                                <span class="text-purple-300">مؤشر كفاءة البنية التحتية (PUE):</span>
+                                <span id="pueSimLabel" class="font-mono text-cyan-300 text-sm">1.35</span>
+                            </div>
+                            <input type="range" id="pueSimSlider" min="1.10" max="2.20" step="0.05" value="1.35" oninput="recalculateSimulator()" class="w-full accent-cyan-400 cursor-pointer">
+                            <p class="text-[11px] text-purple-400/80 mt-2">1.10 مراكز فائقة الكفاءة • 1.35 حديث • 2.00 مراكز تقليدية قديمة.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-black/65 border border-purple-800/70">
+                            <div class="flex justify-between text-xs font-bold mb-2">
+                                <span class="text-purple-300">نسبة الحمل التشغيلي للخادم الحديث:</span>
+                                <span id="loadSimLabel" class="font-mono text-purple-300 text-sm">75%</span>
+                            </div>
+                            <input type="range" id="loadSimSlider" min="30" max="100" step="5" value="75" oninput="recalculateSimulator()" class="w-full accent-purple-500 cursor-pointer">
+                            <p class="text-[11px] text-purple-400/80 mt-2">يحدد استهلاك الخادم الحديث (معالج EPYC 9965 بقدرة TDP 500W).</p>
+                        </div>
+                    </div>
+
+                    <!-- نتائج المحاكاة والرسوم البيانية التفاعلية -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="p-4 rounded-2xl bg-[#160829] border border-purple-700/60">
+                            <span class="text-xs text-purple-300 block mb-1">الاستهلاك السنوي (خوادم 2010):</span>
+                            <strong id="oldAnnualKwh" class="font-mono text-xl sm:text-2xl font-black text-rose-300">45,293 kWh</strong>
+                            <span class="text-[11px] text-purple-400 block mt-1">شاملاً معامل التبريد PUE</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#160829] border border-purple-700/60">
+                            <span class="text-xs text-purple-300 block mb-1">الاستهلاك السنوي (الخادم الحديث):</span>
+                            <strong id="newAnnualKwh" class="font-mono text-xl sm:text-2xl font-black text-cyan-300">7,096 kWh</strong>
+                            <span class="text-[11px] text-purple-400 block mt-1">مع قدرة حسابية أعلى بكثير</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-[#230b42] to-[#160829] border border-emerald-500/60">
+                            <span class="text-xs text-emerald-300 block mb-1">التوفير السنوي الصافي في الطاقة:</span>
+                            <strong id="savedAnnualKwh" class="font-mono text-xl sm:text-2xl font-black text-emerald-400">38,197 kWh</strong>
+                            <span id="savedPercentBadge" class="text-[11px] text-emerald-200 block mt-1">بنسبة توفير 84.3%</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-[#160829] border border-fuchsia-600/60">
+                            <span class="text-xs text-fuchsia-300 block mb-1">مضاعفة الأنوية المتاحة:</span>
+                            <strong id="coreGainRatio" class="font-mono text-xl sm:text-2xl font-black text-white">120 → 192 نواة</strong>
+                            <span class="text-[11px] text-purple-300 block mt-1">في حيز خادم واحد فقط!</span>
+                        </div>
+                    </div>
+
+                    <!-- رسم بياني شريطي تفاعلي للمقارنة -->
+                    <div class="p-5 rounded-2xl bg-black/70 border border-purple-800/70 space-y-4">
+                        <h4 class="text-sm font-bold text-white">المقارنة البصرية للاستهلاك السنوي للطاقة (kWh / سنة):</h4>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-rose-300 font-bold">مجموعة خوادم عام 2010 القديمة (مع التبريد PUE)</span>
+                                <span id="barOldText" class="font-mono text-rose-200">45,293 kWh</span>
+                            </div>
+                            <div class="w-full h-4 rounded-full bg-purple-950 overflow-hidden">
+                                <div id="barOldFill" class="h-full bg-gradient-to-r from-rose-700 to-fuchsia-600 rounded-full transition-all duration-300" style="width: 100%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs mb-1">
+                                <span class="text-cyan-300 font-bold">الخادم الحديث المدمج AMD EPYC 9965 (مع التبريد PUE)</span>
+                                <span id="barNewText" class="font-mono text-cyan-200">7,096 kWh</span>
+                            </div>
+                            <div class="w-full h-4 rounded-full bg-purple-950 overflow-hidden">
+                                <div id="barNewFill" class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300" style="width: 16%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الرسوم البيانية المقارنة للأنوية وعرض النطاق والذاكرة -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="rounded-3xl card-abyss p-6">
+                        <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-microchip text-purple-400"></i>
+                            <span>مقارنة كثافة الأنوية والخيوط (16x قفزة)</span>
+                        </h3>
+                        <div class="space-y-4 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-purple-300">2010: معالجان Intel Xeon X5680</span>
+                                    <span class="font-mono text-purple-200">12 نواة / 24 خيطاً</span>
+                                </div>
+                                <div class="w-full h-3.5 rounded-full bg-purple-950">
+                                    <div class="h-full bg-purple-600 rounded-full" style="width: 6.25%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-fuchsia-300 font-bold">حديث: معالج واحد AMD EPYC 9965</span>
+                                    <span class="font-mono text-white font-bold">192 نواة / 384 خيطاً</span>
+                                </div>
+                                <div class="w-full h-3.5 rounded-full bg-purple-950">
+                                    <div class="h-full bg-gradient-to-r from-purple-500 to-fuchsia-500 rounded-full shadow-[0_0_12px_#d946ef]" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl card-abyss p-6">
+                        <h3 class="text-lg font-black text-white mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-memory text-cyan-400"></i>
+                            <span>تطور معمارية الذاكرة وعرض النطاق</span>
+                        </h3>
+                        <div class="space-y-4 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-purple-300">2010: ذاكرة DDR3 (قنوات محدودة)</span>
+                                    <span class="font-mono text-purple-200">سعة وعرض نطاق محدودان</span>
+                                </div>
+                                <div class="w-full h-3.5 rounded-full bg-purple-950">
+                                    <div class="h-full bg-purple-600 rounded-full" style="width: 15%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-cyan-300 font-bold">حديث: ذاكرة DDR5 (12 قناة بسرعة 6400)</span>
+                                    <span class="font-mono text-white font-bold">حتى 6 تيرابايت للمعالج</span>
+                                </div>
+                                <div class="w-full h-3.5 rounded-full bg-purple-950">
+                                    <div class="h-full bg-gradient-to-r from-cyan-500 to-purple-500 rounded-full shadow-[0_0_12px_#22d3ee]" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                ${renderServerComparisonTable()}
+                ${renderAcceleratorComparisonTable()}
+            `;
+        }
+
+        function recalculateSimulator() {
+            const oldCountEl = document.getElementById('oldServersSlider');
+            const pueEl = document.getElementById('pueSimSlider');
+            const loadEl = document.getElementById('loadSimSlider');
+            if (!oldCountEl || !pueEl || !loadEl) return;
+
+            const oldCount = parseInt(oldCountEl.value, 10);
+            const pue = parseFloat(pueEl.value);
+            const loadPct = parseInt(loadEl.value, 10);
+
+            document.getElementById('oldServersLabel').textContent = `${oldCount} خوادم`;
+            document.getElementById('pueSimLabel').textContent = pue.toFixed(2);
+            document.getElementById('loadSimLabel').textContent = `${loadPct}%`;
+
+            // خادم 2010 يستهلك 383 واط أثناء النشاط * 8760 ساعة في السنة / 1000 * PUE
+            const oldAnnual = Math.round((oldCount * 383 * 8760 / 1000) * pue);
+            // خادم حديث بقدرة أساسية 150W + (500W * نسبة الحمل) * 8760 / 1000 * PUE
+            const modernWatts = 150 + (500 * (loadPct / 100));
+            const newAnnual = Math.round((modernWatts * 8760 / 1000) * pue);
+
+            const saved = Math.max(0, oldAnnual - newAnnual);
+            const savedPct = oldAnnual > 0 ? ((saved / oldAnnual) * 100).toFixed(1) : 0;
+
+            document.getElementById('oldAnnualKwh').textContent = `${oldAnnual.toLocaleString('en-US')} kWh`;
+            document.getElementById('newAnnualKwh').textContent = `${newAnnual.toLocaleString('en-US')} kWh`;
+            document.getElementById('savedAnnualKwh').textContent = `${saved.toLocaleString('en-US')} kWh`;
+            document.getElementById('savedPercentBadge').textContent = `بنسبة توفير ${savedPct}%`;
+            document.getElementById('coreGainRatio').textContent = `${oldCount * 12} → 192 نواة`;
+
+            document.getElementById('barOldText').textContent = `${oldAnnual.toLocaleString('en-US')} kWh`;
+            document.getElementById('barNewText').textContent = `${newAnnual.toLocaleString('en-US')} kWh`;
+
+            const maxVal = Math.max(oldAnnual, newAnnual, 1);
+            document.getElementById('barOldFill').style.width = `${(oldAnnual / maxVal) * 100}%`;
+            document.getElementById('barNewFill').style.width = `${Math.max(5, (newAnnual / maxVal) * 100)}%`;
+        }
+
+        // 6. قالب صفحة المصادر والمراجع المستقلة تماماً (12 مرجعاً)
+        function renderSourcesPage() {
+            const categories = ['الكل', ...new Set(referencesList.map(r => r.category))];
+            return `
+                <div class="rounded-3xl card-abyss p-6 sm:p-10 purple-glow">
+                    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                        <span class="px-4 py-1.5 rounded-full bg-fuchsia-950/90 border border-fuchsia-400/60 text-fuchsia-200 text-xs font-bold">
+                            صفحة مستقلة • المصادر والمراجع العلمية (12 مرجعاً)
+                        </span>
+                        <button onclick="navigateTo('home')" class="text-xs font-bold text-purple-300 hover:text-white flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span>العودة للرئيسية</span>
+                        </button>
+                    </div>
+
+                    <h1 class="text-2xl sm:text-4xl font-display font-black text-white mb-3 glitch-text" data-text="المصادر والمراجع العلمية">
+                        المصادر والمراجع العلمية
+                    </h1>
+                    <p class="text-purple-200/85 text-sm sm:text-base mb-6">
+                        جميع المراجع الأكاديمية والوثائق التقنية الرسمية الواردة في البحث العلمي لمجموعة <strong class="text-fuchsia-300">العالم الرقمي (DW)</strong>، مع إمكانية التصفية حسب التخصص ونسخ التوثيق العلمي.
+                    </p>
+
+                    <!-- أزرار التصفية حسب التصنيف -->
+                    <div class="flex flex-wrap gap-2">
+                        ${categories.map((cat, idx) => `
+                            <button onclick="filterReferences('${cat}')" data-ref-cat="${cat}" class="ref-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold ${idx === 0 ? 'bg-gradient-to-r from-[#7c3aed] to-[#a855f7] text-white' : 'bg-black/65 text-purple-200 border border-purple-800/70 hover:bg-purple-900/50'} transition-all cursor-pointer">
+                                ${cat}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div id="referencesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    ${referencesList.map((ref, idx) => `
+                        <div class="ref-card rounded-2xl card-abyss p-6 flex flex-col justify-between" data-category="${ref.category}">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-3">
+                                    <span class="px-3 py-1 rounded-lg bg-[#160829] border border-purple-600/60 text-fuchsia-300 text-[11px] font-bold">
+                                        #${idx + 1} • ${ref.category}
+                                    </span>
+                                    <span class="font-mono text-xs text-purple-300">${ref.author}</span>
+                                </div>
+                                <h3 dir="ltr" class="font-mono text-sm sm:text-base font-bold text-white mb-2 text-left">
+                                    ${ref.title}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-purple-200/85 leading-relaxed mb-4">
+                                    ${ref.details}
+                                </p>
+                            </div>
+                            <div class="flex items-center justify-between pt-3 border-t border-purple-800/60">
+                                <a href="${ref.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-bold text-fuchsia-400 hover:text-fuchsia-300">
+                                    <span>فتح الرابط المرجعي</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <button onclick="copyCitationText('${ref.author} - ${ref.title}', this)" class="px-3 py-1.5 rounded-xl bg-purple-950/80 hover:bg-purple-800 text-xs text-purple-200 hover:text-white border border-purple-700/60 flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>نسخ التوثيق العلمي</span>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function filterReferences(category) {
+            document.querySelectorAll('.ref-filter-btn').forEach(btn => {
+                if (btn.dataset.refCat === category) {
+                    btn.className = 'ref-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#7c3aed] to-[#a855f7] text-white transition-all cursor-pointer';
+                } else {
+                    btn.className = 'ref-filter-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-black/65 text-purple-200 border border-purple-800/70 hover:bg-purple-900/50 transition-all cursor-pointer';
+                }
+            });
+
+            document.querySelectorAll('.ref-card').forEach(card => {
+                if (category === 'الكل' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function copyCitationText(text, btnEl) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            const oldHtml = btnEl.innerHTML;
+            btnEl.innerHTML = '<i class="fa-solid fa-check text-emerald-400"></i><span class="text-emerald-400">تم النسخ</span>';
+            setTimeout(() => { btnEl.innerHTML = oldHtml; }, 2000);
+        }
+
+        // 7. البحث الفوري الشامل في الهيدر
+        const globalSearchInput = document.getElementById('globalSearchInput');
+        const searchResultsBox = document.getElementById('searchResultsBox');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+        globalSearchInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            if (!q) {
+                searchResultsBox.classList.add('hidden');
+                clearSearchBtn.classList.add('hidden');
+                return;
+            }
+            clearSearchBtn.classList.remove('hidden');
+
+            const matches = [];
+            if ('المصادر والمراجع'.includes(q) || 'مراجع'.includes(q) || 'مصادر'.includes(q)) {
+                matches.push({ page: 'sources', title: 'صفحة المصادر والمراجع العلمية (12 مرجعاً)', snippet: 'عرض جميع المراجع الأكاديمية والتقنية للبحث مع التصفية ونسخ التوثيق.' });
+            }
+            if ('البيانات التفاعلية والمقارنات'.includes(q) || 'محاكي'.includes(q) || 'مقارنة'.includes(q)) {
+                matches.push({ page: 'interactive', title: 'صفحة البيانات التفاعلية والمقارنات', snippet: 'المحاكي الهندسي لحساب الطاقة ومؤشر PUE ومقارنة خوادم 2010 والحديثة.' });
+            }
+
+            Object.values(researchDatabase).forEach(st => {
+                if (st.studentName.toLowerCase().includes(q) || st.title.toLowerCase().includes(q)) {
+                    matches.push({ page: st.id, title: `${st.studentName} - ${st.title}`, snippet: st.summary });
+                }
+                st.sections.forEach(sec => {
+                    if (sec.heading.toLowerCase().includes(q) || sec.content.toLowerCase().includes(q)) {
+                        matches.push({ page: st.id, title: `${st.studentName}: ${sec.heading}`, snippet: sec.content.slice(0, 115) + '...' });
+                    }
+                });
+            });
+
+            referencesList.forEach(ref => {
+                if (ref.title.toLowerCase().includes(q) || ref.details.toLowerCase().includes(q) || ref.author.toLowerCase().includes(q) || ref.category.toLowerCase().includes(q)) {
+                    matches.push({ page: 'sources', title: `مرجع: ${ref.title}`, snippet: ref.details });
+                }
+            });
+
+            if (matches.length === 0) {
+                searchResultsBox.innerHTML = `<div class="text-xs text-purple-400 text-center py-3">لا توجد نتائج مطابقة لعبارة "${e.target.value}"</div>`;
+            } else {
+                searchResultsBox.innerHTML = matches.slice(0, 10).map(m => `
+                    <div onclick="navigateTo('${m.page}'); searchResultsBox.classList.add('hidden');" class="p-3 rounded-xl bg-black/75 hover:bg-purple-900/50 border border-purple-700/60 cursor-pointer transition-all">
+                        <div class="text-xs font-bold text-fuchsia-300">${m.title}</div>
+                        <div class="text-[11px] text-purple-200/80 mt-1">${m.snippet}</div>
+                    </div>
+                `).join('');
+            }
+            searchResultsBox.classList.remove('hidden');
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            globalSearchInput.value = '';
+            searchResultsBox.classList.add('hidden');
+            clearSearchBtn.classList.add('hidden');
+        });
+
+        // 8. منطق مساعد الذكاء الاصطناعي (DW)
+        const toggleAiBtn = document.getElementById('toggleAiBtn');
+        const closeAiBtn = document.getElementById('closeAiBtn');
+        const aiChatWindow = document.getElementById('aiChatWindow');
+        const aiChatForm = document.getElementById('aiChatForm');
+        const aiUserInput = document.getElementById('aiUserInput');
+        const aiMessages = document.getElementById('aiMessages');
+
+        toggleAiBtn.addEventListener('click', () => aiChatWindow.classList.toggle('hidden'));
+        closeAiBtn.addEventListener('click', () => aiChatWindow.classList.add('hidden'));
+
+        function askQuickQuestion(text) {
+            aiUserInput.value = text;
+            aiChatForm.dispatchEvent(new Event('submit'));
+        }
+
+        function generateAiResponse(query) {
+            const q = query.toLowerCase();
+            if (q.includes('السؤال') || q.includes('رئيس') || q.includes('هدف')) {
+                return '<strong>السؤال الرئيس للبحث:</strong><br>ما أثر استمرار تصغير حجم معالجات الحواسيب تطبيقا لقانون مور على خفض استهلاك الطاقة الكهربائية في أجهزة الخوادم؟ وكيف تطورت المعالجات والحواسيب منذ الأربعينيات حتى اليوم، وما أثر كل جيل في استهلاك الطاقة لكل عملية حسابية؟';
+            }
+            if (q.includes('طلاب') || q.includes('فريق') || q.includes('قائد') || q.includes('leader') || q.includes('boss')) {
+                return '<strong>فريق العالم الرقمي (DW) — فصل 2/9 (مدرسة محلة الدمنة الثانوية المشتركة):</strong><br>• <strong>Leader / Boss: عبد الرحمن سمير محمد</strong> (الجزء 1: تطور المعالجات وطاقة الخوادم)<br>• <strong>عبد المجيد محمد</strong> (الجزء 2: التحديات الفيزيائية - تيارات التسرب والحرارة)<br>• <strong>إسلام أحمد عبد الغفار</strong> (الجزء 3: نمو الطلب على الخدمات الرقمية ومؤشر PUE)<br>• <strong>عمر محمد السيد إسماعيل</strong> (الجزء 4: مقارنة خوادم 2010 بالحديثة)<br>• <strong>أحمد إيهاب</strong> (الجزء 5: المعالجات المتخصصة GPU و TPU)';
+            }
+            if (q.includes('xeon') || q.includes('epyc') || q.includes('مقارن') || q.includes('2010') || q.includes('عمر')) {
+                return '<strong>مقارنة الخوادم (إعداد عمر محمد السيد إسماعيل):</strong><br>• <strong>خادم 2010 (معالجان Intel Xeon X5680):</strong> 12 نواة / 24 خيطًا، تردد 3.33GHz، ذاكرة DDR3، قدرة حرارية 260W للمعالجين (383W للخادم الكامل).<br>• <strong>الخادم الحديث (AMD EPYC 9965):</strong> 192 نواة / 384 خيطًا، تردد حتى 3.7GHz، ذاكرة DDR5 حتى 6TB عبر 12 قناة، قدرة حرارية 500W، ويحقق تفوقًا هائلاً في الأداء لكل واط.';
+            }
+            if (q.includes('gpu') || q.includes('tpu') || q.includes('احمد') || q.includes('أحمد')) {
+                return '<strong>المعالجات المتخصصة (إعداد أحمد إيهاب):</strong><br>• <strong>CPU:</strong> للمهام العامة والمتتابعة.<br>• <strong>GPU:</strong> آلاف وحدات الحساب المتوازية للرسوميات والذكاء الاصطناعي.<br>• <strong>TPU:</strong> معالج متخصص لتسريع ضرب المصفوفات في الشبكات العصبية بكفاءة عالية لكل واط.';
+            }
+            if (q.includes('تسرب') || q.includes('حرار') || q.includes('عبد المجيد')) {
+                return '<strong>التحديات الفيزيائية (إعداد عبد المجيد محمد):</strong><br>عند تصغير الترانزستور للمقياس النانوي يظهر <strong>تيار التسرب</strong> (زيادة الطاقة الساكنة) وترتفع <strong>الحرارة</strong>، وتنشأ بينهما حلقة تأثير متبادل تجبر المعالج على خفض تردده وجهده لحماية الشريحة.';
+            }
+            if (q.includes('سحاب') || q.includes('pue') || q.includes('ارتداد') || q.includes('اسلام') || q.includes('إسلام')) {
+                return '<strong>الخدمات الرقمية و PUE (إعداد إسلام أحمد عبد الغفار):</strong><br>بسبب "أثر الارتداد" (Rebound Effect) وتوسع الحوسبة السحابية والذكاء الاصطناعي والهواتف الذكية يرتفع الاستهلاك الكلي رغم تحسن الكفاءة. ويُقاس أداء المنشأة بمؤشر <strong>PUE</strong> (كلما اقترب من 1.0 كان أفضل).';
+            }
+            if (q.includes('مور') || q.includes('اربعين') || q.includes('صمام') || q.includes('عبد الرحمن')) {
+                return '<strong>تطور المعالجات (إعداد عبد الرحمن سمير محمد - Leader):</strong><br>انتقلت الحواسيب من الصمامات المفرغة (ENIAC) في الأربعينيات إلى الترانزستور ثم الدوائر المتكاملة فالمعالجات الدقيقة وفق قانون مور، مما حسّن الكفاءة لكل عملية حسابية.';
+            }
+            if (q.includes('مصادر') || q.includes('مراجع')) {
+                return 'يضم البحث <strong>12 مرجعًا علميًا وتقنيًا</strong> (Gordon Moore 1965، Intel، AMD، Google Cloud TPU، NVIDIA، IEA 4E، SPECpower_ssj2008). يمكنك تصفحها بالكامل من تبويب <strong>"المصادر والمراجع"</strong>.';
+            }
+            return 'أهلاً بك في <strong>العالم الرقمي (Digital World) — DW</strong>! اسألني عن: <em>قانون مور، تيارات التسرب، مؤشر PUE، مقارنة Xeon و EPYC، معالجات GPU و TPU، المصادر، أو فريق الطلاب بقيادة عبد الرحمن سمير محمد</em>.';
+        }
+
+        aiChatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = aiUserInput.value.trim();
+            if (!text) return;
+
+            const userBubble = document.createElement('div');
+            userBubble.className = 'p-3 rounded-2xl rounded-tl-none bg-purple-700/85 text-white mr-6 text-right';
+            userBubble.textContent = text;
+            aiMessages.appendChild(userBubble);
+
+            aiUserInput.value = '';
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+
+            setTimeout(() => {
+                const botBubble = document.createElement('div');
+                botBubble.className = 'p-3.5 rounded-2xl rounded-tr-none bg-[#160829] border border-fuchsia-500/60 text-purple-100 ml-4 leading-relaxed';
+                botBubble.innerHTML = `<div class="font-mono text-[10px] text-fuchsia-300 mb-1">DW AI // DIGITAL WORLD CORE</div>${generateAiResponse(text)}`;
+                aiMessages.appendChild(botBubble);
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+            }, 280);
+        });
+
+        // 9. مؤثرات الخلفية المتحركة: الشبكة الرقمية + ومضات البرق البنفسجية الواقعية
+        function initDigitalNetwork() {
+            const canvas = document.getElementById('digitalNetworkCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, nodes;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const nodeCount = Math.min(65, Math.floor((width * height) / 22000));
+            nodes = Array.from({ length: Math.max(30, nodeCount) }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.55,
+                vy: (Math.random() - 0.5) * 0.55,
+                r: Math.random() * 2 + 1
+            }));
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < nodes.length; i++) {
+                    const n1 = nodes[i];
+                    n1.x += n1.vx;
+                    n1.y += n1.vy;
+
+                    if (n1.x < 0 || n1.x > width) n1.vx *= -1;
+                    if (n1.y < 0 || n1.y > height) n1.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(n1.x, n1.y, n1.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(217, 70, 239, 0.65)';
+                    ctx.fill();
+
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const n2 = nodes[j];
+                        const dx = n1.x - n2.x;
+                        const dy = n1.y - n2.y;
+                        const dist = Math.hypot(dx, dy);
+
+                        if (dist < 135) {
+                            ctx.beginPath();
+                            ctx.moveTo(n1.x, n1.y);
+                            ctx.lineTo(n2.x, n2.y);
+                            ctx.strokeStyle = `rgba(168, 85, 247, ${(1 - dist / 135) * 0.28})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // محرك ومضات البرق البنفسجية الواقعية (تلقائي وعند النقر في أي مكان)
+        let spawnLightningBoltFn = null;
+
+        function initLightningSystem() {
+            const canvas = document.getElementById('lightningCanvas');
+            const flashEl = document.getElementById('lightningScreenFlash');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let bolts = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            function createBoltSegments(x1, y1, x2, y2, displace) {
+                if (displace < 3) {
+                    return [{ x1, y1, x2, y2 }];
+                }
+                const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * displace;
+                const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * displace;
+                return [
+                    ...createBoltSegments(x1, y1, midX, midY, displace / 2),
+                    ...createBoltSegments(midX, midY, x2, y2, displace / 2)
+                ];
+            }
+
+            spawnLightningBoltFn = function(targetX, targetY) {
+                const startX = targetX !== undefined ? targetX + (Math.random() - 0.5) * 220 : Math.random() * width;
+                const endX = targetX !== undefined ? targetX : startX + (Math.random() - 0.5) * 260;
+                const endY = targetY !== undefined ? targetY : height * (0.55 + Math.random() * 0.4);
+
+                const mainSegments = createBoltSegments(startX, 0, endX, endY, 130);
+                // تفريعات فرعية للبرق
+                const branchIndex = Math.floor(mainSegments.length * 0.4);
+                const branchOrigin = mainSegments[branchIndex] || mainSegments[0];
+                const branchSegments = branchOrigin
+                    ? createBoltSegments(branchOrigin.x1, branchOrigin.y1, branchOrigin.x1 + (Math.random() - 0.5) * 200, branchOrigin.y1 + 160, 65)
+                    : [];
+
+                bolts.push({
+                    segments: [...mainSegments, ...branchSegments],
+                    alpha: 1.0
+                });
+
+                flashEl.style.backgroundColor = 'rgba(192, 132, 252, 0.16)';
+                setTimeout(() => {
+                    flashEl.style.backgroundColor = 'rgba(192, 132, 252, 0)';
+                }, 110);
+            };
+
+            function renderBolts() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = bolts.length - 1; i >= 0; i--) {
+                    const b = bolts[i];
+                    ctx.save();
+                    ctx.strokeStyle = `rgba(233, 213, 255, ${b.alpha})`;
+                    ctx.shadowColor = '#d946ef';
+                    ctx.shadowBlur = 22;
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    b.segments.forEach(s => {
+                        ctx.moveTo(s.x1, s.y1);
+                        ctx.lineTo(s.x2, s.y2);
+                    });
+                    ctx.stroke();
+                    ctx.restore();
+
+                    b.alpha -= 0.055;
+                    if (b.alpha <= 0) bolts.splice(i, 1);
+                }
+                requestAnimationFrame(renderBolts);
+            }
+            renderBolts();
+
+            // ومضات برق تلقائية دورية
+            setInterval(() => {
+                if (Math.random() < 0.65) {
+                    spawnLightningBoltFn();
+                }
+            }, 5200);
+
+            // إطلاق برق عند النقر في أي مكان بالشاشة
+            document.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+                    spawnLightningBoltFn(e.clientX, e.clientY);
+                }
+            });
+        }
+
+        function triggerManualLightning() {
+            if (spawnLightningBoltFn) {
+                spawnLightningBoltFn();
+            }
+        }
+
+        // بدء التشغيل عند تحميل النافذة
+        window.onload = function() {
+            initDigitalNetwork();
+            initLightningSystem();
+            navigateTo('home');
+        };
+    </script>
+</body>
+</html>
