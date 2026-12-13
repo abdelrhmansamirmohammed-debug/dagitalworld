@@ -135,6 +135,67 @@
             background: linear-gradient(180deg, #7e22ce, #c026d3);
             border-radius: 999px;
         }
+        /* ===== تأثيرات الرعب لواجهة الدخول (Glitch + رسالة عابرة + زر الصوت) ===== */
+        @keyframes dwhFlicker {
+            0%, 90%, 100% { opacity: 1; }
+            91% { opacity: 0.55; }
+            92% { opacity: 1; }
+            95% { opacity: 0.45; }
+            96% { opacity: 1; }
+        }
+        @keyframes dwhShake {
+            0%   { transform: translate(0, 0) skewX(0deg); }
+            25%  { transform: translate(-3px, 1px) skewX(-4deg); }
+            50%  { transform: translate(3px, -2px) skewX(3deg); }
+            75%  { transform: translate(-2px, 2px) skewX(-2deg); }
+            100% { transform: translate(0, 0) skewX(0deg); }
+        }
+        @keyframes dwhSplit {
+            0%   { filter: none; }
+            25%  { filter: drop-shadow(-4px 0 #ff1744) drop-shadow(4px 0 #00e5ff); }
+            50%  { filter: drop-shadow(4px 0 #ff1744) drop-shadow(-4px 0 #00e5ff); }
+            75%  { filter: drop-shadow(-2px 1px #ff1744) drop-shadow(2px -1px #00e5ff); }
+            100% { filter: none; }
+        }
+        /* نُبقي حركاتك الأصلية (neonFlow / floatText) ونضيف فوقها الرمش والارتعاش */
+        .dwh-glitch.neon-text {
+            animation: neonFlow 5s ease-in-out infinite, dwhFlicker 6s steps(1, end) infinite;
+        }
+        .dwh-glitch.kinetic-phrase {
+            animation: floatText 3.8s ease-in-out infinite, dwhFlicker 6s steps(1, end) infinite;
+        }
+        .dwh-glitch.neon-text.dwh-burst {
+            animation: neonFlow 5s ease-in-out infinite, dwhShake 0.38s steps(2, end) 1, dwhSplit 0.38s steps(2, end) 1;
+        }
+        .dwh-glitch.kinetic-phrase.dwh-burst {
+            animation: floatText 3.8s ease-in-out infinite, dwhShake 0.38s steps(2, end) 1, dwhSplit 0.38s steps(2, end) 1;
+        }
+
+        #dwhMsg {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 5;
+            padding: 8px 20px;
+            font-weight: 800;
+            font-size: clamp(16px, 3.2vw, 28px);
+            line-height: 1.4;
+            color: #ff2a2a;
+            text-shadow: 0 0 8px #b00000, 0 0 22px #6b0000;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 40, 40, 0.35);
+            border-radius: 10px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.2s ease;
+            text-align: center;
+            max-width: 90vw;
+        }
+        #dwhMsg.dwh-on { opacity: 1; }
+
+        @media (prefers-reduced-motion: reduce) {
+            #dwhMsg { transition: none; }
+        }
     </style>
 </head>
 <body class="min-h-screen digital-grid selection:bg-fuchsia-600 selection:text-white relative">
@@ -148,13 +209,13 @@
     <div id="welcomeOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040109]/95 backdrop-blur-xl transition-opacity duration-500">
         <div class="max-w-2xl w-full rounded-3xl card-abyss border border-fuchsia-500/50 p-6 sm:p-10 purple-glow text-center relative overflow-hidden">
             <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-purple-950/90 border border-fuchsia-400/70 shadow-[0_0_30px_rgba(217,70,239,0.55)] mb-5">
-                <span class="font-mono text-3xl font-black tracking-wider text-fuchsia-300 kinetic-phrase">DW</span>
+                <span class="font-mono text-3xl font-black tracking-wider text-fuchsia-300 kinetic-phrase dwh-glitch">DW</span>
             </div>
 
             <div class="font-mono text-xs sm:text-sm tracking-[0.22em] text-fuchsia-300/90 uppercase mb-2 kinetic-phrase">
                 Welcome to (Digital World)
             </div>
-            <h1 class="text-2xl sm:text-4xl font-black neon-text mb-3">
+            <h1 class="text-2xl sm:text-4xl font-black neon-text mb-3 dwh-glitch">
                 العالم الرقمي • قانون مور وطاقة الخوادم
             </h1>
             <p class="text-xs sm:text-sm text-purple-200/85 leading-relaxed max-w-xl mx-auto mb-6 kinetic-phrase">
@@ -188,7 +249,7 @@
                     <i class="fa-solid fa-envelope text-fuchsia-300 text-base"></i>
                     <div>
                         <div class="text-purple-300/75 text-[11px]">التواصل المباشر</div>
-                        <div class="font-mono text-xs text-fuchsia-200 break-all">abdelrhmansamirmohammed@gmail.com</div>
+                        <a href="mailto:abdelrhmansamirmohammed@gmail.com" class="block font-mono text-xs text-fuchsia-200 break-all hover:underline">abdelrhmansamirmohammed@gmail.com</a>
                     </div>
                 </div>
             </div>
@@ -198,6 +259,8 @@
                 <i class="fa-solid fa-bolt"></i>
             </button>
         </div>
+        <div id="dwhMsg" role="status" aria-live="polite"></div>
+        <button type="button" id="dwhSoundBtn" aria-label="تشغيل أو إيقاف الصوت المخيف" class="absolute bottom-4 left-4 z-10 px-3.5 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-purple-600/50 text-xs font-bold cursor-pointer">🔇 صوت مخيف: مغلق</button>
     </div>
 
     <!-- المحتوى الرئيسي للتطبيق -->
@@ -265,10 +328,10 @@
                         <i class="fa-solid fa-envelope text-fuchsia-300 shrink-0"></i>
                         <span class="truncate"><strong>البريد:</strong> <a href="mailto:abdelrhmansamirmohammed@gmail.com" class="font-mono text-xs text-fuchsia-200 hover:underline">abdelrhmansamirmohammed@gmail.com</a></span>
                     </div>
-                    <button type="button" id="copyEmailBtn" class="px-3 py-1 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-100 border border-purple-500/50 text-xs font-bold shrink-0 cursor-pointer">
+                    <div class="flex items-center gap-2 shrink-0"><button type="button" id="openContactBtn" class="px-3 py-1 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#c026d3] hover:opacity-90 text-white border border-purple-200/50 text-xs font-bold shrink-0 cursor-pointer"><i class="fa-solid fa-paper-plane ml-1"></i><span>راسلنا</span></button><button type="button" id="copyEmailBtn" class="px-3 py-1 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-100 border border-purple-500/50 text-xs font-bold shrink-0 cursor-pointer">
                         <i class="fa-regular fa-copy ml-1"></i>
                         <span id="copyEmailLabel">نسخ</span>
-                    </button>
+                    </button></div>
                 </li>
             </ul>
 
@@ -323,6 +386,50 @@
     </div>
 
     <!-- زر فتح نافذة مساعد (DW) السريعة العائمة -->
+    <!-- نافذة التواصل عبر البريد الإلكتروني -->
+    <div id="contactModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+        <div class="w-full max-w-lg rounded-3xl card-abyss border border-fuchsia-500/50 purple-glow p-5 sm:p-6 text-right max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-3 mb-4">
+                <h2 id="contactTitle" class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-fuchsia-300"></i>
+                    <span>تواصل مع فريق العالم الرقمي</span>
+                </h2>
+                <button type="button" id="closeContactBtn" aria-label="إغلاق" class="w-8 h-8 rounded-xl bg-black/50 hover:bg-purple-900 text-purple-200 flex items-center justify-center cursor-pointer shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-purple-200/80 leading-relaxed mb-4">
+                اكتب رسالتك وسنجهّزها لك في بريدك لترسلها إلى <span class="font-mono text-fuchsia-200">abdelrhmansamirmohammed@gmail.com</span>
+            </p>
+            <div class="space-y-3">
+                <div>
+                    <label for="contactName" class="block text-[11px] text-purple-300/80 mb-1">الاسم</label>
+                    <input type="text" id="contactName" maxlength="60" autocomplete="name" placeholder="اسمك" class="w-full px-3 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-sm focus:outline-none focus:border-fuchsia-400">
+                </div>
+                <div>
+                    <label for="contactReplyTo" class="block text-[11px] text-purple-300/80 mb-1">بريدك للرد عليك (اختياري)</label>
+                    <input type="email" id="contactReplyTo" maxlength="80" autocomplete="email" dir="ltr" placeholder="name@example.com" class="w-full px-3 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-sm focus:outline-none focus:border-fuchsia-400 text-left">
+                </div>
+                <div>
+                    <label for="contactMessage" class="block text-[11px] text-purple-300/80 mb-1">رسالتك</label>
+                    <textarea id="contactMessage" rows="5" maxlength="1000" placeholder="اكتب رسالتك أو سؤالك هنا..." class="w-full px-3 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-sm focus:outline-none focus:border-fuchsia-400 resize-y"></textarea>
+                </div>
+            </div>
+            <div id="contactStatus" class="min-h-[1.25rem] mt-3 text-xs font-bold text-fuchsia-300" role="status" aria-live="polite"></div>
+            <div class="flex flex-col sm:flex-row gap-2.5 mt-2">
+                <button type="button" id="contactMailtoBtn" class="flex-1 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#7e22ce] via-[#a855f7] to-[#d946ef] hover:opacity-95 text-white font-black text-sm border border-purple-200/50 inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i><span>إرسال عبر تطبيق البريد</span>
+                </button>
+                <button type="button" id="contactGmailBtn" class="flex-1 px-4 py-2.5 rounded-2xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-purple-600/50 font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-google"></i><span>فتح Gmail</span>
+                </button>
+            </div>
+            <p class="text-[11px] text-purple-300/60 mt-3 leading-relaxed">
+                إن لم يفتح تطبيق البريد على جهازك فاستخدم زر Gmail، أو انسخ البريد وأرسل منه مباشرة.
+            </p>
+        </div>
+    </div>
+
     <button type="button" id="toggleFloatingAiBtn" aria-label="فتح مساعد الذكاء الاصطناعي DW" class="fixed bottom-5 left-5 z-40 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#7e22ce] via-[#a855f7] to-[#d946ef] hover:opacity-95 text-white font-extrabold text-xs sm:text-sm border border-purple-200/50 shadow-[0_0_25px_rgba(217,70,239,0.6)] flex items-center gap-2 cursor-pointer transition-all">
         <span class="font-mono px-1.5 py-0.5 rounded bg-black/40 text-fuchsia-200">DW</span>
         <span>مساعد (DW) الذكي</span>
@@ -834,6 +941,205 @@
             label.textContent = 'تم النسخ ✓';
             setTimeout(() => { label.textContent = 'نسخ'; }, 1800);
         });
+
+        // ===== تأثيرات الرعب لواجهة الدخول =====
+        (function () {
+            const overlay = document.getElementById('welcomeOverlay');
+            const msgEl = document.getElementById('dwhMsg');
+            const soundBtn = document.getElementById('dwhSoundBtn');
+            if (!overlay || !msgEl || !soundBtn) return;
+
+            const CFG = {
+                messages: ['أنت لست وحدك...', 'هناك من يراقبك الآن', 'لا تلتفت للخلف', 'العالم الرقمي يعرف اسمك'],
+                firstMessageDelay: 3000,
+                messageEvery: [25000, 45000],
+                messageDuration: 3200,
+                glitchEvery: [3500, 7000],
+                volume: 0.55
+            };
+            const rand = (a, b) => a + Math.random() * (b - a);
+            const targets = Array.from(overlay.querySelectorAll('.dwh-glitch'));
+            const reduceMotion = () =>
+                (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+                document.body.classList.contains('motion-paused');
+            const isVisible = () => !overlay.classList.contains('opacity-0');
+
+            let timers = [];
+            let running = false;
+            const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+
+            // ---- Glitch ----
+            function burst() {
+                if (!running) return;
+                if (!reduceMotion()) {
+                    targets.forEach(el => {
+                        el.classList.remove('dwh-burst');
+                        void el.offsetWidth;
+                        el.classList.add('dwh-burst');
+                    });
+                    later(() => targets.forEach(el => el.classList.remove('dwh-burst')), 450);
+                }
+                later(burst, rand(CFG.glitchEvery[0], CFG.glitchEvery[1]));
+            }
+
+            // ---- الرسالة العابرة ----
+            let lastMsg = -1;
+            function showMessage() {
+                if (!running) return;
+                let i;
+                do { i = Math.floor(Math.random() * CFG.messages.length); }
+                while (i === lastMsg && CFG.messages.length > 1);
+                lastMsg = i;
+                msgEl.textContent = CFG.messages[i];
+                msgEl.style.left = (35 + Math.random() * 30) + '%';
+                msgEl.style.top = (Math.random() < 0.5 ? rand(4, 10) : rand(84, 90)) + '%';
+                msgEl.classList.add('dwh-on');
+                later(() => msgEl.classList.remove('dwh-on'), CFG.messageDuration);
+                later(showMessage, rand(CFG.messageEvery[0], CFG.messageEvery[1]));
+            }
+
+            // ---- الصوت (مولَّد بالكود، يبدأ فقط بعد ضغطة المستخدم) ----
+            let ctx = null, master = null, mode = 0, soundTimer = null;
+            const labels = ['🔇 صوت مخيف: مغلق', '👻 صوت مخيف: همس'];
+
+            function ensureAudio() {
+                if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return false;
+                ctx = new AC();
+                master = ctx.createGain();
+                master.gain.value = CFG.volume;
+                master.connect(ctx.destination);
+                return true;
+            }
+            function whisper() {
+                const dur = rand(1.6, 2.8);
+                const len = Math.floor(ctx.sampleRate * dur);
+                const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+                const d = buf.getChannelData(0);
+                for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+                const src = ctx.createBufferSource(); src.buffer = buf;
+                const bp = ctx.createBiquadFilter();
+                bp.type = 'bandpass'; bp.frequency.value = rand(1800, 3800); bp.Q.value = 6;
+                const g = ctx.createGain(); const t = ctx.currentTime;
+                g.gain.setValueAtTime(0.0001, t);
+                g.gain.exponentialRampToValueAtTime(0.65, t + dur * 0.45);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                src.connect(bp); bp.connect(g);
+                if (ctx.createStereoPanner) {
+                    const pan = ctx.createStereoPanner();
+                    pan.pan.value = rand(-0.9, 0.9);
+                    g.connect(pan); pan.connect(master);
+                } else { g.connect(master); }
+                src.start(t);
+                soundTimer = setTimeout(whisper, rand(2500, 6000));
+            }
+            function stopSound(fade) {
+                clearTimeout(soundTimer); soundTimer = null;
+                if (fade && master && ctx) {
+                    const now = ctx.currentTime;
+                    master.gain.cancelScheduledValues(now);
+                    master.gain.setValueAtTime(master.gain.value, now);
+                    master.gain.linearRampToValueAtTime(0, now + 0.8);
+                }
+            }
+            function applyMode() {
+                stopSound(false);
+                soundBtn.textContent = labels[mode];
+                if (mode === 0) return;
+                if (!ensureAudio()) { mode = 0; soundBtn.textContent = 'الصوت غير مدعوم في هذا المتصفح'; return; }
+                master.gain.cancelScheduledValues(ctx.currentTime);
+                master.gain.setValueAtTime(CFG.volume, ctx.currentTime);
+                whisper();
+            }
+            soundBtn.addEventListener('click', () => { mode = (mode + 1) % 2; applyMode(); });
+
+            // ---- تشغيل/إيقاف التأثيرات مع ظهور واختفاء واجهة الدخول ----
+            function start() {
+                if (running) return;
+                running = true;
+                later(burst, 2000);
+                later(showMessage, CFG.firstMessageDelay);
+            }
+            function stop() {
+                running = false;
+                timers.forEach(clearTimeout); timers = [];
+                msgEl.classList.remove('dwh-on');
+                targets.forEach(el => el.classList.remove('dwh-burst'));
+                if (mode !== 0) { stopSound(true); mode = 0; soundBtn.textContent = labels[0]; }
+            }
+            function sync() { isVisible() ? start() : stop(); }
+
+            new MutationObserver(sync).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+            sync();
+        })();
+
+        // ===== التواصل عبر البريد الإلكتروني =====
+        (function () {
+            const TO = 'abdelrhmansamirmohammed@gmail.com';
+            const modal = document.getElementById('contactModal');
+            const openBtn = document.getElementById('openContactBtn');
+            const closeBtn = document.getElementById('closeContactBtn');
+            const nameEl = document.getElementById('contactName');
+            const replyEl = document.getElementById('contactReplyTo');
+            const msgEl = document.getElementById('contactMessage');
+            const statusEl = document.getElementById('contactStatus');
+            if (!modal || !openBtn) return;
+            let lastFocus = null;
+
+            function openModal() {
+                lastFocus = document.activeElement;
+                modal.classList.remove('hidden'); modal.classList.add('flex');
+                statusEl.textContent = '';
+                setTimeout(() => nameEl.focus(), 50);
+            }
+            function closeModal() {
+                modal.classList.add('hidden'); modal.classList.remove('flex');
+                if (lastFocus && lastFocus.focus) lastFocus.focus();
+            }
+            function build() {
+                const name = nameEl.value.trim();
+                const reply = replyEl.value.trim();
+                const msg = msgEl.value.trim();
+                if (msg.length < 3) {
+                    statusEl.textContent = 'اكتب رسالتك أولًا (3 أحرف على الأقل).';
+                    msgEl.focus();
+                    return null;
+                }
+                if (reply && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply)) {
+                    statusEl.textContent = 'صيغة بريدك للرد غير صحيحة.';
+                    replyEl.focus();
+                    return null;
+                }
+                const subject = 'رسالة من موقع العالم الرقمي (DW)' + (name ? ' - ' + name : '');
+                const body = (name ? 'الاسم: ' + name + '\n' : '') +
+                             (reply ? 'للرد عليّ: ' + reply + '\n' : '') +
+                             '\n' + msg + '\n\n— أُرسلت من موقع العالم الرقمي';
+                return { subject, body };
+            }
+
+            openBtn.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+            });
+
+            document.getElementById('contactMailtoBtn').addEventListener('click', () => {
+                const m = build(); if (!m) return;
+                const url = 'mailto:' + TO + '?subject=' + encodeURIComponent(m.subject) +
+                            '&body=' + encodeURIComponent(m.body.replace(/\n/g, '\r\n'));
+                statusEl.textContent = 'جارٍ فتح تطبيق البريد... راجع الرسالة ثم اضغط إرسال هناك.';
+                window.location.href = url;
+            });
+            document.getElementById('contactGmailBtn').addEventListener('click', () => {
+                const m = build(); if (!m) return;
+                const url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO) +
+                            '&su=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+                statusEl.textContent = 'تم فتح Gmail في نافذة جديدة. راجع الرسالة ثم اضغط إرسال.';
+                window.open(url, '_blank', 'noopener');
+            });
+        })();
 
         // التنقل بين الصفحات وعرض المحتوى
         let currentPage = 'home';
