@@ -2,15 +2,13 @@
 <html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05020a" />
     <title>العالم الرقمي | Digital World (DW)</title>
-    <!-- تحميل مكتبة Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- خطوط Cairo و JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
-    <!-- أيقونات Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
     <style>
         /* المتغيرات اللونية لثيم الأسود الفاخر والبنفسجي المتوهج */
@@ -138,8 +136,7 @@
             background: linear-gradient(180deg, #7e22ce, #c026d3);
             border-radius: 999px;
         }
-
-        /* ===== تأثيرات الرعب لواجهة الدخول (Glitch + رسالة عابرة + هالة حمراء وخطوط مسح) ===== */
+        /* ===== تأثيرات الرعب لواجهة الدخول (Glitch + رسالة عابرة + زر الصوت) ===== */
         @keyframes dwhFlicker {
             0%, 90%, 100% { opacity: 1; }
             91% { opacity: 0.55; }
@@ -161,7 +158,7 @@
             75%  { filter: drop-shadow(-2px 1px #ff1744) drop-shadow(2px -1px #00e5ff); }
             100% { filter: none; }
         }
-
+        /* نُبقي حركاتك الأصلية (neonFlow / floatText) ونضيف فوقها الرمش والارتعاش */
         .dwh-glitch.neon-text {
             animation: neonFlow 5s ease-in-out infinite, dwhFlicker 6s steps(1, end) infinite;
         }
@@ -186,9 +183,9 @@
             line-height: 1.4;
             color: #ff2a2a;
             text-shadow: 0 0 8px #b00000, 0 0 22px #6b0000;
-            background: rgba(0, 0, 0, 0.72);
-            border: 1px solid rgba(255, 40, 40, 0.45);
-            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 40, 40, 0.35);
+            border-radius: 10px;
             opacity: 0;
             pointer-events: none;
             transition: opacity 1.2s ease;
@@ -200,46 +197,20 @@
         @media (prefers-reduced-motion: reduce) {
             #dwhMsg { transition: none; }
         }
-
-        #welcomeOverlay::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 1;
-            background:
-                radial-gradient(circle at center, transparent 42%, rgba(80, 0, 15, 0.58) 100%),
-                repeating-linear-gradient(
-                    to bottom,
-                    rgba(255, 255, 255, 0.03) 0px,
-                    rgba(255, 255, 255, 0.03) 1px,
-                    transparent 2px,
-                    transparent 5px
-                );
-            animation: dwhVignettePulse 4.5s ease-in-out infinite;
-        }
-        #welcomeOverlay > div {
-            position: relative;
-            z-index: 2;
-        }
-        @keyframes dwhVignettePulse {
-            0%, 100% { opacity: 0.75; }
-            50% { opacity: 1; }
-        }
-        @keyframes dwhCardJitter {
-            0%, 94%, 100% { transform: translate(0, 0); }
-            95% { transform: translate(-4px, 2px); }
-            96% { transform: translate(4px, -2px); }
-            97% { transform: translate(-2px, -1px); }
-        }
-        #welcomeOverlay.dwh-card-spook > div:first-child {
-            animation: dwhCardJitter 0.45s steps(2, end) 1;
-            border-color: rgba(255, 42, 42, 0.75);
-            box-shadow: 0 0 40px rgba(180, 0, 25, 0.55), inset 0 0 24px rgba(120, 0, 15, 0.35);
-        }
-        body.motion-paused #welcomeOverlay::before,
-        body.motion-paused #welcomeOverlay.dwh-card-spook > div:first-child {
-            animation: none !important;
+    
+        /* ===== تحسينات الموبايل ===== */
+        @media (max-width: 640px) {
+            body { padding-bottom: 88px; }
+            input, select, textarea { font-size: 16px !important; }
+            #welcomeOverlay { overflow-y: auto; align-items: flex-start !important; }
+            #welcomeOverlay > div.card-abyss { margin: auto; margin-bottom: 72px; }
+            nav[aria-label="التنقل الرئيسي"] { flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; scrollbar-width: thin; }
+            .nav-btn { white-space: nowrap; flex: 0 0 auto; }
+            header button, #welcomeOverlay button, #visitorsPanel select, #visitorsPanel input { min-height: 42px; }
+            #floatingAiDrawer { max-height: 80vh; left: 4vw; bottom: 76px; }
+            #aiMessages { height: 38vh !important; }
+            #toggleFloatingAiBtn { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 14px; }
+            #inlineAiMessages { height: 18rem !important; }
         }
     </style>
 </head>
@@ -250,9 +221,9 @@
     <div class="fixed -top-24 -right-24 w-96 h-96 rounded-full bg-purple-700/20 blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
     <div class="fixed bottom-10 -left-24 w-96 h-96 rounded-full bg-fuchsia-600/15 blur-3xl pointer-events-none z-0 animate-pulse-slow"></div>
 
-    <!-- واجهة الدخول الترحيبية السينمائية المرعبة (Welcome to Digital World) -->
-    <div id="welcomeOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040109]/95 backdrop-blur-xl transition-opacity duration-500 overflow-y-auto">
-        <div class="max-w-2xl w-full rounded-3xl card-abyss border border-fuchsia-500/50 p-6 sm:p-10 purple-glow text-center relative overflow-hidden my-auto">
+    <!-- واجهة الدخول الترحيبية السينمائية (Welcome to Digital World) -->
+    <div id="welcomeOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040109]/95 backdrop-blur-xl transition-opacity duration-500">
+        <div class="max-w-2xl w-full rounded-3xl card-abyss border border-fuchsia-500/50 p-6 sm:p-10 purple-glow text-center relative overflow-hidden">
             <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-purple-950/90 border border-fuchsia-400/70 shadow-[0_0_30px_rgba(217,70,239,0.55)] mb-5">
                 <span class="font-mono text-3xl font-black tracking-wider text-fuchsia-300 kinetic-phrase dwh-glitch">DW</span>
             </div>
@@ -299,11 +270,14 @@
                 </div>
             </div>
 
-            <div class="mb-5">
-                <a href="https://abdelrhmansamirmohammed-debug.github.io/dagitalworld/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-black/70 hover:bg-purple-950/90 border border-fuchsia-400/50 text-fuchsia-200 font-mono text-xs transition-all break-all">
-                    <i class="fa-solid fa-globe text-fuchsia-400 shrink-0"></i>
-                    <span>https://abdelrhmansamirmohammed-debug.github.io/dagitalworld/</span>
-                </a>
+            <div class="mb-4 text-right">
+                <label for="dwVisitorName" class="block text-[11px] text-purple-300/80 mb-1">اسم حسابك (يظهر في سجل الزوار)</label>
+                <input type="text" id="dwVisitorName" maxlength="24" autocomplete="nickname" placeholder="اكتب اسمك" class="w-full px-3 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-sm focus:outline-none focus:border-fuchsia-400">
+                <div id="dwNameHint" class="min-h-[1rem] mt-1 text-[11px] font-bold text-fuchsia-300" role="status"></div>
+                <div class="flex items-center gap-2 mt-2">
+                    <select id="dwVoiceSel" aria-label="صوت الترحيب" class="flex-1 min-w-0 px-2 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 text-xs focus:outline-none focus:border-fuchsia-400"></select>
+                    <button type="button" id="dwVoiceTest" class="px-3 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-purple-600/50 text-xs font-bold cursor-pointer shrink-0">🔊 جرّب الصوت</button>
+                </div>
             </div>
             <button type="button" id="enterWorldBtn" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#7e22ce] via-[#a855f7] to-[#d946ef] hover:opacity-95 text-white font-black text-sm sm:text-base border border-purple-200/50 shadow-[0_0_25px_rgba(192,38,211,0.55)] inline-flex items-center justify-center gap-2.5 cursor-pointer transition-all">
                 <span>دخول العالم الرقمي (Digital World)</span>
@@ -311,7 +285,11 @@
             </button>
         </div>
         <div id="dwhMsg" role="status" aria-live="polite"></div>
-        <button type="button" id="dwhSoundBtn" aria-label="تشغيل أو إيقاف الصوت المخيف" class="fixed bottom-4 left-4 z-10 px-3.5 py-2.5 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-purple-600/50 text-xs font-bold cursor-pointer shadow-lg">🔇 صوت مخيف: مغلق</button>
+        <div class="absolute bottom-3 left-3 z-10 flex items-center gap-2"><button type="button" id="dwhSoundBtn" aria-label="تشغيل أو إيقاف الصوت المخيف" class="px-3.5 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-purple-600/50 text-xs font-bold cursor-pointer">🔇 صوت مخيف: مغلق</button><label class="flex items-center gap-1.5 text-xs text-fuchsia-200 bg-[#160829] border border-purple-600/50 rounded-xl px-2.5 py-1.5"><span aria-hidden="true">🔊</span><input type="range" id="dwhVol" min="0" max="100" value="50" aria-label="مستوى الصوت" class="w-20 custom-range cursor-pointer"></label></div>
+    </div>
+
+    <div id="dwBanner" aria-hidden="true" class="fixed inset-0 z-[70] flex items-center justify-center pointer-events-none opacity-0 transition-opacity duration-700">
+        <div id="dwBannerTxt" class="font-mono font-black text-center px-4 text-3xl sm:text-6xl tracking-[0.12em] uppercase" style="color:#ff2a2a;text-shadow:0 0 10px #b00000,0 0 30px #6b0000">Welcome to<br>Digital World</div>
     </div>
 
     <!-- المحتوى الرئيسي للتطبيق -->
@@ -340,14 +318,6 @@
                     <button type="button" id="reopenWelcomeBtn" class="px-3.5 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-purple-600/50 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-door-open"></i>
                         <span>واجهة الدخول</span>
-                    </button>
-                    <button type="button" id="dashashVoiceBtn" class="px-3.5 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-purple-600/50 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-volume-high text-fuchsia-400"></i>
-                        <span>صوت الترحيب</span>
-                    </button>
-                    <button type="button" id="copyCodeBtn" class="px-3.5 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-purple-600/50 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-code text-fuchsia-400"></i>
-                        <span id="copyCodeLabel">نسخ الكود</span>
                     </button>
                     <button type="button" id="toggleTextMotionBtn" class="px-3.5 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-purple-600/50 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                         <i class="fa-solid fa-wand-magic-sparkles text-fuchsia-400"></i>
@@ -387,49 +357,37 @@
                         <i class="fa-solid fa-envelope text-fuchsia-300 shrink-0"></i>
                         <span class="truncate"><strong>البريد:</strong> <a href="mailto:abdelrhmansamirmohammed@gmail.com" class="font-mono text-xs text-fuchsia-200 hover:underline">abdelrhmansamirmohammed@gmail.com</a></span>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button type="button" id="openContactBtn" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#c026d3] hover:opacity-90 text-white border border-purple-200/50 text-xs font-bold shrink-0 cursor-pointer"><i class="fa-solid fa-paper-plane ml-1"></i><span>راسلنا</span></button>
-                        <button type="button" id="copyEmailBtn" class="px-3 py-1.5 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-100 border border-purple-500/50 text-xs font-bold shrink-0 cursor-pointer">
-                            <i class="fa-regular fa-copy ml-1"></i>
-                            <span id="copyEmailLabel">نسخ</span>
-                        </button>
-                    </div>
-                </li>
-                <li class="rounded-2xl bg-black/55 border border-fuchsia-500/45 px-3.5 py-2.5 flex items-center justify-between gap-2 sm:col-span-2 lg:col-span-3">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <i class="fa-solid fa-globe text-fuchsia-400 shrink-0"></i>
-                        <span class="truncate"><strong>رابط الموقع المباشر:</strong> <a href="https://abdelrhmansamirmohammed-debug.github.io/dagitalworld/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-fuchsia-200 hover:underline">https://abdelrhmansamirmohammed-debug.github.io/dagitalworld/</a></span>
-                    </div>
-                    <a href="https://abdelrhmansamirmohammed-debug.github.io/dagitalworld/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-100 border border-purple-500/50 text-xs font-bold shrink-0">
-                        <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>فتح الموقع
-                    </a>
+                    <div class="flex items-center gap-2 shrink-0"><button type="button" id="openContactBtn" class="px-3 py-1 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#c026d3] hover:opacity-90 text-white border border-purple-200/50 text-xs font-bold shrink-0 cursor-pointer"><i class="fa-solid fa-paper-plane ml-1"></i><span>راسلنا</span></button><button type="button" id="copyEmailBtn" class="px-3 py-1 rounded-xl bg-purple-900/70 hover:bg-purple-800 text-purple-100 border border-purple-500/50 text-xs font-bold shrink-0 cursor-pointer">
+                        <i class="fa-regular fa-copy ml-1"></i>
+                        <span id="copyEmailLabel">نسخ</span>
+                    </button></div>
                 </li>
             </ul>
 
             <!-- شريط التنقل بين الصفحات -->
             <nav aria-label="التنقل الرئيسي" class="flex flex-wrap items-center gap-2 pt-4 mt-4 border-t border-purple-800/60">
-                <button type="button" data-nav="home" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
+                <button type="button" data-nav="home" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
                     <i class="fa-solid fa-house ml-1"></i> الرئيسية
                 </button>
-                <button type="button" data-nav="student-abdelrhman" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
+                <button type="button" data-nav="student-abdelrhman" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
                     <i class="fa-solid fa-crown text-amber-400 ml-1"></i> عبد الرحمن سمير محمد (Leader)
                 </button>
-                <button type="button" data-nav="student-abdelmageed" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
+                <button type="button" data-nav="student-abdelmageed" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
                     <i class="fa-solid fa-user-astronaut ml-1"></i> عبد المجيد محمد
                 </button>
-                <button type="button" data-nav="student-islam" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
+                <button type="button" data-nav="student-islam" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
                     <i class="fa-solid fa-microchip ml-1"></i> إسلام أحمد عبد الغفار
                 </button>
-                <button type="button" data-nav="student-omar" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
+                <button type="button" data-nav="student-omar" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
                     <i class="fa-solid fa-server ml-1"></i> عمر محمد السيد إسماعيل
                 </button>
-                <button type="button" data-nav="student-ahmed" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
+                <button type="button" data-nav="student-ahmed" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
                     <i class="fa-solid fa-bolt ml-1"></i> أحمد إيهاب
                 </button>
-                <button type="button" data-nav="interactive" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
+                <button type="button" data-nav="interactive" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
                     <i class="fa-solid fa-chart-line ml-1"></i> البيانات التفاعلية والمقارنات
                 </button>
-                <button type="button" data-nav="sources" class="nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
+                <button type="button" data-nav="sources" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer transition-all">
                     <i class="fa-solid fa-book-bookmark ml-1"></i> المصادر والمراجع (12)
                 </button>
             </nav>
@@ -438,6 +396,21 @@
         <!-- حاوية عرض الصفحات الديناميكية -->
         <main id="pageContainer" class="space-y-6"></main>
 
+        <section id="visitorsPanel" class="rounded-3xl card-abyss border border-fuchsia-500/50 p-5 sm:p-6 purple-glow space-y-3">
+            <h2 class="text-lg sm:text-2xl font-black neon-text"><i class="fa-solid fa-eye text-fuchsia-400 ml-2"></i>سجل الزوار</h2>
+            <div id="visitorMe" class="text-sm font-bold text-fuchsia-200"></div>
+            <div id="visitorTotals" class="text-xs text-purple-300/85"></div>
+            <div class="flex flex-col sm:flex-row gap-2">
+                <input id="visitorSearch" type="search" placeholder="ابحث عن اسم..." autocomplete="off" class="flex-1 px-3 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-sm focus:outline-none focus:border-fuchsia-400">
+                <select id="visitorSort" aria-label="ترتيب الزوار" class="px-3 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 text-sm focus:outline-none focus:border-fuchsia-400">
+                    <option value="recent">الأحدث زيارةً</option>
+                    <option value="count">الأكثر دخولًا</option>
+                </select>
+            </div>
+            <ul id="visitorList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs sm:text-sm"></ul>
+            <p id="visitorNote" class="text-[11px] text-purple-300/60 leading-relaxed"></p>
+        </section>
+
         <!-- لافتة الختام في آخر الصفحة -->
         <footer class="rounded-3xl card-abyss border border-fuchsia-500/50 p-6 sm:p-8 text-center purple-glow">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-950/90 border border-fuchsia-400/50 text-fuchsia-300 font-mono text-xs mb-3 kinetic-phrase">
@@ -445,19 +418,18 @@
                 <span>DIGITAL WORLD • DW</span>
             </div>
             <h2 class="text-xl sm:text-3xl font-black neon-text mb-2">
-                أهلاً بيك في العالم الرقمي (Digital World)
+                أهلا بيك في العالم الرقمي (Digital World)
             </h2>
             <p class="text-xs sm:text-sm text-purple-200/85 max-w-2xl mx-auto kinetic-phrase">
                 بقيادة <strong>عبد الرحمن سمير محمد (Leader / Boss)</strong> • محافظة الدقهلية • إدارة شرق المنصورة التعليمية • مدرسة محلة الدمنة الثانوية المشتركة • فصل 2/9
             </p>
-            <div class="mt-3 text-xs text-purple-300/80 flex flex-wrap items-center justify-center gap-3">
-                <span>للتواصل: <a href="mailto:abdelrhmansamirmohammed@gmail.com" class="font-mono text-fuchsia-300 hover:underline">abdelrhmansamirmohammed@gmail.com</a></span>
-                <span>•</span>
-                <a href="https://abdelrhmansamirmohammed-debug.github.io/dagitalworld/" target="_blank" rel="noopener noreferrer" class="font-mono text-fuchsia-300 hover:underline">dagitalworld</a>
+            <div class="mt-3 text-xs text-purple-300/80">
+                للتواصل: <a href="mailto:abdelrhmansamirmohammed@gmail.com" class="font-mono text-fuchsia-300 hover:underline">abdelrhmansamirmohammed@gmail.com</a>
             </div>
         </footer>
     </div>
 
+    <!-- زر فتح نافذة مساعد (DW) السريعة العائمة -->
     <!-- نافذة التواصل عبر البريد الإلكتروني -->
     <div id="contactModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
         <div class="w-full max-w-lg rounded-3xl card-abyss border border-fuchsia-500/50 purple-glow p-5 sm:p-6 text-right max-h-[92vh] overflow-y-auto">
@@ -502,7 +474,6 @@
         </div>
     </div>
 
-    <!-- زر فتح نافذة مساعد (DW) السريعة العائمة -->
     <button type="button" id="toggleFloatingAiBtn" aria-label="فتح مساعد الذكاء الاصطناعي DW" class="fixed bottom-5 left-5 z-40 px-4 py-3 rounded-2xl bg-gradient-to-r from-[#7e22ce] via-[#a855f7] to-[#d946ef] hover:opacity-95 text-white font-extrabold text-xs sm:text-sm border border-purple-200/50 shadow-[0_0_25px_rgba(217,70,239,0.6)] flex items-center gap-2 cursor-pointer transition-all">
         <span class="font-mono px-1.5 py-0.5 rounded bg-black/40 text-fuchsia-200">DW</span>
         <span>مساعد (DW) الذكي</span>
@@ -979,34 +950,13 @@
         }
         renderFxLoop();
 
-        // إدارة واجهة الدخول الترحيبية وحركة الكلام ونسخ البريد الإلكتروني والكود
+        // إدارة واجهة الدخول الترحيبية وحركة الكلام ونسخ البريد الإلكتروني
         const welcomeOverlay = document.getElementById('welcomeOverlay');
-        function speakDigitalWorldGreeting() {
-            if (!('speechSynthesis' in window)) return;
-            const phrase = 'أهلا بيك في عالم الرقمي';
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(phrase);
-            utterance.lang = 'ar-EG';
-            utterance.pitch = 0.85;
-            utterance.rate = 0.98;
-            const voices = window.speechSynthesis.getVoices();
-            const arabicVoice =
-                voices.find(v => /hoda/i.test(v.name)) ||
-                voices.find(v => /^ar(-|_|$)/i.test(v.lang));
-            if (arabicVoice) utterance.voice = arabicVoice;
-            window.speechSynthesis.speak(utterance);
-        }
-
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-        }
-
-        document.getElementById('dashashVoiceBtn')?.addEventListener('click', speakDigitalWorldGreeting);
-
         document.getElementById('enterWorldBtn').addEventListener('click', () => {
+            if (window.dwBeforeEnter && !window.dwBeforeEnter()) return;
+            if (window.dwOnEnter) window.dwOnEnter();
             welcomeOverlay.classList.add('opacity-0', 'pointer-events-none');
             spawnLightningBolt(window.innerWidth * 0.5, window.innerHeight * 0.6);
-            speakDigitalWorldGreeting();
         });
         document.getElementById('reopenWelcomeBtn').addEventListener('click', () => {
             welcomeOverlay.classList.remove('opacity-0', 'pointer-events-none');
@@ -1038,33 +988,6 @@
             setTimeout(() => { label.textContent = 'نسخ'; }, 1800);
         });
 
-        document.getElementById('copyCodeBtn')?.addEventListener('click', async () => {
-            const fullSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            let copied = false;
-            const ta = document.createElement('textarea');
-            ta.value = fullSource;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { copied = document.execCommand('copy'); } catch (_) {}
-            document.body.removeChild(ta);
-
-            if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
-                try {
-                    await navigator.clipboard.writeText(fullSource);
-                    copied = true;
-                } catch (_) {}
-            }
-            const label = document.getElementById('copyCodeLabel');
-            if (label) {
-                const prev = label.textContent;
-                label.textContent = copied ? 'تم نسخ الكود ✓' : 'تعذر النسخ';
-                setTimeout(() => { label.textContent = prev; }, 2000);
-            }
-        });
-
         // ===== تأثيرات الرعب لواجهة الدخول =====
         (function () {
             const overlay = document.getElementById('welcomeOverlay');
@@ -1078,7 +1001,7 @@
                 messageEvery: [25000, 45000],
                 messageDuration: 3200,
                 glitchEvery: [3500, 7000],
-                volume: 0.7
+                volume: 0.4
             };
             const rand = (a, b) => a + Math.random() * (b - a);
             const targets = Array.from(overlay.querySelectorAll('.dwh-glitch'));
@@ -1101,12 +1024,8 @@
                         el.classList.add('dwh-burst');
                     });
                     later(() => targets.forEach(el => el.classList.remove('dwh-burst')), 450);
-                    overlay.classList.remove('dwh-card-spook');
-                    void overlay.offsetWidth;
-                    overlay.classList.add('dwh-card-spook');
-                    later(() => overlay.classList.remove('dwh-card-spook'), 480);
                 }
-                if (Math.random() < 0.6) audioHit(false);
+                if (Math.random() < 0.25) audioHit(false);
                 later(burst, rand(CFG.glitchEvery[0], CFG.glitchEvery[1]));
             }
 
@@ -1129,7 +1048,7 @@
 
             // ---- الصوت المرعب (مولَّد بالكود، يبدأ فقط بعد ضغطة المستخدم) ----
             let ctx = null, master = null, mode = 0, S = null, noiseBuf = null, sT = [];
-            const labels = ['🔇 صوت مخيف: مغلق', '💀 صوت مخيف: رعب', '☠️ صوت مخيف: كابوس'];
+            const labels = ['🔇 صوت مخيف: مغلق', '👻 صوت مخيف: خفيف'];
             const sLater = (fn, ms) => { const t = setTimeout(fn, ms); sT.push(t); return t; };
             const osc = (type, f) => { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; return o; };
             const filt = (type, f, q) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q || 1; return b; };
@@ -1146,9 +1065,9 @@
                 const AC = window.AudioContext || window.webkitAudioContext;
                 if (!AC) return false;
                 ctx = new AC();
-                const comp = ctx.createDynamicsCompressor();
+                const comp = ctx.createDynamicsCompressor(); // يحمي الأذن من القمم المفاجئة
                 comp.threshold.value = -20; comp.ratio.value = 10; comp.attack.value = 0.005; comp.release.value = 0.3;
-                master = ctx.createGain(); master.gain.value = CFG.volume;
+                master = ctx.createGain(); master.gain.value = CFG.volume * vol / 50;
                 master.connect(comp); comp.connect(ctx.destination);
                 noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
                 const d = noiseBuf.getChannelData(0);
@@ -1164,10 +1083,10 @@
                 return { bus, conv, srcs: [], level, dead: false, t0: performance.now() };
             }
 
-            // طنين منخفض متنافر + جوقة أشباح بعيدة
+            // طنين منخفض متنافر (ثانية صغيرة + ثلاثية الأنغام) + جوقة أشباح بعيدة
             function drone() {
                 const t = ctx.currentTime, g = ctx.createGain();
-                g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.55, t + 5);
+                g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 5);
                 const lp = filt('lowpass', 200, 5), lfo = osc('sine', 0.06), lg = ctx.createGain();
                 lg.gain.value = 120; lfo.connect(lg); lg.connect(lp.frequency); lfo.start(); S.srcs.push(lfo);
                 [[55, 'sawtooth'], [58.27, 'sawtooth'], [77.78, 'sine'], [27.5, 'sine']].forEach(([f, ty]) => {
@@ -1178,7 +1097,7 @@
                 [466.16, 493.88].forEach((f, i) => {
                     const o = osc('sine', f), v = osc('sine', 5.2 + i * 0.7), vg = ctx.createGain(), cg = ctx.createGain();
                     vg.gain.value = 4; v.connect(vg); vg.connect(o.frequency);
-                    cg.gain.value = 0.03; o.connect(cg); out(cg, 0.9, i ? 0.5 : -0.5);
+                    cg.gain.value = 0.012; o.connect(cg); out(cg, 0.9, i ? 0.5 : -0.5);
                     o.start(); v.start(); S.srcs.push(o, v);
                 });
             }
@@ -1191,11 +1110,11 @@
             function heartbeat() {
                 if (!S || S.dead) return;
                 const t = ctx.currentTime + 0.05;
-                const bpm = (50 + 38 * Math.abs(Math.sin((performance.now() - S.t0) / 22000))) * (S.level > 1 ? 1.3 : 1);
-                thump(t, 1); thump(t + 0.27, 0.65);
+                const bpm = (46 + 14 * Math.abs(Math.sin((performance.now() - S.t0) / 22000))) * (S.level > 1 ? 1.3 : 1);
+                thump(t, 0.45); thump(t + 0.27, 0.28);
                 sLater(heartbeat, 60000 / bpm);
             }
-            // همس بشري
+            // همس بشري: ضجيج بمرشحات صوتية (formants) على مقاطع متقطعة
             function whisper() {
                 const t = ctx.currentTime, src = ctx.createBufferSource();
                 src.buffer = noiseBuf; src.loop = true;
@@ -1204,7 +1123,7 @@
                 let x = t; const n = 4 + Math.floor(Math.random() * 6);
                 for (let i = 0; i < n; i++) {
                     const l = rand(0.1, 0.28);
-                    g.gain.setTargetAtTime(rand(1.2, 2.4), x, 0.02); g.gain.setTargetAtTime(0.02, x + l, 0.04);
+                    g.gain.setTargetAtTime(rand(0.6, 1.2), x, 0.02); g.gain.setTargetAtTime(0.02, x + l, 0.04);
                     f1.frequency.setTargetAtTime(rand(400, 1000), x, 0.03); f2.frequency.setTargetAtTime(rand(1700, 3600), x, 0.03);
                     x += l + rand(0.05, 0.16);
                 }
@@ -1228,7 +1147,7 @@
                 o.frequency.setValueCurveAtTime(c, t, d);
                 const bp = filt('bandpass', rand(600, 1100), 9), m = osc('square', rand(20, 34)), mg = ctx.createGain(), g = ctx.createGain(), e = ctx.createGain();
                 g.gain.value = 0.5; mg.gain.value = 0.5; m.connect(mg); mg.connect(g.gain);
-                o.connect(bp); bp.connect(g); g.connect(e); env(e, t, d * 0.4, 0.9, d * 0.6); out(e, 0.5, rand(-0.8, 0.8));
+                o.connect(bp); bp.connect(g); g.connect(e); env(e, t, d * 0.4, 0.4, d * 0.6); out(e, 0.5, rand(-0.8, 0.8));
                 o.start(t); m.start(t); o.stop(t + d + 0.2); m.stop(t + d + 0.2);
             }
             // طرق على الباب
@@ -1237,11 +1156,11 @@
                 for (let i = 0; i < n; i++) {
                     const o = osc('triangle', 140), g = ctx.createGain();
                     o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.1);
-                    env(g, t, 0.004, 1.4, 0.18); o.connect(g); out(g, 0.5, p); o.start(t); o.stop(t + 0.3);
+                    env(g, t, 0.004, 0.6, 0.18); o.connect(g); out(g, 0.5, p); o.start(t); o.stop(t + 0.3);
                     t += rand(0.35, 0.7);
                 }
             }
-            // صرخة شبح صاعدة
+            // صرخة شبح صاعدة بنغمات متنافرة
             function shriek() {
                 const t = ctx.currentTime, d = rand(1.8, 2.8), g = ctx.createGain(), v = osc('sine', rand(5, 7)), vg = ctx.createGain();
                 vg.gain.value = 25; v.connect(vg);
@@ -1252,25 +1171,25 @@
                 });
                 env(g, t, d * 0.7, 0.16, d * 0.3); out(g, 1, rand(-0.8, 0.8)); v.start(t); v.stop(t + d + 0.2);
             }
-            // ضربة مفاجئة
+            // ضربة مفاجئة (بوم + احتكاك معدني + عنقود متنافر)
             function hit(big) {
                 const t = ctx.currentTime, o = osc('sine', 70), g = ctx.createGain();
                 o.frequency.setValueAtTime(70, t); o.frequency.exponentialRampToValueAtTime(28, t + 0.8);
-                env(g, t, 0.005, big ? 2 : 1.3, 1.2); o.connect(g); out(g, 0.4); o.start(t); o.stop(t + 1.4);
+                env(g, t, 0.005, big ? 0.8 : 0.5, 1.2); o.connect(g); out(g, 0.4); o.start(t); o.stop(t + 1.4);
                 const s = ctx.createBufferSource(), hp = filt('highpass', 2500), ng = ctx.createGain();
-                s.buffer = noiseBuf; env(ng, t, 0.003, big ? 0.7 : 0.4, 0.35); s.connect(hp); hp.connect(ng); out(ng, 0.8); s.start(t); s.stop(t + 0.5);
+                s.buffer = noiseBuf; env(ng, t, 0.003, big ? 0.25 : 0.12, 0.35); s.connect(hp); hp.connect(ng); out(ng, 0.8); s.start(t); s.stop(t + 0.5);
                 [233, 246.9, 349.2].forEach(f => {
                     const c = osc('sawtooth', f), cg = ctx.createGain(), lp = filt('lowpass', 900);
-                    env(cg, t, 0.01, 0.12, 1.1); c.connect(lp); lp.connect(cg); out(cg, 0.7); c.start(t); c.stop(t + 1.3);
+                    env(cg, t, 0.01, 0.04, 1.1); c.connect(lp); lp.connect(cg); out(cg, 0.7); c.start(t); c.stop(t + 1.3);
                 });
             }
             function audioHit(big) { if (mode && S && !S.dead) hit(big); }
             function events() {
                 if (!S || S.dead) return;
                 const r = Math.random(), L = S.level;
-                if (r < 0.34) whisper(); else if (r < 0.54) creak(); else if (r < 0.68) growl();
-                else if (r < 0.82) knock(); else if (r < 0.82 + 0.06 * L) shriek(); else whisper();
-                sLater(events, rand(2200, 6500) / L);
+                if (r < 0.5) whisper(); else if (r < 0.78) creak();
+                else knock();
+                sLater(events, rand(7000, 14000));
             }
             function stopSound() {
                 sT.forEach(clearTimeout); sT = [];
@@ -1289,10 +1208,24 @@
                 if (mode === 0) return;
                 if (!ensureAudio()) { mode = 0; soundBtn.textContent = 'الصوت غير مدعوم في هذا المتصفح'; return; }
                 S = newSession(mode);
-                drone(); heartbeat(); hit(true); sLater(events, 1800);
+                drone(); heartbeat(); sLater(events, 4000);
             }
-            soundBtn.addEventListener('click', () => { mode = (mode + 1) % 3; applyMode(); });
+            soundBtn.addEventListener('click', () => { mode = (mode + 1) % 2; applyMode(); });
+            // مستوى الصوت (50 = المستوى الافتراضي، 100 = الضعف، 0 = كتم) ويشمل الجملة الترحيبية
+            let vol = 50;
+            try { const sv = localStorage.getItem('DW_VOL'); if (sv !== null) vol = Math.min(100, Math.max(0, Number(sv) || 0)); } catch (_) {}
+            window.dwVolume = vol;
+            const volEl = document.getElementById('dwhVol');
+            if (volEl) {
+                volEl.value = vol;
+                volEl.addEventListener('input', () => {
+                    vol = Number(volEl.value); window.dwVolume = vol;
+                    try { localStorage.setItem('DW_VOL', vol); } catch (_) {}
+                    if (master) master.gain.setTargetAtTime(CFG.volume * vol / 50, ctx.currentTime, 0.05);
+                });
+            }
 
+            // ---- تشغيل/إيقاف التأثيرات مع ظهور واختفاء واجهة الدخول ----
             function start() {
                 if (running) return;
                 running = true;
@@ -1310,6 +1243,197 @@
 
             new MutationObserver(sync).observe(overlay, { attributes: true, attributeFilter: ['class'] });
             sync();
+        })();
+
+        // ===== عداد الزوار والترحيب الصوتي =====
+        (function () {
+            const CFG = {
+                dbUrl: '',          // ضع هنا رابط Firebase Realtime Database ليصبح السجل مشتركًا بين كل الزوار
+                welcomeClip: '',    // اختياري: ملف صوتي تضعه بنفسك (مثال: 'clip.mp3') يُشغَّل بعد الجملة مباشرة
+                welcomeAudio: '',   // اختياري: مسار ملف صوتي ترحيبي (مثال: 'welcome.mp3') بدل الصوت المولّد
+                welcomeText: 'Welcome to Digital World',
+                welcomeLang: 'en-US'   // لغة الجملة (غيّرها مع النص مثلًا 'ar-EG' و 'أهلاً بيك في العالم الرقمي')
+            };
+            const $ = id => document.getElementById(id);
+            const nameEl = $('dwVisitorName');
+            if (!nameEl) return;
+            try { nameEl.value = localStorage.getItem('DW_VISITOR_NAME') || ''; } catch (_) {}
+            const clean = t => t.replace(/\s+/g, ' ').trim().slice(0, 24);
+            const hex = t => Array.from(new TextEncoder().encode(t.toLowerCase())).map(b => b.toString(16).padStart(2, '0')).join('');
+            const base = () => CFG.dbUrl.replace(/\/$/, '');
+            const localDb = () => { try { return JSON.parse(localStorage.getItem('DW_VISITORS') || '{}'); } catch (_) { return {}; } };
+
+            async function register(name) {
+                const key = hex(name);
+                if (!CFG.dbUrl) {
+                    const db = localDb(), r = db[key] || { name, count: 0 };
+                    r.name = name; r.count = (Number(r.count) || 0) + 1; r.last = Date.now(); db[key] = r;
+                    try { localStorage.setItem('DW_VISITORS', JSON.stringify(db)); } catch (_) {}
+                    return r;
+                }
+                const url = base() + '/visitors/' + key + '.json';
+                const cur = await (await fetch(url)).json();
+                const r = { name, count: ((cur && Number(cur.count)) || 0) + 1, last: Date.now() };
+                await fetch(url, { method: 'PUT', body: JSON.stringify(r) });
+                return r;
+            }
+            async function loadAll() {
+                if (!CFG.dbUrl) return localDb();
+                return (await (await fetch(base() + '/visitors.json')).json()) || {};
+            }
+            let cache = [], sortBy = 'recent';
+            const fmt = t => t ? new Date(t).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+            function draw() {
+                const q = ($('visitorSearch').value || '').trim().toLowerCase();
+                const rows = cache.filter(v => !q || v.name.toLowerCase().includes(q))
+                    .sort((x, y) => sortBy === 'recent' ? y.last - x.last : y.count - x.count);
+                const items = rows.slice(0, 50).map(v => {
+                    const li = document.createElement('li');
+                    li.className = 'rounded-2xl bg-black/55 border border-purple-800/60 px-3.5 py-2 flex flex-col gap-0.5';
+                    const top = document.createElement('div'); top.className = 'flex items-center justify-between gap-2';
+                    const n = document.createElement('span'); n.className = 'font-bold text-white truncate'; n.textContent = v.name;
+                    const c = document.createElement('span'); c.className = 'font-mono text-fuchsia-300 shrink-0'; c.textContent = 'دخل ' + v.count + ' مرة';
+                    top.append(n, c);
+                    const d = document.createElement('div'); d.className = 'text-[11px] text-purple-300/70'; d.textContent = 'آخر زيارة: ' + fmt(v.last);
+                    li.append(top, d); return li;
+                });
+                if (!items.length) { const li = document.createElement('li'); li.className = 'text-xs text-purple-300/70 p-2'; li.textContent = cache.length ? 'لا توجد أسماء مطابقة.' : 'لا يوجد زوار بعد.'; items.push(li); }
+                $('visitorList').replaceChildren(...items);
+            }
+            async function render(me) {
+                $('visitorNote').textContent = CFG.dbUrl
+                    ? 'السجل مشترك بين كل الزوار. الأسماء تُكتب يدويًا ولا يوجد تحقق من الحسابات.'
+                    : 'تنبيه: السجل حاليًا محفوظ على هذا الجهاز فقط. لعرضه لكل الزوار اربط الموقع بقاعدة بيانات (Firebase) عبر dbUrl في الكود.';
+                if (me) $('visitorMe').textContent = 'أهلاً ' + me.name + ' — هذه زيارتك رقم ' + me.count;
+                try {
+                    cache = Object.values(await loadAll())
+                        .filter(v => v && typeof v.name === 'string')
+                        .map(v => ({ name: v.name.slice(0, 24), count: Number(v.count) || 0, last: Number(v.last) || 0 }));
+                    $('visitorTotals').textContent = 'عدد الزوار: ' + cache.length + ' • إجمالي مرات الدخول: ' + cache.reduce((t, v) => t + v.count, 0);
+                    draw();
+                } catch (_) { $('visitorTotals').textContent = 'تعذّر تحميل سجل الزوار الآن.'; }
+            }
+            $('visitorSearch').addEventListener('input', draw);
+            $('visitorSort').addEventListener('change', e => { sortBy = e.target.value; draw(); });
+            const volF = () => Math.min(1, (window.dwVolume === undefined ? 50 : window.dwVolume) / 50);
+            function playClip() { if (CFG.welcomeClip) { const c = new Audio(CFG.welcomeClip); c.volume = 0.8 * volF(); c.play().catch(() => {}); } }
+            const isMale = x => /david|mark|guy|davis|christopher|eric|roger|steffan|daniel|alex|fred|george|ryan|brian|male|shakir|naayf|hamed|majed|maged|tarik|مجد|رجل/i.test(x.name);
+            const langVoices = () => ('speechSynthesis' in window ? speechSynthesis.getVoices() : []).filter(x => x.lang.toLowerCase().startsWith(CFG.welcomeLang.slice(0, 2).toLowerCase()));
+            const savedVoice = () => { try { return localStorage.getItem('DW_VOICE') || ''; } catch (_) { return ''; } };
+            function fillVoices() {
+                const sel = $('dwVoiceSel'); if (!sel) return;
+                const cur = savedVoice();
+                sel.replaceChildren(...[['', 'الصوت: تلقائي (يفضّل الرجالي)']].concat(langVoices().map(v => [v.name, v.name + (isMale(v) ? ' ♂' : '')])).map(([val, txt]) => {
+                    const o = document.createElement('option'); o.value = val; o.textContent = txt; o.selected = val === cur; return o;
+                }));
+            }
+
+            // مؤثرات رعب مولَّدة تعمل حول الجملة: صاعد → ضربة → طنين + نبض + همس → ضربة ختامية
+            let wctx = null;
+            function welcomeFx() {
+                const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+                if (!wctx) wctx = new AC(); if (wctx.state === 'suspended') wctx.resume();
+                const c = wctx, t0 = c.currentTime;
+                const comp = c.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 10;
+                const mg = c.createGain(); mg.gain.value = 0.4 * volF(); mg.connect(comp); comp.connect(c.destination);
+                const len = Math.floor(c.sampleRate * 3.5), ir = c.createBuffer(2, len, c.sampleRate);
+                for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2); }
+                const conv = c.createConvolver(); conv.buffer = ir; conv.connect(mg);
+                const nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), nd = nb.getChannelData(0);
+                for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+                const osc = (ty, f) => { const o = c.createOscillator(); o.type = ty; o.frequency.value = f; return o; };
+                const flt = (ty, f, q) => { const b = c.createBiquadFilter(); b.type = ty; b.frequency.value = f; b.Q.value = q || 1; return b; };
+                const env = (g, t, a, pk, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pk, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); };
+                const out = (n, w, pan) => {
+                    let x = n; if (pan !== undefined && c.createStereoPanner) { x = c.createStereoPanner(); x.pan.value = pan; n.connect(x); }
+                    x.connect(mg); if (w) { const g = c.createGain(); g.gain.value = w; x.connect(g); g.connect(conv); }
+                };
+                const noise = (t, dur, f1, f2, q, pk, w, pan) => {
+                    const s1 = c.createBufferSource(), b = flt('bandpass', f1, q), g = c.createGain();
+                    s1.buffer = nb; s1.loop = true; b.frequency.setValueAtTime(f1, t); b.frequency.exponentialRampToValueAtTime(f2, t + dur);
+                    env(g, t, dur * 0.6, pk, dur * 0.4); s1.connect(b); b.connect(g); out(g, w, pan); s1.start(t); s1.stop(t + dur + 0.1);
+                };
+                const boom = (t, big) => {
+                    const o = osc('sine', 55), g = c.createGain();
+                    o.frequency.setValueAtTime(55, t); o.frequency.exponentialRampToValueAtTime(22, t + 0.9);
+                    env(g, t, 0.005, big ? 0.7 : 0.5, 1.8); o.connect(g); out(g, 0.4); o.start(t); o.stop(t + 2);
+                    const s2 = c.createBufferSource(), hp = flt('highpass', 2500), ng = c.createGain();
+                    s2.buffer = nb; env(ng, t, 0.003, 0.12, 0.4); s2.connect(hp); hp.connect(ng); out(ng, 0.8); s2.start(t); s2.stop(t + 0.6);
+                };
+                const thump = (t, v) => {
+                    const o = osc('sine', 95), g = c.createGain();
+                    o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
+                    env(g, t, 0.01, v, 0.2); o.connect(g); out(g, 0.1); o.start(t); o.stop(t + 0.3);
+                };
+                noise(t0, 1.1, 120, 900, 2, 0.25, 0.4);                       // صاعد
+                boom(t0 + 1.1, true);                                          // ضربة مع بداية الجملة
+                const dg = c.createGain(), lp = flt('lowpass', 160, 2);        // طنين متنافر
+                dg.gain.setValueAtTime(0.0001, t0); dg.gain.exponentialRampToValueAtTime(0.35, t0 + 1.4); dg.gain.setTargetAtTime(0.0001, t0 + 4.5, 0.8);
+                [[41.2, 'sawtooth'], [43.65, 'sawtooth'], [58.27, 'sine']].forEach(([f, ty]) => { const o = osc(ty, f), og = c.createGain(); og.gain.value = 0.25; o.connect(og); og.connect(lp); o.start(t0); o.stop(t0 + 7); });
+                lp.connect(dg); out(dg, 0.3);
+                [0.4, 1.4, 2.4, 3.4].forEach(t => { thump(t0 + t, 0.45); thump(t0 + t + 0.27, 0.28); });   // نبض متسارع
+                [1.6, 2.6, 3.6].forEach((t, i) => noise(t0 + t, 0.8, 1200 + Math.random() * 500, 2000, 5, 0.3, 0.8, i % 2 ? 0.7 : -0.7));   // همس
+                return {
+                    stinger() {
+                        const t = c.currentTime; boom(t, true);
+                        [233, 246.9, 349.2].forEach(f => { const o = osc('sawtooth', f), g = c.createGain(), l = flt('lowpass', 900); env(g, t, 0.01, 0.05, 1.4); o.connect(l); l.connect(g); out(g, 0.7); o.start(t); o.stop(t + 1.6); });
+                        noise(t + 0.2, 1.2, 1800, 1000, 5, 0.2, 1, 0);
+                    }
+                };
+            }
+            function showBanner() {
+                const b = $('dwBanner'), tx = $('dwBannerTxt'); if (!b) return;
+                const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!calm) tx.style.animation = 'dwhFlicker 3s steps(1, end) infinite';
+                b.classList.remove('opacity-0'); b.classList.add('opacity-100');
+                setTimeout(() => { b.classList.remove('opacity-100'); b.classList.add('opacity-0'); setTimeout(() => { tx.style.animation = ''; }, 800); }, 4800);
+            }
+            function sayWelcome(fx, done) {
+                const vs = langVoices(), saved = savedVoice();
+                // المختار يدويًا ← صوت رجالي ← صوت محلي (غير Google لأنه يتجاهل خفض النبرة)
+                const v = vs.find(x => x.name === saved) || vs.find(isMale) || vs.find(x => x.localService && !/google/i.test(x.name)) || vs[0];
+                const mk = (txt, vol, rate, pitch) => {
+                    const u = new SpeechSynthesisUtterance(txt); u.lang = v ? v.lang : CFG.welcomeLang; if (v) u.voice = v;
+                    u.volume = Math.min(1, vol); u.rate = rate; u.pitch = pitch; return u;
+                };
+                const p = v && isMale(v) ? 0.1 : 0;
+                const main = mk(CFG.welcomeText, volF(), 0.5, p);                                   // بطيئة وغليظة
+                const echo = mk(CFG.welcomeText.split(' ').slice(-2).join(' '), volF() * 0.25, 0.4, 0); // صدى هامس
+                let fin = false; const end = () => { if (!fin) { fin = true; if (done) done(); } };
+                main.onend = () => { if (fx) fx.stinger(); };
+                echo.onend = end; echo.onerror = end; main.onerror = end;
+                speechSynthesis.cancel(); speechSynthesis.speak(main); speechSynthesis.speak(echo);
+            }
+            function runWelcome(isTest) {
+                showBanner();
+                const fx = welcomeFx(), after = isTest ? () => {} : playClip;
+                setTimeout(() => {
+                    if (CFG.welcomeAudio) { const a = new Audio(CFG.welcomeAudio); a.volume = volF(); a.onended = () => { if (fx) fx.stinger(); after(); }; a.play().catch(() => {}); return; }
+                    if (!('speechSynthesis' in window)) { if (fx) setTimeout(fx.stinger, 2500); after(); return; }
+                    if (speechSynthesis.getVoices().length) sayWelcome(fx, after);
+                    else { let d = false; const go = () => { if (!d) { d = true; sayWelcome(fx, after); } }; speechSynthesis.onvoiceschanged = go; setTimeout(go, 700); }
+                }, 1000);
+            }
+            if ('speechSynthesis' in window) { fillVoices(); speechSynthesis.addEventListener('voiceschanged', fillVoices); }
+            $('dwVoiceSel').addEventListener('change', e => { try { localStorage.setItem('DW_VOICE', e.target.value); } catch (_) {} });
+            $('dwVoiceTest').addEventListener('click', () => runWelcome(true));
+
+            let entered = false;
+            window.dwBeforeEnter = function () {
+                if (clean(nameEl.value)) { $('dwNameHint').textContent = ''; return true; }
+                $('dwNameHint').textContent = 'اكتب اسمك أولًا للدخول.';
+                nameEl.focus(); return false;
+            };
+            window.dwOnEnter = function () {
+                if (entered) return;
+                entered = true;
+                const n = clean(nameEl.value);
+                try { localStorage.setItem('DW_VISITOR_NAME', n); } catch (_) {}
+                runWelcome();
+                register(n).then(render).catch(() => render(null));
+            };
+            nameEl.addEventListener('keydown', e => { if (e.key === 'Enter') $('enterWorldBtn').click(); });
+            render(null);
         })();
 
         // ===== التواصل عبر البريد الإلكتروني =====
@@ -1388,8 +1512,8 @@
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const isActive = btn.dataset.nav === currentPage;
                 btn.className = isActive
-                    ? 'nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-[#7e22ce] to-[#c026d3] text-white border border-purple-200/60 shadow-[0_0_16px_rgba(192,38,211,0.45)] cursor-pointer transition-all'
-                    : 'nav-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#140726] hover:bg-purple-900/70 text-purple-200 border border-purple-800/60 cursor-pointer transition-all';
+                    ? 'nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-[#7e22ce] to-[#c026d3] text-white border border-purple-200/60 shadow-[0_0_16px_rgba(192,38,211,0.45)] cursor-pointer transition-all'
+                    : 'nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#140726] hover:bg-purple-900/70 text-purple-200 border border-purple-800/60 cursor-pointer transition-all';
             });
         }
 
@@ -1493,7 +1617,7 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
-                            <input type="password" id="dwApiKeyInput" placeholder="مفتاح Gemini API اختياري..." class="px-3 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 font-mono text-xs focus:outline-none focus:border-fuchsia-400 w-44 sm:w-52">
+                            <input type="password" id="dwApiKeyInput" placeholder="مفتاح Gemini API (للإجابة عن أي سؤال)" class="px-3 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 font-mono text-xs focus:outline-none focus:border-fuchsia-400 w-44 sm:w-52">
                             <button type="button" id="saveDwApiKeyBtn" class="px-3 py-2 rounded-xl bg-[#160829] hover:bg-purple-800 text-fuchsia-300 border border-purple-600/60 text-xs font-bold cursor-pointer">
                                 حفظ المفتاح
                             </button>
@@ -2021,7 +2145,7 @@
             dispatchDwMessage(promptText);
         }
 
-        function generateLocalAiResponse(rawText) {
+        function generateLocalAiResponse(rawText, strict) {
             const q = rawText.toLowerCase();
             if (q.includes('تسرب') || q.includes('حرارة') || q.includes('فيزيائ') || q.includes('عبد المجيد')) {
                 return `بحسب <strong>الجزء الثاني (إعداد: عبد المجيد محمد)</strong>: يؤدي تقليل طول القناة وترقيق طبقات العزل مع التصغير إلى ظهور <strong>تيارات التسرب</strong> التي ترفع الطاقة الساكنة وتتحول إلى حرارة، كما يرتبط ارتفاع الحرارة وتيارات التسرب بعلاقة متبادلة تزيد الحاجة إلى التبريد وإدارة الجهد والتردد في الخوادم ومراكز البيانات.`;
@@ -2038,38 +2162,67 @@
             if (q.includes('قائد') || q.includes('leader') || q.includes('boss') || q.includes('مدرسة') || q.includes('دقهلية') || q.includes('فريق') || q.includes('عبد الرحمن')) {
                 return `يقود مشروع <strong>العالم الرقمي (Digital World — DW)</strong> <strong>عبد الرحمن سمير محمد (Leader / Boss)</strong>، ويتبع الفريق <strong>محافظة الدقهلية — إدارة شرق المنصورة التعليمية — مدرسة محلة الدمنة الثانوية المشتركة — فصل 2/9</strong>، ويضم البحث خمسة أجزاء بإعداد: عبد الرحمن سمير محمد، عبد المجيد محمد، إسلام أحمد عبد الغفار، عمر محمد السيد إسماعيل، وأحمد إيهاب، والتواصل عبر <span class="font-mono text-fuchsia-300">abdelrhmansamirmohammed@gmail.com</span>.`;
             }
-            return `بخصوص سؤالك عن "<strong>${rawText}</strong>" في إطار بحث <strong>قانون مور وطاقة الخوادم</strong> بمنصة <strong>العالم الرقمي (DW)</strong>: تطور المعالجات منذ الصمامات المفرغة والترانزستور والدوائر المتكاملة والمعالجات الدقيقة والأنوية المتعددة والمسرعات حسّن كفاءة الأداء لكل واط في كثير من المهام، بينما يتوقف الاستهلاك الكلي لمراكز البيانات على حجم الأحمال والتبريد ومؤشر <span class="font-mono text-fuchsia-300">PUE</span> وإدارة الموارد.`;
+            const norm = t => t.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+            const nq = norm(rawText), toks = nq.split(/[\s،,؟?!.:؛]+/).filter(Boolean);
+            const hit = k => k.includes(' ') ? nq.includes(k) : toks.some(t => { const b = t.replace(/^(وال|بال|لل|ال|و|ب|ل)/, ''); return k.length < 4 ? b === k : b.startsWith(k); });
+            const TOPICS = [
+                [['مرحبا', 'سلام', 'اهلا', 'هلا', 'صباح', 'مساء'], `أهلاً بيك في <strong>العالم الرقمي</strong> ⚡ اسألني عن قانون مور، طاقة الخوادم، تيارات التسرب، PUE، مقارنة 2010 والحديثة، أو GPU وTPU.`],
+                [['شكرا', 'تسلم', 'مشكور'], `العفو! أي سؤال تاني عن البحث أنا موجود.`],
+                [['مور', 'moore'], `<strong>قانون مور</strong> ملاحظة صاغها جوردون مور عام 1965 عن تزايد عدد الترانزستورات التي تُوضع على الشريحة بمعدل سريع عبر الزمن (عُدّل لاحقًا إلى نحو التضاعف كل سنتين). هو اتجاه تاريخي وليس قانونًا فيزيائيًا، ولا يضمن انخفاض استهلاك الطاقة تلقائيًا في كل جيل، كما يوضح الجزء الأول من البحث.`],
+                [['صمام', 'eniac', 'ترانزستور', 'دوائر متكامله', 'معالج دقيق', 'تاريخ', 'تطور'], `بحسب الجزء الأول: بدأت الحواسيب بـ<strong>الصمامات المفرغة</strong> في الأربعينيات (حجم كبير وحرارة وطاقة عالية، مثل ENIAC)، ثم <strong>الترانزستور</strong> (أصغر وأقل طاقة وحرارة)، ثم <strong>الدوائر المتكاملة</strong>، ثم <strong>المعالجات الدقيقة</strong> في السبعينيات، وصولًا إلى معالجات بمليارات الترانزستورات. وفي كل جيل تحسّنت الطاقة لكل عملية حسابية.`],
+                [['تبريد', 'مراوح', 'تكييف', 'تبريد سائل'], `التبريد جزء كبير من استهلاك مراكز البيانات لأن معظم كهرباء الخوادم يتحول إلى حرارة. تُحسَّن الكفاءة بتنظيم تدفق الهواء، والتبريد السائل، واستغلال الهواء الخارجي عند الإمكان، ومراقبة الحرارة والأحمال، ويظهر ذلك في مؤشر <span class="font-mono text-fuchsia-300">PUE</span>.`],
+                [['متجدده', 'نظيفه', 'انبعاث', 'كربون', 'شمسيه'], `يمكن لمراكز البيانات خفض أثرها البيئي بالاعتماد على الكهرباء المتجددة عند توفرها، وجدولة المهام كثيفة الاستهلاك في أوقات توفر الطاقة، ورفع كفاءة التشغيل والتبريد، كما ورد في الجزء الأول والثالث.`],
+                [['ذكاء', 'تدريب', 'نماذج'], `الذكاء الاصطناعي يرفع الطلب على الكهرباء لأن تدريب النماذج وتشغيلها يتطلبان عمليات ضخمة على GPU/TPU تعمل لفترات طويلة. وحتى لو تحسنت كفاءة العملية الواحدة، قد يزيد الاستهلاك الكلي بسبب نمو عدد الطلبات (الجزء الثالث والخامس).`],
+                [['واط', 'كفاءه', 'watt', 'اداء'], `الكفاءة تُقاس بالعمل المنجز مقابل كل واط (الأداء لكل واط أو الطاقة لكل عملية)، وليس بالقدرة القصوى وحدها. فقد يملك معالج حديث TDP أعلى لكنه ينجز عملًا أكبر بكثير، بينما قد يرتفع الاستهلاك الكلي إذا نما حجم العمل أسرع من التحسن.`],
+                [['مراكز البيانات', 'مركز البيانات', 'مراكز بيانات', 'مركز بيانات', 'خوادم'], `مراكز البيانات تضم آلاف الخوادم والتخزين والشبكات وأنظمة التبريد والطاقة الاحتياطية، وتعمل على مدار الساعة. لذلك أي تحسن بسيط في كفاءة الطاقة يوفّر كثيرًا عند تعميمه، ويُقاس أداؤها بمؤشرات مثل PUE واستهلاك الطاقة لكل طلب.`],
+                [['tdp', 'القدره الحراريه'], `<strong>TDP</strong> هي القدرة الحرارية التصميمية للمعالج: Xeon X5680 = 130 واط، وAMD EPYC 9965 = 500 واط (الجزء الرابع). الرقم الأعلى لا يعني كفاءة أقل، لأن المعالج الحديث ينجز عملًا أكبر بكثير لكل واط.`],
+                [['مصدر', 'مصادر', 'مراجع', 'مرجع'], `يضم البحث <strong>12 مرجعًا</strong>، منها مقال جوردون مور (1965)، ومواصفات Intel Xeon 5600 وAMD EPYC 9005، وورقة TPU في ISCA 2017، ووثائق Google Cloud TPU وNVIDIA، وتقرير IEA 4E، ومعيار SPECpower، وكتاب Datacenter as a Computer. تجدها كلها في صفحة "المصادر والمراجع".`],
+                [['محاكي', 'محاكاه', 'دمج', 'سلايدر'], `في صفحة "البيانات التفاعلية والمقارنات" حرّك المؤشرات: عدد خوادم 2010 المستبدلة، ومؤشر PUE، ونسبة الحمل للخادم الحديث، فتظهر الطاقة بالواط لكل جانب وصافي التوفير فورًا.`],
+                [['ايميل', 'بريد', 'تواصل', 'gmail', 'راسل'], `للتواصل: <span class="font-mono text-fuchsia-300">abdelrhmansamirmohammed@gmail.com</span> — أو اضغط زر "راسلنا" في أعلى الصفحة.`],
+                [['نتيجه', 'خلاصه', 'استنتاج', 'هل يقلل', 'هل تقل'], `الخلاصة العامة للبحث: تصغير الترانزستورات وتطور المعمارية حسّنا كفاءة <strong>العملية الواحدة</strong>، لكن التسرب والحرارة والتبريد ونمو الطلب (السحابة والذكاء الاصطناعي) تجعل <strong>الاستهلاك الكلي</strong> للخوادم قد يرتفع رغم ذلك. الحل في تكامل عدة عوامل: معالجات متخصصة، وإدارة طاقة، وتبريد كفء، وطاقة متجددة.`],
+                [['ماذا تعرف', 'تقدر', 'ساعد', 'مساعده', 'ممكن تعمل'], `أقدر أشرح أجزاء البحث الخمسة: <strong>تطور المعالجات</strong>، <strong>التسرب والحرارة</strong>، <strong>السحابة وأثر الارتداد وPUE</strong>، <strong>مقارنة 2010 والحديثة</strong>، <strong>GPU/TPU</strong>، إضافةً إلى المصادر والفريق والمحاكي. جرّب سؤالًا محددًا.`]
+            ];
+            for (const [keys, ans] of TOPICS) { if (keys.some(hit)) return ans; }
+            if (strict) return null;
+            const safe = rawText.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+            return `بخصوص سؤالك عن "<strong>${safe}</strong>" في إطار بحث <strong>قانون مور وطاقة الخوادم</strong> بمنصة <strong>العالم الرقمي (DW)</strong>: تطور المعالجات منذ الصمامات المفرغة والترانزستور والدوائر المتكاملة والمعالجات الدقيقة والأنوية المتعددة والمسرعات حسّن كفاءة الأداء لكل واط في كثير من المهام، بينما يتوقف الاستهلاك الكلي لمراكز البيانات على حجم الأحمال والتبريد ومؤشر <span class="font-mono text-fuchsia-300">PUE</span> وإدارة الموارد.`;
         }
+
+        // gemini-2.0-flash أُغلق في يونيو 2026، لذلك نجرّب النماذج الحالية بالترتيب
+        const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-2.5-flash-lite', 'gemini-flash-latest'];
+        const escHtml = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const fmtAi = t => escHtml(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+        const aiNote = t => `<span class="dw-note text-amber-300">${t}</span>`;
 
         async function fetchDwAiReply(userText) {
             const apiKey = getActiveGeminiKey();
-            const systemInstructionText = `أنت مساعد الذكاء الاصطناعي التفاعلي لمنصة "العالم الرقمي (Digital World)" على الرابط https://abdelrhmansamirmohammed-debug.github.io/dagitalworld/ تحت شعار (DW)، بقيادة عبد الرحمن سمير محمد (Leader / Boss) من محافظة الدقهلية، إدارة شرق المنصورة التعليمية، مدرسة محلة الدمنة الثانوية المشتركة، فصل 2/9. أجب باللغة العربية بأسلوب واضح ومفيد ومباشر، واستعن بموضوع البحث "قانون مور وطاقة الخوادم" وأجزاء الطلاب الخمسة (عبد الرحمن سمير محمد، عبد المجيد محمد، إسلام أحمد عبد الغفار، عمر محمد السيد إسماعيل، أحمد إيهاب) عند السؤال عنها، كما أجب على أي أسئلة عامة أو تقنية يطرحها المستخدم.`;
+            const systemInstructionText = `أنت مساعد الذكاء الاصطناعي التفاعلي لمنصة "العالم الرقمي (Digital World)" تحت شعار (DW)، بقيادة عبد الرحمن سمير محمد (Leader / Boss) من محافظة الدقهلية، إدارة شرق المنصورة التعليمية، مدرسة محلة الدمنة الثانوية المشتركة، فصل 2/9. أجب عن أي سؤال يطرحه المستخدم في أي مجال (علوم، برمجة، دراسة، ثقافة عامة، نصائح...) بوضوح ودقة وبنفس لغة المستخدم، وبالعربية افتراضيًا. وعند السؤال عن البحث "قانون مور وطاقة الخوادم" أو أجزاء الطلاب الخمسة (عبد الرحمن سمير محمد، عبد المجيد محمد، إسلام أحمد عبد الغفار، عمر محمد السيد إسماعيل، أحمد إيهاب) استعن بها. إذا لم تكن متأكدًا من معلومة فقل ذلك ولا تخترع.`;
 
             if (!apiKey) {
-                return generateLocalAiResponse(userText);
+                const local = generateLocalAiResponse(userText, true);
+                return local || aiNote('للإجابة عن أي سؤال أضف مفتاح Gemini API المجاني (من aistudio.google.com/apikey) في حقل «مفتاح Gemini API» بالصفحة الرئيسية ثم اضغط «حفظ المفتاح». بدون المفتاح أجيب فقط عن أسئلة البحث.');
             }
-
-            try {
-                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        system_instruction: { parts: [{ text: systemInstructionText }] },
-                        contents: dwConversationHistory.slice(-10)
-                    })
-                });
-                if (!res.ok) {
-                    return generateLocalAiResponse(userText);
+            for (const model of GEMINI_MODELS) {
+                try {
+                    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            system_instruction: { parts: [{ text: systemInstructionText }] },
+                           contents: dwConversationHistory.slice(-4),
+                           generationConfig: { temperature: 0.4, maxOutputTokens: 600, thinkingConfig: { thinkingBudget: 0 } },
+                        })
+                    });
+                    if (res.status === 404) continue;   // النموذج غير متاح، جرّب التالي
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok) return aiNote('خطأ من Gemini: ' + escHtml((data && data.error && data.error.message) || res.status));
+                    const out = ((((data.candidates || [])[0] || {}).content || {}).parts || []).map(x => x.text || '').join('');
+                    return out ? fmtAi(out) : aiNote('لم يصل رد من النموذج (ربما حُجب المحتوى). جرّب صياغة أخرى.');
+                } catch (_) {
+                    return aiNote('تعذّر الاتصال بخدمة Gemini. إن كنت تفتح الصفحة داخل معاينة Claude فهي تمنع الاتصال بالمواقع الخارجية؛ نزّل الملف وافتحه من جهازك (ضغطتين على index.html) وجرّب مرة أخرى.');
                 }
-                const data = await res.json();
-                const textOut = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-                if (!textOut) {
-                    return generateLocalAiResponse(userText);
-                }
-                return textOut.replace(/\n/g, '<br>');
-            } catch (_) {
-                return generateLocalAiResponse(userText);
             }
+            return aiNote('تعذّر العثور على نموذج Gemini متاح حاليًا.');
         }
 
         async function dispatchDwMessage(text) {
@@ -2125,7 +2278,8 @@
                 currentInlineBox.scrollTop = currentInlineBox.scrollHeight;
             }
 
-            dwConversationHistory.push({ role: 'model', parts: [{ text: botBubble.innerText }] });
+            if (replyHtml.includes('dw-note')) { dwConversationHistory.pop(); }   // لا نحفظ رسائل الخطأ في سياق المحادثة
+            else { const tmp = document.createElement('div'); tmp.innerHTML = replyHtml; dwConversationHistory.push({ role: 'model', parts: [{ text: tmp.textContent }] }); }
             aiUserInput.disabled = false;
             aiSendBtn.disabled = false;
             if (inlineSendBtn) inlineSendBtn.disabled = false;
