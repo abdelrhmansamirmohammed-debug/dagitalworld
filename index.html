@@ -25,7 +25,7 @@
       --bg-abyss: #05020a;
       --bg-card: #0c0518;
       --accent-purple: #9333ea;
-      --accent-neon: #d946ef;
+      --accent-neon: #440750;
     }
 
     * {
@@ -36,7 +36,7 @@
     body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg-abyss);
-      color: #f3e8ff;
+      color: #1997e0;
       overflow-x: hidden;
     }
 
@@ -269,7 +269,7 @@
         العالم الرقمي • قانون مور وطاقة الخوادم
       </h1>
       <p class="text-xs sm:text-sm text-purple-200/85 leading-relaxed max-w-xl mx-auto mb-5 kinetic-phrase">
-        منصة بحثية وتفاعلية تعرض دراسة هندسة الحوسبة والطاقة وأجزاء الفريق كاملةً، مع محاكاة استهلاك الطاقة ومساعد الذكاء الاصطناعي <strong class="text-fuchsia-300">(DW)</strong> وساحة <strong class="text-fuchsia-300">A22.ARENA</strong> ثلاثية الأبعاد.
+        منصة بحثية وتفاعلية تعرض دراسة هندسة الحوسبة والطاقة وأجزاء الفريق كاملةً، مع صفحة بروفيل شخصية تضم <strong class="text-fuchsia-300">بحث البروفيل</strong> و<strong class="text-fuchsia-300">إضافة قوائم</strong>، ومحاكي PUE ومساعد <strong class="text-fuchsia-300">(DW)</strong> وساحة <strong class="text-fuchsia-300">A22.ARENA</strong> ثلاثية الأبعاد.
       </p>
 
       <!-- Leader & School Info Box -->
@@ -307,7 +307,7 @@
       <!-- Visitor Name + Voice Selector -->
       <div class="mb-5 text-right space-y-2.5">
         <div>
-          <label for="dwVisitorName" class="block text-[11px] text-purple-300/80 mb-1">اسم حسابك (يظهر في سجل الزوار)</label>
+          <label for="dwVisitorName" class="block text-[11px] text-purple-300/80 mb-1">اسم حسابك وبروفيلك الشخصي (يظهر في سجل الزوار والبروفيل)</label>
           <input type="text" id="dwVisitorName" maxlength="24" autocomplete="nickname" placeholder="اكتب اسمك" class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-sm focus:outline-none focus:border-fuchsia-400">
           <div id="dwNameHint" class="min-h-[1rem] mt-1 text-[11px] font-bold text-fuchsia-300" role="status"></div>
         </div>
@@ -496,14 +496,14 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 3. YOUTUBE-STRUCTURE SHELL IN DARK ABYSS + PURPLE/FUCHSIA THEME       -->
+  <!-- 3. YOUTUBE/KICK-STRUCTURE SHELL IN DARK ABYSS + PURPLE/FUCHSIA THEME  -->
   <!-- ===================================================================== -->
   <div id="ytShellWrapper" class="relative z-10 min-h-screen flex flex-col">
 
     <!-- Top Sticky Search & Control Header -->
     <header class="sticky top-0 z-40 bg-[#06020e]/95 backdrop-blur-xl border-b border-purple-800/70 px-3 sm:px-5 py-2.5">
-      <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 shrink-0">
+      <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button type="button" id="sidebarToggleBtn" aria-label="تبديل القائمة الجانبية" class="w-10 h-10 rounded-xl bg-[#140726] hover:bg-purple-900/70 border border-purple-700/60 text-fuchsia-200 flex items-center justify-center cursor-pointer transition">
             <i class="fa-solid fa-bars text-base"></i>
           </button>
@@ -519,29 +519,35 @@
           </button>
         </div>
 
-        <!-- Search Bar -->
+        <!-- Global Search Bar -->
         <div class="flex-1 max-w-xl mx-auto">
           <div class="flex items-center rounded-2xl bg-[#0d051c] border border-purple-700/70 focus-within:border-fuchsia-400 overflow-hidden shadow-inner">
             <input type="search" id="ytSearchInput" placeholder="ابحث في الأبحاث، الطلاب، المصادر (12)، أو A22.ARENA..." class="w-full bg-transparent px-3.5 py-2 text-xs sm:text-sm text-purple-100 placeholder-purple-400/50 focus:outline-none">
             <button type="button" id="ytSearchClearBtn" class="hidden px-2.5 text-purple-300 hover:text-white cursor-pointer" title="مسح البحث">
               <i class="fa-solid fa-xmark"></i>
             </button>
-            <button type="button" id="ytSearchSubmitBtn" class="px-4 py-2 bg-[#1a0933] hover:bg-purple-800/80 text-fuchsia-300 border-r border-purple-800/70 cursor-pointer transition">
+            <button type="button" id="ytSearchSubmitBtn" class="px-4 py-2 bg-[#1a0933] hover:bg-purple-800/80 text-fuchsia-300 border-r border-purple-800/70 cursor-pointer transition" title="بحث">
               <i class="fa-solid fa-magnifying-glass"></i>
             </button>
           </div>
         </div>
 
-        <!-- Quick Actions -->
+        <!-- Quick Actions + Personal Profile Chip -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button type="button" onclick="openProfileTab('overview')" id="headerProfileBtn" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#160829] hover:bg-purple-900/75 border border-fuchsia-500/50 text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer transition">
+            <span id="headerProfileAvatar" class="w-6 h-6 rounded-lg bg-gradient-to-br from-purple-600 to-fuchsia-500 flex items-center justify-center text-xs font-black text-white">⚡</span>
+            <span id="headerProfileName" class="hidden md:inline max-w-[115px] truncate">بروفيلي</span>
+            <span id="headerListsBadge" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-fuchsia-500/25 text-fuchsia-200">0</span>
+          </button>
+
           <button type="button" onclick="openStandaloneArena()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#d946ef] hover:opacity-95 text-white border border-purple-200/50 text-xs font-extrabold flex items-center gap-1.5 shadow-[0_0_16px_rgba(192,38,211,0.45)] cursor-pointer">
             <i class="fa-solid fa-gamepad"></i>
-            <span class="hidden md:inline">ساحة A22.ARENA</span>
+            <span class="hidden xl:inline">ساحة A22.ARENA</span>
           </button>
 
           <button type="button" onclick="toggleGameSound()" id="headerSoundBtn" title="تشغيل أو كتم المؤثرات الصوتية" class="w-9 h-9 sm:w-auto sm:px-3 sm:py-2 rounded-xl bg-[#140726] hover:bg-purple-900/70 border border-purple-700/60 text-fuchsia-200 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-volume-high text-fuchsia-400"></i>
-            <span id="headerSoundText" class="hidden lg:inline">الصوت نشط</span>
+            <span id="headerSoundText" class="hidden xl:inline">الصوت نشط</span>
           </button>
 
           <button type="button" onclick="reopenWelcomeModal()" title="واجهة الدخول" class="hidden sm:flex w-9 h-9 rounded-xl bg-[#140726] hover:bg-purple-900/70 border border-purple-700/60 text-purple-200 items-center justify-center cursor-pointer">
@@ -565,6 +571,24 @@
             <i class="fa-solid fa-house w-5 text-center text-fuchsia-400"></i>
             <span>الرئيسية</span>
           </button>
+
+          <!-- Personal Profile & Sub-shortcuts -->
+          <button type="button" data-view="profile" onclick="openProfileTab('overview')" class="yt-nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-right text-purple-100 hover:bg-purple-900/50 cursor-pointer transition">
+            <i class="fa-solid fa-id-badge w-5 text-center text-fuchsia-400"></i>
+            <span>صفحة البروفيل</span>
+          </button>
+
+          <div class="pr-6 space-y-1">
+            <button type="button" onclick="openProfileTab('search')" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs font-bold text-right text-purple-200 hover:bg-purple-900/40 cursor-pointer transition">
+              <i class="fa-solid fa-magnifying-glass-plus w-4 text-center text-fuchsia-300"></i>
+              <span>بحث البروفيل (بحثي)</span>
+            </button>
+            <button type="button" onclick="openProfileTab('lists')" class="w-full flex items-center gap-2.5 px-3 py-1.5 rounded-xl text-xs font-bold text-right text-purple-200 hover:bg-purple-900/40 cursor-pointer transition">
+              <i class="fa-solid fa-list-check w-4 text-center text-purple-300"></i>
+              <span>إضافة قوائم (قوائمي)</span>
+              <span id="sidebarListsCount" class="mr-auto font-mono text-[10px] px-1.5 py-0.5 rounded bg-purple-950 text-fuchsia-300">0</span>
+            </button>
+          </div>
 
           <button type="button" onclick="openStandaloneArena()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-right bg-gradient-to-r from-purple-900/70 to-fuchsia-900/60 hover:from-purple-800/80 hover:to-fuchsia-800/70 border border-fuchsia-500/50 text-white cursor-pointer transition">
             <i class="fa-solid fa-crosshairs w-5 text-center text-fuchsia-300"></i>
@@ -639,6 +663,9 @@
         <!-- Category Chips Bar -->
         <div id="categoryChipsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
           <button type="button" data-chip="الكل" onclick="selectCategoryChip('الكل')" class="yt-chip px-3.5 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer transition">الكل</button>
+          <button type="button" data-chip="صفحة البروفيل" onclick="selectCategoryChip('صفحة البروفيل')" class="yt-chip px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition">👤 صفحة البروفيل</button>
+          <button type="button" data-chip="بحث البروفيل" onclick="selectCategoryChip('بحث البروفيل')" class="yt-chip px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition">🔎 بحث البروفيل</button>
+          <button type="button" data-chip="إضافة قوائم" onclick="selectCategoryChip('إضافة قوائم')" class="yt-chip px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition">📋 إضافة قوائم</button>
           <button type="button" data-chip="ساحة A22.ARENA" onclick="selectCategoryChip('ساحة A22.ARENA')" class="yt-chip px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition">🎮 ساحة A22.ARENA</button>
           <button type="button" data-chip="قانون مور وطاقة الخوادم" onclick="selectCategoryChip('قانون مور وطاقة الخوادم')" class="yt-chip px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition">🔬 قانون مور وطاقة الخوادم</button>
           <button type="button" data-chip="فريق الطلاب (5)" onclick="selectCategoryChip('فريق الطلاب (5)')" class="yt-chip px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition">👥 فريق الطلاب (5)</button>
@@ -779,6 +806,36 @@
     </div>
   </div>
 
+  <!-- Quick "Add to List" Modal -->
+  <div id="addToListModal" class="fixed inset-0 z-[115] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="w-full max-w-md rounded-3xl card-abyss border border-fuchsia-500/60 purple-glow p-5 sm:p-6 text-right space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b border-purple-800/60 pb-3">
+        <div>
+          <span class="font-mono text-[10px] text-fuchsia-300 font-bold">MY LISTS • قوائمي</span>
+          <h3 class="text-base sm:text-lg font-black text-white">إضافة العنصر إلى القوائم</h3>
+        </div>
+        <button type="button" onclick="closeAddToListModal()" class="w-8 h-8 rounded-xl bg-black/50 hover:bg-purple-900 text-purple-200 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="modalTargetItemCard" class="rounded-2xl bg-black/60 border border-purple-700/60 p-3 text-xs"></div>
+
+      <div id="modalListsChecklist" class="space-y-2 max-h-56 overflow-y-auto"></div>
+
+      <div class="pt-2 border-t border-purple-800/60 flex gap-2">
+        <input type="text" id="modalQuickNewListName" maxlength="40" placeholder="أو أنشئ قائمة جديدة فورًا..." class="flex-1 px-3 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 text-xs focus:outline-none focus:border-fuchsia-400">
+        <button type="button" onclick="createListFromModal()" class="px-3.5 py-2 rounded-xl bg-purple-700 hover:bg-purple-600 text-white text-xs font-extrabold cursor-pointer">
+          + إنشاء وإضافة
+        </button>
+      </div>
+
+      <button type="button" onclick="closeAddToListModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white text-xs sm:text-sm font-black cursor-pointer">
+        تم والحفظ
+      </button>
+    </div>
+  </div>
+
   <!-- Floating DW AI Drawer -->
   <div id="floatingAiWrapper" class="fixed bottom-4 left-4 z-40">
     <div id="floatingAiDrawer" class="hidden mb-3 w-[90vw] max-w-md rounded-3xl card-abyss border border-fuchsia-500/60 purple-glow flex-col overflow-hidden">
@@ -798,7 +855,7 @@
       <div id="aiMessages" class="p-4 h-64 overflow-y-auto space-y-2.5 text-xs sm:text-sm bg-black/55">
         <div class="p-3 rounded-2xl rounded-tr-none bg-[#160829] border border-purple-600/60 text-purple-100 leading-relaxed">
           <div class="font-mono text-[10px] text-fuchsia-300 font-bold mb-1">DW AI • ASSISTANT</div>
-          أهلاً بك! اسألني عن <strong>قانون مور وطاقة الخوادم</strong>، أو أجزاء الطلاب الخمسة بقيادة <strong>عبد الرحمن سمير محمد (Leader)</strong>، أو ساحة <strong>A22.ARENA</strong>.
+          أهلاً بك! اسألني عن <strong>قانون مور وطاقة الخوادم</strong>، أو أجزاء الطلاب الخمسة بقيادة <strong>عبد الرحمن سمير محمد (Leader)</strong>، أو بروفيلك وقوائمك أو ساحة <strong>A22.ARENA</strong>.
         </div>
       </div>
 
@@ -850,7 +907,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- 4. COMPLETE RESEARCH DATA & APPLICATION LOGIC                          -->
+  <!-- 4. COMPLETE RESEARCH DATA, PROFILE/SEARCH/LISTS & APPLICATION LOGIC    -->
   <!-- ===================================================================== -->
   <script>
     const RESEARCH_DATA = {
@@ -1192,6 +1249,814 @@
       ]
     };
 
+    /* Catalog of All Searchable & List-Addable Items Across the Entire Platform */
+    function buildCatalogItems() {
+      const items = [
+        {
+          id: 'item-arena-3d',
+          type: 'ساحة 3D',
+          title: 'ساحة DIGITAL WORLD WAR (A22.ARENA)',
+          subtitle: 'لعبة ثلاثية الأبعاد • 4 مناظير • حركة بالأسهم • زعيم OVERLORD-A22',
+          excerpt: 'دافع عن خوادم العالم الرقمي في ساحة A22.ARENA ثلاثية الأبعاد مع 3 أسلحة ورادار تكتيكي وتحكم كامل بالأسهم واللمس.',
+          actionCode: 'openStandaloneArena()',
+          actionLabel: 'فتح الساحة'
+        },
+        {
+          id: 'item-sim-pue',
+          type: 'محاكي PUE',
+          title: 'محاكي دمج الخوادم وكفاءة الطاقة (PUE)',
+          subtitle: 'مقارنة خوادم 2010 بمعالج AMD EPYC 9965 وحساب الوفر الكهربائي',
+          excerpt: 'اختبر تأثير عدد الخوادم ومعامل PUE ونسبة الحمل التشغيلي على استهلاك الطاقة بالواط.',
+          actionCode: "selectView('interactive')",
+          actionLabel: 'تشغيل المحاكي'
+        },
+        {
+          id: 'item-sources-all',
+          type: 'المصادر (12)',
+          title: 'قائمة المصادر والمراجع العلمية الكاملة (12 مرجعًا)',
+          subtitle: 'Moore 1965 • Intel Xeon 5600 • AMD EPYC 9005 • TPU • GPU • IEA • SPEC',
+          excerpt: 'تضم جميع المراجع العلمية المعتمدة في أبحاث قانون مور وطاقة الخوادم ومراكز البيانات.',
+          actionCode: "selectView('sources')",
+          actionLabel: 'عرض المصادر'
+        }
+      ];
+
+      RESEARCH_DATA.students.forEach((st) => {
+        const fullText = st.sections.map(s => `${s.heading} ${s.paragraphs.join(' ')}`).join(' ');
+        items.push({
+          id: `student-${st.id}`,
+          type: 'بحث طالب',
+          title: `${st.name} — ${st.partTitle}`,
+          subtitle: `${st.roleBadge} • مدرسة محلة الدمنة الثانوية (2/9)`,
+          excerpt: st.summary,
+          fullSearchText: `${st.name} ${st.partTitle} ${st.summary} ${fullText}`,
+          actionCode: `selectView('student-${st.id}')`,
+          actionLabel: 'قراءة البحث'
+        });
+
+        st.sections.forEach((sec, sIdx) => {
+          items.push({
+            id: `sec-${st.id}-${sIdx}`,
+            type: 'قسم بحثي',
+            title: `${sec.heading} (${st.name})`,
+            subtitle: st.partTitle,
+            excerpt: sec.paragraphs[0] || st.summary,
+            fullSearchText: `${sec.heading} ${sec.paragraphs.join(' ')} ${st.name}`,
+            actionCode: `selectView('student-${st.id}')`,
+            actionLabel: 'الانتقال للقسم'
+          });
+        });
+      });
+
+      RESEARCH_DATA.sources.forEach((src) => {
+        items.push({
+          id: `source-${src.id}`,
+          type: 'مرجع علمي',
+          title: `مرجع #${src.id}: ${src.title}`,
+          subtitle: src.category,
+          excerpt: src.note,
+          fullSearchText: `${src.id} ${src.category} ${src.title} ${src.note}`,
+          actionCode: "selectView('sources')",
+          actionLabel: 'فتح المراجع'
+        });
+      });
+
+      return items;
+    }
+
+    const PLATFORM_CATALOG = buildCatalogItems();
+
+    const PROFILE_STORAGE_KEY = 'DW_USER_PROFILE_V1';
+    const DEFAULT_PROFILE = {
+      displayName: 'زائر العالم الرقمي',
+      handle: '@dw_explorer',
+      avatar: '⚡',
+      badge: 'باحث DW • فصل 2/9',
+      bio: 'مستكشف في منصة العالم الرقمي (Digital World) — مهتم بقانون مور، كفاءة الطاقة في الخوادم، وساحة A22.ARENA.',
+      searchHistory: ['قانون مور', 'PUE', 'EPYC 9965', 'GPU و TPU'],
+      lists: [
+        {
+          id: 'list-favorites',
+          name: 'قائمتي المفضلة',
+          description: 'أهم الأبحاث والأدوات المحفوظة في العالم الرقمي.',
+          itemIds: ['item-arena-3d', 'student-abdelrhman', 'item-sim-pue']
+        },
+        {
+          id: 'list-study',
+          name: 'قائمة المذاكرة والاختبارات',
+          description: 'مقارنات الخوادم، التسرب الحراري، والمعالجات المتخصصة.',
+          itemIds: ['student-abdelmageed', 'student-omar', 'student-ahmed', 'item-sources-all']
+        }
+      ]
+    };
+
+    function loadUserProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+        if (!raw) {
+          const savedVisitor = (localStorage.getItem('DW_VISITOR_NAME') || '').trim();
+          return {
+            ...DEFAULT_PROFILE,
+            displayName: savedVisitor || DEFAULT_PROFILE.displayName,
+            searchHistory: [...DEFAULT_PROFILE.searchHistory],
+            lists: DEFAULT_PROFILE.lists.map(l => ({ ...l, itemIds: [...l.itemIds] }))
+          };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          displayName: parsed.displayName || DEFAULT_PROFILE.displayName,
+          handle: parsed.handle || DEFAULT_PROFILE.handle,
+          avatar: parsed.avatar || DEFAULT_PROFILE.avatar,
+          badge: parsed.badge || DEFAULT_PROFILE.badge,
+          bio: parsed.bio || DEFAULT_PROFILE.bio,
+          searchHistory: Array.isArray(parsed.searchHistory) ? parsed.searchHistory : [...DEFAULT_PROFILE.searchHistory],
+          lists: Array.isArray(parsed.lists) && parsed.lists.length
+            ? parsed.lists
+            : DEFAULT_PROFILE.lists.map(l => ({ ...l, itemIds: [...l.itemIds] }))
+        };
+      } catch (_) {
+        return {
+          ...DEFAULT_PROFILE,
+          searchHistory: [...DEFAULT_PROFILE.searchHistory],
+          lists: DEFAULT_PROFILE.lists.map(l => ({ ...l, itemIds: [...l.itemIds] }))
+        };
+      }
+    }
+
+    let userProfile = loadUserProfile();
+    let profileActiveTab = 'overview'; // 'overview' | 'search' | 'lists'
+    let profileSearchQuery = '';
+    let profileSearchTypeFilter = 'الكل';
+    let activeListId = userProfile.lists[0]?.id || '';
+    let listFilterQuery = '';
+    let modalTargetItemId = null;
+
+    function saveUserProfile() {
+      try {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(userProfile));
+        if (userProfile.displayName) {
+          localStorage.setItem('DW_VISITOR_NAME', userProfile.displayName);
+        }
+      } catch (_) {}
+      syncProfileHeaderBadges();
+    }
+
+    function syncProfileHeaderBadges() {
+      const hName = document.getElementById('headerProfileName');
+      const hAv = document.getElementById('headerProfileAvatar');
+      const hBadge = document.getElementById('headerListsBadge');
+      const sBadge = document.getElementById('sidebarListsCount');
+      const totalSaved = userProfile.lists.reduce((acc, l) => acc + l.itemIds.length, 0);
+
+      if (hName) hName.textContent = userProfile.displayName || 'بروفيلي';
+      if (hAv) hAv.textContent = userProfile.avatar || '⚡';
+      if (hBadge) hBadge.textContent = `${userProfile.lists.length} قوائم • ${totalSaved}`;
+      if (sBadge) sBadge.textContent = String(userProfile.lists.length);
+    }
+
+    function openProfileTab(tabName = 'overview') {
+      playSfx('click');
+      profileActiveTab = tabName;
+      currentView = 'profile';
+      toggleSidebar(false);
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getItemById(itemId) {
+      return PLATFORM_CATALOG.find(i => i.id === itemId);
+    }
+
+    function getItemListNames(itemId) {
+      return userProfile.lists.filter(l => l.itemIds.includes(itemId)).map(l => l.name);
+    }
+
+    function openAddToListModal(itemId) {
+      playSfx('click');
+      const item = getItemById(itemId);
+      if (!item) return;
+      modalTargetItemId = itemId;
+
+      const cardEl = document.getElementById('modalTargetItemCard');
+      if (cardEl) {
+        cardEl.innerHTML = `
+          <span class="px-2 py-0.5 rounded bg-purple-950 text-fuchsia-300 text-[10px] font-bold">${item.type}</span>
+          <div class="font-extrabold text-white mt-1">${item.title}</div>
+        `;
+      }
+
+      renderModalChecklist();
+      const modal = document.getElementById('addToListModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderModalChecklist() {
+      const box = document.getElementById('modalListsChecklist');
+      if (!box || !modalTargetItemId) return;
+      box.innerHTML = userProfile.lists.map(lst => {
+        const checked = lst.itemIds.includes(modalTargetItemId);
+        return `
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-black/55 border ${checked ? 'border-fuchsia-400/70 bg-purple-950/50' : 'border-purple-800/60'} cursor-pointer text-xs">
+            <div class="flex items-center gap-2.5">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleItemInList('${lst.id}', '${modalTargetItemId}')" class="w-4 h-4 accent-fuchsia-500 cursor-pointer">
+              <div>
+                <div class="font-extrabold text-white">${lst.name}</div>
+                <div class="text-[10px] text-purple-300/75">${lst.itemIds.length} عنصر</div>
+              </div>
+            </div>
+            <span class="font-mono text-[10px] text-fuchsia-300">${checked ? 'مضاف' : '+ إضافة'}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleItemInList(listId, itemId) {
+      const lst = userProfile.lists.find(l => l.id === listId);
+      if (!lst) return;
+      const idx = lst.itemIds.indexOf(itemId);
+      if (idx >= 0) {
+        lst.itemIds.splice(idx, 1);
+        showDwToast(`تمت إزالة العنصر من "${lst.name}"`);
+      } else {
+        lst.itemIds.push(itemId);
+        playSfx('pickup');
+        showDwToast(`تمت إضافة العنصر إلى "${lst.name}"`);
+      }
+      saveUserProfile();
+      renderModalChecklist();
+      if (currentView === 'profile') renderCurrentView();
+    }
+
+    function createListFromModal() {
+      const inp = document.getElementById('modalQuickNewListName');
+      const name = (inp?.value || '').trim().slice(0, 40);
+      if (!name) {
+        showDwToast('اكتب اسم القائمة الجديدة أولًا');
+        return;
+      }
+      const newList = {
+        id: 'list-' + Date.now(),
+        name,
+        description: 'قائمة مخصصة أنشأتها في العالم الرقمي.',
+        itemIds: modalTargetItemId ? [modalTargetItemId] : []
+      };
+      userProfile.lists.push(newList);
+      activeListId = newList.id;
+      saveUserProfile();
+      if (inp) inp.value = '';
+      playSfx('pickup');
+      showDwToast(`تم إنشاء القائمة "${name}"`);
+      renderModalChecklist();
+      if (currentView === 'profile') renderCurrentView();
+    }
+
+    function closeAddToListModal() {
+      playSfx('click');
+      modalTargetItemId = null;
+      const modal = document.getElementById('addToListModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ===================================================================== */
+    /* PERSONAL PROFILE VIEW: OVERVIEW + DEDICATED SEARCH + CUSTOM LISTS     */
+    /* ===================================================================== */
+    function renderProfilePage() {
+      if (!userProfile.lists.some(l => l.id === activeListId)) {
+        activeListId = userProfile.lists[0]?.id || '';
+      }
+      const totalSavedItems = userProfile.lists.reduce((s, l) => s + l.itemIds.length, 0);
+      const avatars = ['⚡', '👑', '🧠', '🚀', '🛡️', '🔬', '🎮', '🌌'];
+
+      return `
+        <section class="rounded-3xl card-abyss border border-fuchsia-500/50 p-5 sm:p-7 purple-glow space-y-6">
+          <!-- Profile Top Banner -->
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 border-b border-purple-800/60 pb-5">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#7e22ce] to-[#d946ef] border-2 border-purple-200/60 flex items-center justify-center text-3xl sm:text-4xl shadow-[0_0_24px_rgba(217,70,239,0.5)] shrink-0">
+                ${userProfile.avatar}
+              </div>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 class="text-xl sm:text-3xl font-black neon-text">${userProfile.displayName}</h1>
+                  <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-purple-950 border border-fuchsia-400/50 text-fuchsia-300">${userProfile.handle}</span>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-fuchsia-950/80 border border-fuchsia-500/40 text-fuchsia-200 font-bold">${userProfile.badge}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-purple-200/85 max-w-2xl leading-relaxed">${userProfile.bio}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button type="button" onclick="selectView('home')" class="px-4 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-purple-200 border border-purple-600/50 text-xs sm:text-sm font-bold cursor-pointer">
+                <i class="fa-solid fa-house ml-1"></i> الرئيسية
+              </button>
+              <button type="button" onclick="openStandaloneArena()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                🎮 ساحة A22.ARENA
+              </button>
+            </div>
+          </div>
+
+          <!-- Profile Stats Row -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-black/60 border border-purple-700/60 p-3.5">
+              <div class="text-[11px] text-purple-300/80">قوائمي المخصصة</div>
+              <div class="font-mono text-xl font-black text-fuchsia-300 mt-0.5">${userProfile.lists.length}</div>
+            </div>
+            <div class="rounded-2xl bg-black/60 border border-purple-700/60 p-3.5">
+              <div class="text-[11px] text-purple-300/80">العناصر المحفوظة</div>
+              <div class="font-mono text-xl font-black text-white mt-0.5">${totalSavedItems}</div>
+            </div>
+            <div class="rounded-2xl bg-black/60 border border-purple-700/60 p-3.5">
+              <div class="text-[11px] text-purple-300/80">سجل عمليات البحث</div>
+              <div class="font-mono text-xl font-black text-fuchsia-300 mt-0.5">${userProfile.searchHistory.length}</div>
+            </div>
+            <div class="rounded-2xl bg-black/60 border border-purple-700/60 p-3.5">
+              <div class="text-[11px] text-purple-300/80">المحتوى القابل للبحث</div>
+              <div class="font-mono text-xl font-black text-white mt-0.5">${PLATFORM_CATALOG.length}</div>
+            </div>
+          </div>
+
+          <!-- Profile Internal Tabs: Overview | My Search | My Lists -->
+          <div class="flex flex-wrap gap-2 border-b border-purple-800/60 pb-3">
+            <button type="button" onclick="switchProfileSubTab('overview')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer transition ${profileActiveTab === 'overview' ? 'bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white border border-purple-200/50' : 'bg-[#140726] text-purple-200 border border-purple-700/60 hover:bg-purple-900/60'}">
+              <i class="fa-solid fa-user-gear ml-1.5"></i>بيانات البروفيل والتخصيص
+            </button>
+            <button type="button" onclick="switchProfileSubTab('search')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer transition ${profileActiveTab === 'search' ? 'bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white border border-purple-200/50' : 'bg-[#140726] text-purple-200 border border-purple-700/60 hover:bg-purple-900/60'}">
+              <i class="fa-solid fa-magnifying-glass-plus ml-1.5"></i>بحث البروفيل (بحثي)
+            </button>
+            <button type="button" onclick="switchProfileSubTab('lists')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer transition ${profileActiveTab === 'lists' ? 'bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white border border-purple-200/50' : 'bg-[#140726] text-purple-200 border border-purple-700/60 hover:bg-purple-900/60'}">
+              <i class="fa-solid fa-list-check ml-1.5"></i>إضافة قوائم (قوائمي • ${userProfile.lists.length})
+            </button>
+          </div>
+
+          ${profileActiveTab === 'overview' ? renderProfileOverviewTab(avatars) : ''}
+          ${profileActiveTab === 'search' ? renderProfileSearchTab() : ''}
+          ${profileActiveTab === 'lists' ? renderProfileListsTab() : ''}
+        </section>
+      `;
+    }
+
+    function renderProfileOverviewTab(avatars) {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <form id="profileCustomizeForm" class="lg:col-span-2 rounded-2xl bg-black/60 border border-purple-700/65 p-5 space-y-4">
+            <h2 class="text-base sm:text-lg font-black text-fuchsia-300">تخصيص بيانات بروفيلك الشخصي</h2>
+
+            <div>
+              <label class="block text-xs text-purple-200/80 mb-1.5">اختر رمز البروفيل (Avatar)</label>
+              <div class="flex flex-wrap gap-2">
+                ${avatars.map(av => `
+                  <button type="button" onclick="pickProfileAvatar('${av}')" class="w-10 h-10 rounded-xl text-lg flex items-center justify-center cursor-pointer transition ${userProfile.avatar === av ? 'bg-fuchsia-600 border-2 border-white scale-105' : 'bg-[#160829] border border-purple-700/60 hover:border-fuchsia-400'}">${av}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div>
+                <label for="profDisplayName" class="block text-xs text-purple-200/80 mb-1">الاسم الظاهر</label>
+                <input type="text" id="profDisplayName" maxlength="32" value="${userProfile.displayName.replace(/"/g, '&quot;')}" class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 focus:outline-none focus:border-fuchsia-400">
+              </div>
+              <div>
+                <label for="profHandle" class="block text-xs text-purple-200/80 mb-1">المعرف (@handle)</label>
+                <input type="text" id="profHandle" maxlength="24" dir="ltr" value="${userProfile.handle.replace(/"/g, '&quot;')}" class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 font-mono text-left focus:outline-none focus:border-fuchsia-400">
+              </div>
+            </div>
+
+            <div>
+              <label for="profBadge" class="block text-xs text-purple-200/80 mb-1">اللقب أو الدور</label>
+              <input type="text" id="profBadge" maxlength="40" value="${userProfile.badge.replace(/"/g, '&quot;')}" class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 text-xs sm:text-sm focus:outline-none focus:border-fuchsia-400">
+            </div>
+
+            <div>
+              <label for="profBio" class="block text-xs text-purple-200/80 mb-1">النبذة التعريفية (Bio)</label>
+              <textarea id="profBio" rows="3" maxlength="240" class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 text-xs sm:text-sm focus:outline-none focus:border-fuchsia-400">${userProfile.bio}</textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white font-black text-xs sm:text-sm border border-purple-200/50 cursor-pointer">
+                <i class="fa-solid fa-floppy-disk ml-1.5"></i>حفظ تعديلات البروفيل
+              </button>
+              <button type="button" onclick="switchProfileSubTab('search')" class="px-4 py-2.5 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-fuchsia-500/45 font-bold text-xs sm:text-sm cursor-pointer">
+                الانتقال إلى بحث البروفيل
+              </button>
+              <button type="button" onclick="switchProfileSubTab('lists')" class="px-4 py-2.5 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-purple-200 border border-purple-600/50 font-bold text-xs sm:text-sm cursor-pointer">
+                إدارة وإضافة القوائم
+              </button>
+            </div>
+          </form>
+
+          <!-- Right Column: Quick Lists & Recent Searches Summary -->
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-black/60 border border-purple-700/65 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black text-fuchsia-300">قوائمي السريعة</h3>
+                <button type="button" onclick="switchProfileSubTab('lists')" class="text-xs text-fuchsia-300 hover:underline cursor-pointer">إدارة الكل</button>
+              </div>
+              <div class="space-y-2">
+                ${userProfile.lists.map(lst => `
+                  <button type="button" onclick="openSpecificList('${lst.id}')" class="w-full rounded-xl bg-[#120624] hover:bg-purple-900/60 border border-purple-800/60 p-3 text-right flex items-center justify-between cursor-pointer transition">
+                    <div>
+                      <div class="text-xs font-extrabold text-white">${lst.name}</div>
+                      <div class="text-[11px] text-purple-300/75 line-clamp-1">${lst.description}</div>
+                    </div>
+                    <span class="font-mono text-xs px-2 py-0.5 rounded-lg bg-purple-950 text-fuchsia-300 font-bold">${lst.itemIds.length}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-black/60 border border-purple-700/65 p-4 space-y-3">
+              <h3 class="text-sm font-black text-fuchsia-300">سجل بحثي الأخير</h3>
+              ${userProfile.searchHistory.length ? `
+                <div class="flex flex-wrap gap-1.5">
+                  ${userProfile.searchHistory.map(term => `
+                    <button type="button" onclick="runProfileHistorySearch('${term.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-[#160829] hover:bg-purple-800 text-purple-100 text-xs font-bold border border-purple-700/60 cursor-pointer">
+                      <i class="fa-solid fa-clock-rotate-left text-[10px] text-fuchsia-400 ml-1"></i>${term}
+                    </button>
+                  `).join('')}
+                </div>
+              ` : `<p class="text-xs text-purple-300/70">لم تقم بعمليات بحث بعد.</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfileSearchTab() {
+      const types = ['الكل', 'بحث طالب', 'قسم بحثي', 'مرجع علمي', 'ساحة 3D', 'محاكي PUE', 'المصادر (12)'];
+      const q = profileSearchQuery.trim().toLowerCase();
+
+      const results = PLATFORM_CATALOG.filter(item => {
+        const typeOk = profileSearchTypeFilter === 'الكل' || item.type === profileSearchTypeFilter;
+        const hay = `${item.title} ${item.subtitle} ${item.excerpt} ${item.type} ${item.fullSearchText || ''}`.toLowerCase();
+        const qOk = !q || hay.includes(q);
+        return typeOk && qOk;
+      });
+
+      return `
+        <div class="space-y-5">
+          <div class="rounded-2xl bg-black/60 border border-fuchsia-500/45 p-4 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-xl font-black text-white">بحث البروفيل المخصص (بحثي)</h2>
+                <p class="text-xs text-purple-300/80">ابحث في جميع أجزاء الطلاب الخمسة، الأقسام البحثية، المصادر الـ 12، والمحاكيات وأضف أي نتيجة مباشرة إلى قوائمك.</p>
+              </div>
+              <span class="font-mono text-xs text-fuchsia-300 font-bold">${results.length} نتيجة</span>
+            </div>
+
+            <form id="profileDedicatedSearchForm" class="flex flex-col sm:flex-row gap-2">
+              <input type="search" id="profileSearchInput" value="${profileSearchQuery.replace(/"/g, '&quot;')}" placeholder="اكتب كلمة بحث مثل: التسرب، EPYC، TPU، PUE، عبد الرحمن، مور..." class="flex-1 px-4 py-2.5 rounded-xl bg-black/80 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-xs sm:text-sm focus:outline-none focus:border-fuchsia-400">
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white font-black text-xs sm:text-sm cursor-pointer">
+                <i class="fa-solid fa-magnifying-glass ml-1.5"></i>بحث وحفظ بالسجل
+              </button>
+              ${profileSearchQuery ? `
+                <button type="button" onclick="clearProfileSearch()" class="px-4 py-2.5 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-purple-200 border border-purple-700/60 text-xs font-bold cursor-pointer">
+                  مسح
+                </button>
+              ` : ''}
+            </form>
+
+            <!-- Type Filter Chips -->
+            <div class="flex flex-wrap gap-1.5">
+              ${types.map(t => `
+                <button type="button" onclick="setProfileSearchType('${t}')" class="px-3 py-1 rounded-xl text-xs font-bold cursor-pointer ${profileSearchTypeFilter === t ? 'bg-fuchsia-600 text-white' : 'bg-[#140726] text-purple-200 border border-purple-700/60 hover:bg-purple-900/60'}">${t}</button>
+              `).join('')}
+            </div>
+
+            <!-- Search History Pills -->
+            ${userProfile.searchHistory.length ? `
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-purple-800/60">
+                <span class="text-[11px] text-purple-300/80 font-bold">عمليات بحث سابقة:</span>
+                ${userProfile.searchHistory.map(term => `
+                  <button type="button" onclick="runProfileHistorySearch('${term.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-[#160829] hover:bg-purple-800 text-fuchsia-200 text-[11px] font-bold border border-purple-700/60 cursor-pointer">${term}</button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Search Results Grid -->
+          ${results.length ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${results.map(item => {
+                const inLists = getItemListNames(item.id);
+                return `
+                  <article class="rounded-2xl bg-black/60 border border-purple-700/65 hover:border-fuchsia-400/70 p-4 flex flex-col justify-between gap-3 transition">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-purple-950 border border-fuchsia-500/40 text-fuchsia-300 text-[10px] font-extrabold">${item.type}</span>
+                        ${inLists.length ? `<span class="text-[10px] font-bold text-fuchsia-200 bg-fuchsia-950/80 px-2 py-0.5 rounded-lg">في: ${inLists.join('، ')}</span>` : ''}
+                      </div>
+                      <h3 class="text-sm sm:text-base font-black text-white leading-snug">${item.title}</h3>
+                      <div class="text-[11px] font-bold text-purple-300/80 mt-0.5">${item.subtitle}</div>
+                      <p class="text-xs text-purple-200/80 mt-2 leading-relaxed line-clamp-3">${item.excerpt}</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-purple-800/50">
+                      <button type="button" onclick="openAddToListModal('${item.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white text-xs font-extrabold cursor-pointer">
+                        <i class="fa-solid fa-plus ml-1"></i>إضافة لقائمة
+                      </button>
+                      <button type="button" onclick="${item.actionCode}" class="px-3 py-1.5 rounded-xl bg-[#160829] hover:bg-purple-800 text-purple-100 border border-purple-600/50 text-xs font-bold cursor-pointer mr-auto">
+                        ${item.actionLabel} <i class="fa-solid fa-arrow-left text-[10px] text-fuchsia-300"></i>
+                      </button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          ` : `
+            <div class="rounded-2xl bg-black/60 border border-purple-800/60 p-8 text-center text-xs sm:text-sm text-purple-200">
+              لا توجد نتائج مطابقة لبحثك داخل البروفيل. جرّب كلمة أخرى أو غيّر التصنيف.
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderProfileListsTab() {
+      const currentList = userProfile.lists.find(l => l.id === activeListId) || userProfile.lists[0];
+      const lq = listFilterQuery.trim().toLowerCase();
+
+      const listItems = (currentList?.itemIds || [])
+        .map(id => getItemById(id))
+        .filter(Boolean)
+        .filter(item => !lq || `${item.title} ${item.subtitle} ${item.excerpt} ${item.type}`.toLowerCase().includes(lq));
+
+      const availableToAdd = PLATFORM_CATALOG.filter(item => !(currentList?.itemIds || []).includes(item.id));
+
+      return `
+        <div class="space-y-6">
+          <!-- Create New Custom List Box ("إضافة قوائم") -->
+          <form id="createCustomListForm" class="rounded-2xl bg-black/65 border border-fuchsia-500/50 p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base sm:text-lg font-black text-fuchsia-300">
+                <i class="fa-solid fa-folder-plus ml-1.5"></i>إضافة قائمة جديدة (إضافة قوائم)
+              </h2>
+              <span class="font-mono text-xs text-purple-300">${userProfile.lists.length} قوائم</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+              <input type="text" id="newListNameInput" maxlength="40" placeholder="اسم القائمة (مثال: مراجع الذكاء الاصطناعي)" class="px-3.5 py-2.5 rounded-xl bg-black/80 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 focus:outline-none focus:border-fuchsia-400">
+              <input type="text" id="newListDescInput" maxlength="100" placeholder="وصف مختصر للقائمة (اختياري)" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-black/80 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 focus:outline-none focus:border-fuchsia-400">
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white font-black text-xs sm:text-sm border border-purple-200/50 cursor-pointer">
+              + إضافة القائمة الآن
+            </button>
+          </form>
+
+          <!-- Lists Selector + Active List Manager -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Left: All Custom Lists -->
+            <div class="space-y-2.5">
+              <h3 class="text-sm font-black text-white px-1">قوائمي (${userProfile.lists.length})</h3>
+              ${userProfile.lists.map(lst => {
+                const isSel = lst.id === currentList?.id;
+                return `
+                  <div onclick="openSpecificList('${lst.id}')" class="rounded-2xl p-3.5 cursor-pointer transition border ${isSel ? 'bg-purple-950/90 border-fuchsia-400 shadow-[0_0_18px_rgba(217,70,239,0.3)]' : 'bg-black/60 border-purple-800/60 hover:border-purple-500'}">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="font-extrabold text-sm text-white">${lst.name}</div>
+                      <span class="font-mono text-xs px-2 py-0.5 rounded-lg bg-black/60 text-fuchsia-300 font-bold">${lst.itemIds.length}</span>
+                    </div>
+                    <p class="text-xs text-purple-200/75 mt-1 line-clamp-2">${lst.description || 'قائمة مخصصة'}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Right: Active List Details, Rename/Delete, Add Items & Filter Items -->
+            <div class="lg:col-span-2 rounded-2xl bg-black/60 border border-purple-700/65 p-4 sm:p-5 space-y-4">
+              ${currentList ? `
+                <div class="flex flex-wrap items-start justify-between gap-2 border-b border-purple-800/60 pb-3">
+                  <div>
+                    <span class="font-mono text-[10px] text-fuchsia-300 font-bold">ACTIVE LIST</span>
+                    <h3 class="text-lg sm:text-xl font-black text-white">${currentList.name}</h3>
+                    <p class="text-xs text-purple-200/80 mt-0.5">${currentList.description || ''}</p>
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="button" onclick="renameActiveList('${currentList.id}')" class="px-3 py-1.5 rounded-xl bg-[#160829] hover:bg-purple-800 text-fuchsia-200 border border-purple-600/50 text-xs font-bold cursor-pointer">
+                      <i class="fa-solid fa-pen ml-1"></i>تسمية
+                    </button>
+                    ${userProfile.lists.length > 1 ? `
+                      <button type="button" onclick="deleteActiveList('${currentList.id}')" class="px-3 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 border border-rose-500/40 text-xs font-bold cursor-pointer">
+                        <i class="fa-solid fa-trash ml-1"></i>حذف
+                      </button>
+                    ` : ''}
+                  </div>
+                </div>
+
+                <!-- Quick Add Item Dropdown into Current List -->
+                <div class="flex flex-col sm:flex-row gap-2 bg-[#100522] border border-purple-800/60 p-3 rounded-xl">
+                  <select id="quickAddSelect" class="flex-1 px-3 py-2 rounded-xl bg-black/80 border border-purple-700/70 text-purple-100 text-xs focus:outline-none focus:border-fuchsia-400">
+                    ${availableToAdd.length
+                      ? availableToAdd.map(it => `<option value="${it.id}">[${it.type}] ${it.title}</option>`).join('')
+                      : `<option value="">جميع عناصر المنصة مضافة بالفعل في هذه القائمة</option>`}
+                  </select>
+                  <button type="button" onclick="quickAddSelectedToActiveList('${currentList.id}')" class="px-4 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-xs font-extrabold cursor-pointer shrink-0">
+                    + إضافة للقائمة
+                  </button>
+                </div>
+
+                <!-- Filter Items Inside Active List -->
+                <div>
+                  <input type="search" id="listInternalFilterInput" value="${listFilterQuery.replace(/"/g, '&quot;')}" placeholder="تصفية العناصر داخل هذه القائمة..." class="w-full px-3.5 py-2 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-xs focus:outline-none focus:border-fuchsia-400">
+                </div>
+
+                <!-- Items Inside Active List -->
+                ${listItems.length ? `
+                  <div class="space-y-2.5">
+                    ${listItems.map(item => `
+                      <div class="rounded-xl bg-[#0b0419] border border-purple-800/60 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                          <span class="px-2 py-0.5 rounded bg-purple-950 text-fuchsia-300 text-[10px] font-bold">${item.type}</span>
+                          <div class="text-xs sm:text-sm font-extrabold text-white">${item.title}</div>
+                          <div class="text-[11px] text-purple-300/80">${item.subtitle}</div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                          <button type="button" onclick="${item.actionCode}" class="px-3 py-1.5 rounded-xl bg-[#160829] hover:bg-purple-800 text-purple-100 border border-purple-600/50 text-xs font-bold cursor-pointer">
+                            فتح
+                          </button>
+                          <button type="button" onclick="toggleItemInList('${currentList.id}', '${item.id}')" class="px-3 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900 text-rose-200 border border-rose-500/40 text-xs font-bold cursor-pointer">
+                            إزالة
+                          </button>
+                        </div>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <div class="rounded-xl bg-black/50 border border-purple-800/50 p-6 text-center text-xs text-purple-300/80">
+                    لا توجد عناصر مطابقة في هذه القائمة حاليًا. أضف عناصر من الأعلى أو من تبويب "بحث البروفيل".
+                  </div>
+                `}
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindProfileSubEvents() {
+      const profForm = document.getElementById('profileCustomizeForm');
+      if (profForm) {
+        profForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nameVal = (document.getElementById('profDisplayName')?.value || '').trim().slice(0, 32);
+          const handleVal = (document.getElementById('profHandle')?.value || '').trim().slice(0, 24);
+          const badgeVal = (document.getElementById('profBadge')?.value || '').trim().slice(0, 40);
+          const bioVal = (document.getElementById('profBio')?.value || '').trim().slice(0, 240);
+
+          if (!nameVal) {
+            showDwToast('الاسم الظاهر مطلوب');
+            return;
+          }
+          userProfile.displayName = nameVal;
+          userProfile.handle = handleVal.startsWith('@') ? handleVal : `@${handleVal || 'dw_user'}`;
+          userProfile.badge = badgeVal || 'عضو العالم الرقمي';
+          userProfile.bio = bioVal;
+          saveUserProfile();
+          playSfx('pickup');
+          showDwToast('تم حفظ بيانات بروفيلك بنجاح');
+          renderCurrentView();
+        });
+      }
+
+      const searchForm = document.getElementById('profileDedicatedSearchForm');
+      const searchInp = document.getElementById('profileSearchInput');
+      if (searchInp) {
+        searchInp.addEventListener('input', () => {
+          profileSearchQuery = searchInp.value;
+          renderCurrentView();
+          const reInp = document.getElementById('profileSearchInput');
+          if (reInp) {
+            reInp.focus();
+            reInp.setSelectionRange(reInp.value.length, reInp.value.length);
+          }
+        });
+      }
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const term = (document.getElementById('profileSearchInput')?.value || '').trim();
+          profileSearchQuery = term;
+          if (term) {
+            userProfile.searchHistory = [term, ...userProfile.searchHistory.filter(t => t !== term)].slice(0, 10);
+            saveUserProfile();
+            showDwToast(`تم البحث عن "${term}" وحفظه في سجل بروفيلك`);
+          }
+          renderCurrentView();
+        });
+      }
+
+      const listForm = document.getElementById('createCustomListForm');
+      if (listForm) {
+        listForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const nInp = document.getElementById('newListNameInput');
+          const dInp = document.getElementById('newListDescInput');
+          const name = (nInp?.value || '').trim().slice(0, 40);
+          const desc = (dInp?.value || '').trim().slice(0, 100);
+          if (!name) {
+            showDwToast('اكتب اسم القائمة الجديدة أولًا');
+            nInp?.focus();
+            return;
+          }
+          const created = {
+            id: 'list-' + Date.now(),
+            name,
+            description: desc || 'قائمة مخصصة في بروفيل العالم الرقمي.',
+            itemIds: []
+          };
+          userProfile.lists.push(created);
+          activeListId = created.id;
+          saveUserProfile();
+          playSfx('pickup');
+          showDwToast(`تمت إضافة القائمة "${name}"`);
+          renderCurrentView();
+        });
+      }
+
+      const listFilterInp = document.getElementById('listInternalFilterInput');
+      if (listFilterInp) {
+        listFilterInp.addEventListener('input', () => {
+          listFilterQuery = listFilterInp.value;
+          renderCurrentView();
+          const reFilter = document.getElementById('listInternalFilterInput');
+          if (reFilter) {
+            reFilter.focus();
+            reFilter.setSelectionRange(reFilter.value.length, reFilter.value.length);
+          }
+        });
+      }
+    }
+
+    function switchProfileSubTab(tab) {
+      playSfx('click');
+      profileActiveTab = tab;
+      renderCurrentView();
+    }
+
+    function pickProfileAvatar(av) {
+      playSfx('click');
+      userProfile.avatar = av;
+      saveUserProfile();
+      renderCurrentView();
+    }
+
+    function setProfileSearchType(t) {
+      playSfx('click');
+      profileSearchTypeFilter = t;
+      renderCurrentView();
+    }
+
+    function runProfileHistorySearch(term) {
+      playSfx('click');
+      profileActiveTab = 'search';
+      profileSearchQuery = term;
+      currentView = 'profile';
+      renderCurrentView();
+    }
+
+    function clearProfileSearch() {
+      profileSearchQuery = '';
+      profileSearchTypeFilter = 'الكل';
+      renderCurrentView();
+    }
+
+    function openSpecificList(listId) {
+      playSfx('click');
+      activeListId = listId;
+      profileActiveTab = 'lists';
+      currentView = 'profile';
+      renderCurrentView();
+    }
+
+    function quickAddSelectedToActiveList(listId) {
+      const sel = document.getElementById('quickAddSelect');
+      const itemId = sel?.value;
+      if (!itemId) {
+        showDwToast('لا توجد عناصر إضافية لإضافتها');
+        return;
+      }
+      toggleItemInList(listId, itemId);
+    }
+
+    function renameActiveList(listId) {
+      const lst = userProfile.lists.find(l => l.id === listId);
+      if (!lst) return;
+      const updatedName = `${lst.name} (محدثة)`;
+      lst.name = updatedName.slice(0, 40);
+      saveUserProfile();
+      showDwToast(`تم تحديث اسم القائمة إلى "${lst.name}"`);
+      renderCurrentView();
+    }
+
+    function deleteActiveList(listId) {
+      if (userProfile.lists.length <= 1) return;
+      const target = userProfile.lists.find(l => l.id === listId);
+      userProfile.lists = userProfile.lists.filter(l => l.id !== listId);
+      activeListId = userProfile.lists[0].id;
+      saveUserProfile();
+      showDwToast(`تم حذف القائمة "${target?.name || ''}"`);
+      renderCurrentView();
+    }
+
     let toastTimer = null;
     function showDwToast(msg) {
       const box = document.getElementById('dwToast');
@@ -1351,7 +2216,9 @@
       const voiceTest = document.getElementById('dwVoiceTest');
       const volEl = document.getElementById('dwhVol');
 
-      try { nameEl.value = localStorage.getItem('DW_VISITOR_NAME') || ''; } catch (_) {}
+      try {
+        nameEl.value = localStorage.getItem('DW_VISITOR_NAME') || (userProfile.displayName !== DEFAULT_PROFILE.displayName ? userProfile.displayName : '');
+      } catch (_) {}
 
       const messages = ['أنت لست وحدك...', 'العالم الرقمي يراقب الآن', 'لا تلتفت للخلف', 'DIGITAL WORLD • DW'];
       let timers = [];
@@ -1497,7 +2364,7 @@
           meEl.textContent = `أهلاً ${me.name} — هذه زيارتك رقم ${me.count}`;
         }
         if (noteEl) {
-          noteEl.textContent = 'يتم حفظ سجل الزوار محليًا على متصفحك لتجربة سريعة ومستقلة.';
+          noteEl.textContent = 'يتم حفظ سجل الزوار وبروفيلك وقوائمك محليًا على متصفحك.';
         }
         drawVisitors();
       }
@@ -1517,6 +2384,10 @@
         }
         hintEl.textContent = '';
         try { localStorage.setItem('DW_VISITOR_NAME', cleanName); } catch (_) {}
+
+        userProfile.displayName = cleanName;
+        saveUserProfile();
+        if (currentView === 'profile') renderCurrentView();
 
         const db = localDb();
         const key = cleanName.toLowerCase();
@@ -1602,6 +2473,18 @@
         openStandaloneArena();
         return;
       }
+      if (chipName === 'صفحة البروفيل') {
+        openProfileTab('overview');
+        return;
+      }
+      if (chipName === 'بحث البروفيل') {
+        openProfileTab('search');
+        return;
+      }
+      if (chipName === 'إضافة قوائم') {
+        openProfileTab('lists');
+        return;
+      }
       if (chipName === 'فريق الطلاب (5)') {
         currentView = 'hub';
       } else if (chipName === 'محاكي PUE') {
@@ -1630,6 +2513,7 @@
       const q = searchQuery.trim().toLowerCase();
       const feedCards = [
         {
+          id: 'item-arena-3d',
           cat: 'ساحة A22.ARENA',
           badge: '3D • 4 مناظير',
           duration: 'A22.ARENA',
@@ -1640,6 +2524,7 @@
           btnText: 'فتح الساحة المستقلة'
         },
         {
+          id: 'student-abdelrhman',
           cat: 'قانون مور وطاقة الخوادم',
           badge: 'بحث علمي',
           duration: 'الجزء 01',
@@ -1650,6 +2535,7 @@
           btnText: 'قراءة الجزء الأول كاملًا'
         },
         {
+          id: 'student-abdelrhman',
           cat: 'فريق الطلاب (5)',
           badge: 'Leader / Boss',
           duration: 'القناة 01',
@@ -1660,6 +2546,7 @@
           btnText: 'فتح بحث الطالب كاملًا'
         },
         {
+          id: 'student-abdelmageed',
           cat: 'فريق الطلاب (5)',
           badge: 'الجزء الثاني',
           duration: 'القناة 02',
@@ -1670,6 +2557,7 @@
           btnText: 'فتح بحث الطالب كاملًا'
         },
         {
+          id: 'student-islam',
           cat: 'فريق الطلاب (5)',
           badge: 'الجزء الثالث',
           duration: 'القناة 03',
@@ -1680,6 +2568,7 @@
           btnText: 'فتح بحث الطالب كاملًا'
         },
         {
+          id: 'student-omar',
           cat: 'فريق الطلاب (5)',
           badge: 'الجزء الرابع',
           duration: 'القناة 04',
@@ -1690,6 +2579,7 @@
           btnText: 'فتح بحث الطالب كاملًا'
         },
         {
+          id: 'student-ahmed',
           cat: 'فريق الطلاب (5)',
           badge: 'الجزء الخامس',
           duration: 'القناة 05',
@@ -1700,6 +2590,7 @@
           btnText: 'فتح بحث الطالب كاملًا'
         },
         {
+          id: 'item-sim-pue',
           cat: 'محاكي PUE',
           badge: 'محاكاة حية',
           duration: 'PUE LIVE',
@@ -1710,6 +2601,7 @@
           btnText: 'تشغيل المحاكي'
         },
         {
+          id: 'item-sources-all',
           cat: 'المصادر (12)',
           badge: '12 مرجعًا',
           duration: 'REFS 1-12',
@@ -1742,8 +2634,8 @@
               <i class="fa-solid fa-gamepad"></i>
               <span>دخول A22.ARENA</span>
             </button>
-            <button type="button" onclick="selectView('hub')" class="px-4 py-3 rounded-2xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 font-bold text-xs sm:text-sm border border-fuchsia-500/45 cursor-pointer">
-              الأبحاث والطلاب والمصادر
+            <button type="button" onclick="openProfileTab('lists')" class="px-4 py-3 rounded-2xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 font-bold text-xs sm:text-sm border border-fuchsia-500/45 cursor-pointer">
+              قوائمي (${userProfile.lists.length})
             </button>
           </div>
         </section>
@@ -1756,25 +2648,25 @@
             <span class="text-xs text-purple-300/75">اضغط للانتقال الفوري</span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button type="button" onclick="openProfileTab('overview')" class="rounded-2xl card-abyss border border-fuchsia-500/40 p-4 text-right hover:border-fuchsia-400 transition cursor-pointer">
+              <div class="font-mono text-[10px] text-fuchsia-300 font-bold">MY PROFILE</div>
+              <div class="font-extrabold text-sm text-white mt-1">${userProfile.displayName}</div>
+              <div class="text-[11px] text-purple-200/80 mt-0.5">صفحة البروفيل الشخصية</div>
+            </button>
+            <button type="button" onclick="openProfileTab('search')" class="rounded-2xl card-abyss border border-purple-700/50 p-4 text-right hover:border-fuchsia-400 transition cursor-pointer">
+              <div class="font-mono text-[10px] text-fuchsia-300 font-bold">PROFILE SEARCH</div>
+              <div class="font-extrabold text-sm text-white mt-1">بحث البروفيل</div>
+              <div class="text-[11px] text-purple-200/80 mt-0.5">بحث وحفظ في القوائم</div>
+            </button>
+            <button type="button" onclick="openProfileTab('lists')" class="rounded-2xl card-abyss border border-purple-700/50 p-4 text-right hover:border-fuchsia-400 transition cursor-pointer">
+              <div class="font-mono text-[10px] text-amber-300 font-bold">CUSTOM LISTS</div>
+              <div class="font-extrabold text-sm text-white mt-1">إضافة قوائم (${userProfile.lists.length})</div>
+              <div class="text-[11px] text-purple-200/80 mt-0.5">إنشاء وإدارة قوائمك</div>
+            </button>
             <button type="button" onclick="openStandaloneArena()" class="rounded-2xl card-abyss border border-fuchsia-500/40 p-4 text-right hover:border-fuchsia-400 transition cursor-pointer">
               <div class="font-mono text-[10px] text-fuchsia-300 font-bold">HIGHLIGHT • 3D</div>
               <div class="font-extrabold text-sm text-white mt-1">ساحة A22.ARENA</div>
               <div class="text-[11px] text-purple-200/80 mt-0.5">4 مناظير وحركة بالأسهم</div>
-            </button>
-            <button type="button" onclick="selectView('student-abdelrhman')" class="rounded-2xl card-abyss border border-purple-700/50 p-4 text-right hover:border-fuchsia-400 transition cursor-pointer">
-              <div class="font-mono text-[10px] text-amber-300 font-bold">LEADER • BOSS</div>
-              <div class="font-extrabold text-sm text-white mt-1">عبد الرحمن سمير</div>
-              <div class="text-[11px] text-purple-200/80 mt-0.5">تطور المعالجات وقانون مور</div>
-            </button>
-            <button type="button" onclick="selectView('interactive')" class="rounded-2xl card-abyss border border-purple-700/50 p-4 text-right hover:border-fuchsia-400 transition cursor-pointer">
-              <div class="font-mono text-[10px] text-fuchsia-300 font-bold">SIMULATOR</div>
-              <div class="font-extrabold text-sm text-white mt-1">مؤشر PUE والطاقة</div>
-              <div class="text-[11px] text-purple-200/80 mt-0.5">محاكاة دمج الخوادم</div>
-            </button>
-            <button type="button" onclick="selectView('sources')" class="rounded-2xl card-abyss border border-purple-700/50 p-4 text-right hover:border-fuchsia-400 transition cursor-pointer">
-              <div class="font-mono text-[10px] text-fuchsia-300 font-bold">12 REFERENCES</div>
-              <div class="font-extrabold text-sm text-white mt-1">المراجع العلمية</div>
-              <div class="text-[11px] text-purple-200/80 mt-0.5">IEEE • IEA • SPEC</div>
             </button>
           </div>
         </section>
@@ -1787,23 +2679,32 @@
 
           ${filtered.length ? `
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-              ${filtered.map(card => `
-                <article class="rounded-3xl card-abyss border border-purple-700/55 hover:border-fuchsia-400/80 p-5 flex flex-col justify-between transition-all">
-                  <div>
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                      <span class="px-2.5 py-0.5 rounded-full bg-purple-950 border border-fuchsia-500/40 text-fuchsia-300 text-[11px] font-bold">${card.badge}</span>
-                      <span class="font-mono text-[11px] text-purple-300/80 bg-black/50 px-2 py-0.5 rounded-lg">${card.duration}</span>
+              ${filtered.map(card => {
+                const inLists = getItemListNames(card.id);
+                return `
+                  <article class="rounded-3xl card-abyss border border-purple-700/55 hover:border-fuchsia-400/80 p-5 flex flex-col justify-between transition-all">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 rounded-full bg-purple-950 border border-fuchsia-500/40 text-fuchsia-300 text-[11px] font-bold">${card.badge}</span>
+                        <span class="font-mono text-[11px] text-purple-300/80 bg-black/50 px-2 py-0.5 rounded-lg">${card.duration}</span>
+                      </div>
+                      <h3 class="text-base font-black text-white leading-snug mb-1.5">${card.title}</h3>
+                      <div class="text-xs font-bold text-fuchsia-300/90 mb-2">${card.channel}</div>
+                      <p class="text-xs text-purple-200/80 leading-relaxed line-clamp-3">${card.meta}</p>
+                      ${inLists.length ? `<div class="mt-2 text-[10px] font-bold text-fuchsia-200 bg-fuchsia-950/60 border border-fuchsia-500/30 rounded-lg px-2.5 py-1">محفوظ في: ${inLists.join('، ')}</div>` : ''}
                     </div>
-                    <h3 class="text-base font-black text-white leading-snug mb-1.5">${card.title}</h3>
-                    <div class="text-xs font-bold text-fuchsia-300/90 mb-2">${card.channel}</div>
-                    <p class="text-xs text-purple-200/80 leading-relaxed line-clamp-3">${card.meta}</p>
-                  </div>
-                  <button type="button" onclick="${card.action}" class="mt-4 w-full py-2.5 px-4 rounded-2xl bg-[#18092e] hover:bg-purple-800 text-white font-bold text-xs sm:text-sm border border-purple-500/50 flex items-center justify-between cursor-pointer transition">
-                    <span>${card.btnText}</span>
-                    <i class="fa-solid fa-arrow-left text-fuchsia-300"></i>
-                  </button>
-                </article>
-              `).join('')}
+                    <div class="mt-4 flex items-center gap-2">
+                      <button type="button" onclick="${card.action}" class="flex-1 py-2.5 px-3.5 rounded-2xl bg-[#18092e] hover:bg-purple-800 text-white font-bold text-xs sm:text-sm border border-purple-500/50 flex items-center justify-between cursor-pointer transition">
+                        <span>${card.btnText}</span>
+                        <i class="fa-solid fa-arrow-left text-fuchsia-300"></i>
+                      </button>
+                      <button type="button" onclick="openAddToListModal('${card.id}')" title="إضافة إلى قائمة" class="py-2.5 px-3 rounded-2xl bg-[#140726] hover:bg-fuchsia-700 text-fuchsia-200 hover:text-white border border-fuchsia-500/40 text-xs font-bold cursor-pointer transition">
+                        <i class="fa-solid fa-list-ul"></i>
+                      </button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
             </div>
           ` : `
             <div class="rounded-3xl card-abyss border border-purple-800/60 p-8 text-center text-sm text-purple-200">
@@ -1875,9 +2776,14 @@
                     <h3 class="inline text-lg sm:text-xl font-black text-white">${st.name}</h3>
                     <div class="text-xs sm:text-sm font-bold text-fuchsia-300 mt-1">${st.partTitle}</div>
                   </div>
-                  <button type="button" onclick="selectView('student-${st.id}')" class="px-3.5 py-1.5 rounded-xl bg-[#18092e] hover:bg-purple-800 text-fuchsia-200 text-xs font-bold border border-purple-500/50 cursor-pointer">
-                    صفحة الطالب المستقلة
-                  </button>
+                  <div class="flex gap-2">
+                    <button type="button" onclick="openAddToListModal('student-${st.id}')" class="px-3 py-1.5 rounded-xl bg-fuchsia-950/80 hover:bg-fuchsia-800 text-fuchsia-200 text-xs font-bold border border-fuchsia-500/40 cursor-pointer">
+                      + لقائمة
+                    </button>
+                    <button type="button" onclick="selectView('student-${st.id}')" class="px-3.5 py-1.5 rounded-xl bg-[#18092e] hover:bg-purple-800 text-fuchsia-200 text-xs font-bold border border-purple-500/50 cursor-pointer">
+                      صفحة الطالب المستقلة
+                    </button>
+                  </div>
                 </div>
 
                 <p class="text-xs sm:text-sm text-purple-200/85 bg-[#100522] border border-purple-800/50 rounded-2xl p-3.5 leading-relaxed">${st.summary}</p>
@@ -1949,8 +2855,8 @@
               <button type="button" onclick="selectView('home')" class="px-4 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-purple-200 border border-purple-600/50 text-xs sm:text-sm font-bold cursor-pointer">
                 <i class="fa-solid fa-house ml-1"></i> القائمة الرئيسية
               </button>
-              <button type="button" onclick="selectView('hub')" class="px-4 py-2 rounded-xl bg-[#160829] hover:bg-purple-900/70 text-fuchsia-200 border border-fuchsia-500/40 text-xs sm:text-sm font-bold cursor-pointer">
-                الأبحاث والطلاب والمصادر
+              <button type="button" onclick="openAddToListModal('student-${st.id}')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-[#7e22ce] to-[#d946ef] text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                <i class="fa-solid fa-plus ml-1"></i> إضافة للقائمة
               </button>
             </div>
             <span class="px-3 py-1 rounded-full bg-purple-950 border border-fuchsia-400/50 text-fuchsia-200 text-xs font-extrabold">${st.roleBadge}</span>
@@ -2127,13 +3033,18 @@
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             ${list.map(src => `
-              <article class="rounded-2xl bg-black/60 border border-purple-800/60 p-4 space-y-1.5">
-                <div class="flex justify-between text-[11px] font-bold text-fuchsia-300">
-                  <span>${src.category}</span>
-                  <span class="font-mono">#${src.id}</span>
+              <article class="rounded-2xl bg-black/60 border border-purple-800/60 p-4 flex flex-col justify-between gap-2">
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-[11px] font-bold text-fuchsia-300">
+                    <span>${src.category}</span>
+                    <span class="font-mono">#${src.id}</span>
+                  </div>
+                  <h2 class="text-sm font-extrabold text-white">${src.title}</h2>
+                  <p class="text-xs text-purple-200/80">${src.note}</p>
                 </div>
-                <h2 class="text-sm font-extrabold text-white">${src.title}</h2>
-                <p class="text-xs text-purple-200/80">${src.note}</p>
+                <button type="button" onclick="openAddToListModal('source-${src.id}')" class="self-start px-3 py-1 rounded-lg bg-[#160829] hover:bg-fuchsia-700 text-fuchsia-200 text-[11px] font-bold border border-fuchsia-500/40 cursor-pointer">
+                  + إضافة للقائمة
+                </button>
               </article>
             `).join('')}
           </div>
@@ -2150,11 +3061,15 @@
     function renderCurrentView() {
       const container = document.getElementById('dynamicViewContainer');
       if (!container) return;
+      syncProfileHeaderBadges();
       updateNavHighlights();
 
       if (currentView === 'home') {
         container.innerHTML = renderHomeFeed();
         bindInlineAiForm();
+      } else if (currentView === 'profile') {
+        container.innerHTML = renderProfilePage();
+        bindProfileSubEvents();
       } else if (currentView === 'hub') {
         container.innerHTML = renderHubPage();
       } else if (currentView === 'interactive') {
@@ -2208,10 +3123,13 @@
       if (q.includes('gpu') || q.includes('tpu') || q.includes('أحمد إيهاب')) {
         return 'بحسب الجزء الخامس (أحمد إيهاب): تساعد المعالجات المتخصصة GPU و TPU مع CPU في رفع الأداء لكل واط في المهام المتوازية والذكاء الاصطناعي ضمن حدود التوازي ونقل البيانات.';
       }
+      if (q.includes('بروفيل') || q.includes('قائم') || q.includes('بحثي')) {
+        return 'يمكنك فتح "صفحة البروفيل" من الشريط العلوي أو الجانبي لتخصيص بياناتك، واستخدام "بحث البروفيل" للبحث وحفظ النتائج، و"إضافة قوائم" لإنشاء وإدارة قوائمك المخصصة.';
+      }
       if (q.includes('ساح') || q.includes('a22') || q.includes('لعب') || q.includes('أسهم')) {
         return 'افتح "ساحة A22.ARENA" من القائمة العلوية أو الجانبية للعب DIGITAL WORLD WAR بثلاثة أبعاد، والحركة بالأسهم ↑↓←→ و WASD، وتبديل 4 مناظير كاميرا عبر V أو C.';
       }
-      return 'أهلاً بك في العالم الرقمي (DW) بقيادة عبد الرحمن سمير محمد (Leader / Boss) — مدرسة محلة الدمنة الثانوية المشتركة، فصل 2/9. اسألني عن أي محور في البحث أو افتح ساحة A22.ARENA.';
+      return 'أهلاً بك في العالم الرقمي (DW) بقيادة عبد الرحمن سمير محمد (Leader / Boss) — مدرسة محلة الدمنة الثانوية المشتركة، فصل 2/9. اسألني عن أي محور في البحث أو افتح بروفيلك أو ساحة A22.ARENA.';
     }
 
     function openFloatingAiDrawer() {
@@ -2480,13 +3398,96 @@
       arenaState.keys[e.code] = false;
     });
 
-    function startOrResumeArena() {
-      initArena3D();
-      resizeArena();
-      if (arenaState.hp <= 0) {
-        resetArenaGame();
+    function cycleArenaCamera() {
+      playSfx('click');
+      arenaState.cameraMode = (arenaState.cameraMode + 1) % 4;
+      document.getElementById('hudCamLabel').textContent = arenaState.camLabels[arenaState.cameraMode];
+      if (gFpsGun) gFpsGun.visible = (arenaState.cameraMode === 1);
+      if (gPlayer) gPlayer.visible = (arenaState.cameraMode !== 1);
+    }
+
+    function selectArenaWeapon(idx) {
+      playSfx('click');
+      arenaState.weapon = idx;
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById(`wpnBtn${i}`);
+        if (!b) return;
+        b.className = i === idx
+          ? 'px-2.5 py-1.5 rounded-xl bg-purple-700/90 border border-fuchsia-300 text-white text-[11px] font-bold text-right cursor-pointer'
+          : 'px-2.5 py-1.5 rounded-xl bg-[#0e051d]/90 border border-purple-600/40 text-purple-200 text-[11px] font-bold text-right cursor-pointer';
+      });
+    }
+
+    function triggerArenaDash() {
+      if (arenaState.dashCd > 0 || !arenaState.running || arenaState.paused) return;
+      playSfx('pickup');
+      arenaState.dashCd = 1.2;
+      arenaState.playerPos.x -= Math.sin(arenaState.playerYaw) * 5.2;
+      arenaState.playerPos.z -= Math.cos(arenaState.playerYaw) * 5.2;
+    }
+
+    function spawnWaveEnemies(waveNum) {
+      arenaState.enemies.forEach(e => gScene.remove(e.mesh));
+      arenaState.enemies = [];
+      if (arenaState.boss) {
+        gScene.remove(arenaState.boss.mesh);
+        arenaState.boss = null;
+      }
+
+      const count = 4 + waveNum * 2;
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2;
+        const r = 18 + Math.random() * 11;
+        const mesh = new THREE.Mesh(
+          new THREE.OctahedronGeometry(1.15, 0),
+          new THREE.MeshStandardMaterial({ color: 0x6b21a8, emissive: 0xd946ef, emissiveIntensity: 0.45 })
+        );
+        mesh.position.set(Math.cos(angle) * r, 1.3, Math.sin(angle) * r);
+        gScene.add(mesh);
+        arenaState.enemies.push({ mesh, hp: 35 + waveNum * 12, speed: 4.5 + waveNum * 0.45, cd: 1 + Math.random() });
+      }
+
+      document.getElementById('bossHudBox').classList.add('hidden');
+      if (waveNum % 2 === 0) {
+        const bMesh = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(2.5, 0),
+          new THREE.MeshStandardMaterial({ color: 0x581c87, emissive: 0xf0abfc, emissiveIntensity: 0.65 })
+        );
+        bMesh.position.set(0, 2.8, -22);
+        gScene.add(bMesh);
+        arenaState.boss = { mesh: bMesh, hp: 260 + waveNum * 60, maxHp: 260 + waveNum * 60, speed: 3.6, cd: 1.5 };
+        document.getElementById('bossHudBox').classList.remove('hidden');
+      }
+    }
+
+    function fireArenaWeapon() {
+      const w = arenaState.weapon;
+      if (w > 0 && arenaState.ammo[w] <= 0) {
+        selectArenaWeapon(0);
         return;
       }
+      if (w > 0) arenaState.ammo[w]--;
+      playSfx('shoot');
+      arenaState.fireCd = w === 1 ? 0.12 : w === 2 ? 0.45 : 0.22;
+
+      const dir = new THREE.Vector3(-Math.sin(arenaState.playerYaw), 0, -Math.cos(arenaState.playerYaw)).normalize();
+      const bMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(w === 2 ? 0.42 : 0.2, 8, 8),
+        new THREE.MeshBasicMaterial({ color: w === 2 ? 0xf5d0fe : 0xe879f9 })
+      );
+      bMesh.position.set(arenaState.playerPos.x + dir.x * 1.3, 1.35, arenaState.playerPos.z + dir.z * 1.3);
+      gScene.add(bMesh);
+      arenaState.bullets.push({
+        mesh: bMesh,
+        vel: dir.multiplyScalar(w === 2 ? 32 : 44),
+        dmg: w === 2 ? 65 : w === 1 ? 18 : 26,
+        fromPlayer: true,
+        life: 1.5
+      });
+    }
+
+    function startOrResumeArena() {
+      playSfx('click');
       arenaState.running = true;
       arenaState.paused = false;
       document.getElementById('arenaOverlayModal').classList.add('hidden');
@@ -2495,27 +3496,17 @@
     function toggleArenaPause() {
       if (!arenaState.running) return;
       arenaState.paused = !arenaState.paused;
-      const m = document.getElementById('arenaOverlayModal');
       if (arenaState.paused) {
-        document.getElementById('arenaModalTitle').textContent = 'إيقاف مؤقت — A22.ARENA';
+        document.getElementById('arenaModalTitle').textContent = 'اللعبة متوقفة مؤقتًا';
         document.getElementById('arenaPrimaryActionBtn').textContent = '▶️ استكمال المعركة';
-        m.classList.remove('hidden');
+        document.getElementById('arenaOverlayModal').classList.remove('hidden');
       } else {
-        m.classList.add('hidden');
+        document.getElementById('arenaOverlayModal').classList.add('hidden');
       }
     }
 
     function resetArenaGame() {
-      initArena3D();
-      arenaState.enemies.forEach(e => gScene.remove(e.mesh));
-      arenaState.bullets.forEach(b => gScene.remove(b.mesh));
-      arenaState.pickups.forEach(p => gScene.remove(p.mesh));
-      if (arenaState.boss) gScene.remove(arenaState.boss.mesh);
-
-      arenaState.enemies = [];
-      arenaState.bullets = [];
-      arenaState.pickups = [];
-      arenaState.boss = null;
+      playSfx('click');
       arenaState.hp = 100;
       arenaState.shield = 100;
       arenaState.wave = 1;
@@ -2524,118 +3515,22 @@
       arenaState.ammo = [Infinity, 60, 12];
       arenaState.playerPos.set(0, 0, 0);
       arenaState.playerYaw = 0;
+      arenaState.bullets.forEach(b => gScene.remove(b.mesh));
+      arenaState.bullets = [];
+      arenaState.pickups.forEach(p => gScene.remove(p.mesh));
+      arenaState.pickups = [];
+      spawnWaveEnemies(1);
       arenaState.running = true;
       arenaState.paused = false;
-
-      document.getElementById('bossHudBox').classList.add('hidden');
       document.getElementById('arenaOverlayModal').classList.add('hidden');
-      spawnWaveEnemies(1);
-      updateArenaHud();
-    }
-
-    function cycleArenaCamera() {
-      playSfx('click');
-      arenaState.cameraMode = (arenaState.cameraMode + 1) % 4;
-      document.getElementById('hudCamLabel').textContent = arenaState.camLabels[arenaState.cameraMode];
-      if (gPlayer) gPlayer.visible = (arenaState.cameraMode !== 1);
-      if (gFpsGun) gFpsGun.visible = (arenaState.cameraMode === 1);
-      showDwToast(`🎥 ${arenaState.camLabels[arenaState.cameraMode]}`);
-    }
-
-    function selectArenaWeapon(idx) {
-      playSfx('click');
-      arenaState.weapon = idx;
-      [0, 1, 2].forEach(i => {
-        const btn = document.getElementById(`wpnBtn${i}`);
-        if (!btn) return;
-        btn.className = i === idx
-          ? 'px-2.5 py-1.5 rounded-xl bg-purple-700/90 border border-fuchsia-300 text-white text-[11px] font-bold text-right cursor-pointer'
-          : 'px-2.5 py-1.5 rounded-xl bg-[#0e051d]/90 border border-purple-600/40 text-purple-200 text-[11px] font-bold text-right cursor-pointer';
-      });
-    }
-
-    function triggerArenaDash() {
-      if (arenaState.dashCd > 0) return;
-      arenaState.dashCd = 1.2;
-      const fwd = new THREE.Vector3(-Math.sin(arenaState.playerYaw), 0, -Math.cos(arenaState.playerYaw));
-      arenaState.playerPos.addScaledVector(fwd, 4.5);
-      arenaState.playerPos.clampLength(0, 33);
-      playSfx('shoot');
-    }
-
-    function spawnWaveEnemies(wNum) {
-      const n = 4 + wNum * 2;
-      const geo = new THREE.OctahedronGeometry(0.95, 0);
-      for (let i = 0; i < n; i++) {
-        const ang = (Math.PI * 2 * i) / n;
-        const rad = 22 + Math.random() * 9;
-        const mesh = new THREE.Mesh(
-          geo,
-          new THREE.MeshStandardMaterial({ color: 0xc026d3, emissive: 0x701a75, emissiveIntensity: 0.65 })
-        );
-        mesh.position.set(Math.cos(ang) * rad, 1.1, Math.sin(ang) * rad);
-        gScene.add(mesh);
-        arenaState.enemies.push({ mesh, hp: 25 + wNum * 10, speed: 3.4 + Math.min(3.5, wNum * 0.35) });
-      }
-
-      if (wNum % 2 === 0) {
-        const bMesh = new THREE.Mesh(
-          new THREE.DodecahedronGeometry(2.3, 1),
-          new THREE.MeshStandardMaterial({ color: 0xd946ef, emissive: 0x7e22ce, emissiveIntensity: 0.85 })
-        );
-        bMesh.position.set(0, 2.5, -26);
-        gScene.add(bMesh);
-        const maxHp = 220 + wNum * 60;
-        arenaState.boss = { mesh: bMesh, hp: maxHp, maxHp, speed: 2.5 };
-        document.getElementById('bossHudBox').classList.remove('hidden');
-      }
-    }
-
-    function spawnPickup(pos) {
-      if (Math.random() > 0.45) return;
-      const types = ['hp', 'shield', 'ammo'];
-      const type = types[Math.floor(Math.random() * types.length)];
-      const cols = { hp: 0xf472b6, shield: 0xc084fc, ammo: 0xe879f9 };
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshBasicMaterial({ color: cols[type] }));
-      mesh.position.copy(pos);
-      mesh.position.y = 0.8;
-      gScene.add(mesh);
-      arenaState.pickups.push({ mesh, type });
-    }
-
-    function fireArenaWeapon() {
-      if (arenaState.fireCd > 0) return;
-      const w = arenaState.weapon;
-      if (w === 1 && arenaState.ammo[1] <= 0) { selectArenaWeapon(0); return; }
-      if (w === 2 && arenaState.ammo[2] <= 0) { selectArenaWeapon(0); return; }
-      if (w === 1) arenaState.ammo[1]--;
-      if (w === 2) arenaState.ammo[2]--;
-
-      arenaState.fireCd = w === 1 ? 0.11 : (w === 2 ? 0.55 : 0.24);
-      playSfx('shoot');
-
-      const dir = new THREE.Vector3(-Math.sin(arenaState.playerYaw), 0, -Math.cos(arenaState.playerYaw)).normalize();
-      const bMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(w === 2 ? 0.42 : 0.2, 8, 8),
-        new THREE.MeshBasicMaterial({ color: w === 2 ? 0xf5d0fe : (w === 1 ? 0xc084fc : 0xe879f9) })
-      );
-      bMesh.position.copy(arenaState.playerPos).add(new THREE.Vector3(0, 1.2, 0)).addScaledVector(dir, 1.1);
-      gScene.add(bMesh);
-
-      arenaState.bullets.push({
-        mesh: bMesh,
-        vel: dir.multiplyScalar(w === 2 ? 32 : 44),
-        dmg: w === 2 ? 95 : (w === 1 ? 18 : 30),
-        life: 1.4
-      });
       updateArenaHud();
     }
 
     function updateArenaHud() {
       document.getElementById('hudHpText').textContent = `${Math.max(0, Math.round(arenaState.hp))} / 100`;
-      document.getElementById('hudHpBar').style.width = `${Math.max(0, arenaState.hp)}%`;
+      document.getElementById('hudHpBar').style.width = `${Math.max(0, Math.min(100, arenaState.hp))}%`;
       document.getElementById('hudShieldText').textContent = `${Math.max(0, Math.round(arenaState.shield))}%`;
-      document.getElementById('hudShieldBar').style.width = `${Math.max(0, arenaState.shield)}%`;
+      document.getElementById('hudShieldBar').style.width = `${Math.max(0, Math.min(100, arenaState.shield))}%`;
       document.getElementById('hudWaveText').textContent = `STAGE ${arenaState.wave}`;
       document.getElementById('hudScoreText').textContent = `${arenaState.score} | ${arenaState.kills}`;
       document.getElementById('ammoWpn1').textContent = arenaState.ammo[1];
@@ -2646,107 +3541,159 @@
         document.getElementById('bossHpText').textContent = `${pct}%`;
         document.getElementById('bossHpBar').style.width = `${pct}%`;
       }
-    }
 
-    function drawMiniRadar() {
-      const rCanvas = document.getElementById('radarCanvas');
-      if (!rCanvas) return;
-      const ctx = rCanvas.getContext('2d');
-      const cx = 54, cy = 54, sc = 1.35;
-      ctx.clearRect(0, 0, 108, 108);
-      ctx.fillStyle = 'rgba(10, 4, 24, 0.92)';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 50, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = 'rgba(217, 70, 239, 0.45)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 25, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.fillStyle = '#f5d0fe';
-      ctx.beginPath();
-      ctx.arc(cx + arenaState.playerPos.x * sc, cy + arenaState.playerPos.z * sc, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = '#d946ef';
-      arenaState.enemies.forEach(en => {
-        ctx.beginPath();
-        ctx.arc(cx + en.mesh.position.x * sc, cy + en.mesh.position.z * sc, 2.5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-
-      if (arenaState.boss) {
-        ctx.fillStyle = '#fde047';
-        ctx.beginPath();
-        ctx.arc(cx + arenaState.boss.mesh.position.x * sc, cy + arenaState.boss.mesh.position.z * sc, 5, 0, Math.PI * 2);
-        ctx.fill();
+      const rCan = document.getElementById('radarCanvas');
+      if (rCan) {
+        const rc = rCan.getContext('2d');
+        rc.clearRect(0, 0, 108, 108);
+        rc.fillStyle = '#080316';
+        rc.fillRect(0, 0, 108, 108);
+        rc.strokeStyle = 'rgba(217, 70, 239, 0.35)';
+        rc.beginPath();
+        rc.arc(54, 54, 48, 0, Math.PI * 2);
+        rc.stroke();
+        rc.fillStyle = '#f5d0fe';
+        rc.beginPath();
+        rc.arc(54 + (arenaState.playerPos.x / 36) * 44, 54 + (arenaState.playerPos.z / 36) * 44, 4, 0, Math.PI * 2);
+        rc.fill();
+        rc.fillStyle = '#c084fc';
+        arenaState.enemies.forEach(en => {
+          rc.beginPath();
+          rc.arc(54 + (en.mesh.position.x / 36) * 44, 54 + (en.mesh.position.z / 36) * 44, 3, 0, Math.PI * 2);
+          rc.fill();
+        });
       }
     }
 
-    let lastT = performance.now();
+    let lastArenaTime = performance.now();
     function loopArena(now) {
       requestAnimationFrame(loopArena);
-      const dt = Math.min(0.05, (now - lastT) / 1000);
-      lastT = now;
+      if (!arenaState.initialized || !document.body.classList.contains('arena-standalone-mode')) return;
 
-      if (!gRenderer || !gScene || !gCam) return;
+      const dt = Math.min(0.05, (now - lastArenaTime) / 1000);
+      lastArenaTime = now;
 
-      if (arenaState.running && !arenaState.paused && document.body.classList.contains('arena-standalone-mode')) {
+      if (arenaState.running && !arenaState.paused) {
         arenaState.fireCd = Math.max(0, arenaState.fireCd - dt);
         arenaState.dashCd = Math.max(0, arenaState.dashCd - dt);
 
-        if (arenaState.keys['ArrowLeft'] || arenaState.keys['KeyA']) arenaState.playerYaw += 2.7 * dt;
-        if (arenaState.keys['ArrowRight'] || arenaState.keys['KeyD']) arenaState.playerYaw -= 2.7 * dt;
+        const turnSpeed = 2.4;
+        if (arenaState.keys['ArrowLeft'] || arenaState.keys['KeyA']) arenaState.playerYaw += turnSpeed * dt;
+        if (arenaState.keys['ArrowRight'] || arenaState.keys['KeyD']) arenaState.playerYaw -= turnSpeed * dt;
 
-        const fwd = new THREE.Vector3(-Math.sin(arenaState.playerYaw), 0, -Math.cos(arenaState.playerYaw));
-        if (arenaState.keys['ArrowUp'] || arenaState.keys['KeyW']) {
-          arenaState.playerPos.addScaledVector(fwd, 12.5 * dt);
-        }
-        if (arenaState.keys['ArrowDown'] || arenaState.keys['KeyS']) {
-          arenaState.playerPos.addScaledVector(fwd, -9.5 * dt);
-        }
-        if (arenaState.keys['Space']) fireArenaWeapon();
+        let moveDir = 0;
+        if (arenaState.keys['ArrowUp'] || arenaState.keys['KeyW']) moveDir += 1;
+        if (arenaState.keys['ArrowDown'] || arenaState.keys['KeyS']) moveDir -= 1;
 
-        arenaState.playerPos.clampLength(0, 33.5);
-        gPlayer.position.copy(arenaState.playerPos);
+        if (moveDir !== 0) {
+          const speed = 11.5 * moveDir;
+          arenaState.playerPos.x -= Math.sin(arenaState.playerYaw) * speed * dt;
+          arenaState.playerPos.z -= Math.cos(arenaState.playerYaw) * speed * dt;
+        }
+
+        const distFromCenter = Math.hypot(arenaState.playerPos.x, arenaState.playerPos.z);
+        if (distFromCenter > 33.5) {
+          const ratio = 33.5 / distFromCenter;
+          arenaState.playerPos.x *= ratio;
+          arenaState.playerPos.z *= ratio;
+        }
+
+        if (arenaState.keys['Space'] && arenaState.fireCd <= 0) {
+          fireArenaWeapon();
+        }
+
+        gPlayer.position.set(arenaState.playerPos.x, 0, arenaState.playerPos.z);
         gPlayer.rotation.y = arenaState.playerYaw;
+
+        if (arenaState.cameraMode === 0) {
+          const bx = arenaState.playerPos.x + Math.sin(arenaState.playerYaw) * 8.5;
+          const bz = arenaState.playerPos.z + Math.cos(arenaState.playerYaw) * 8.5;
+          gCam.position.lerp(new THREE.Vector3(bx, 5.2, bz), 0.18);
+          gCam.lookAt(arenaState.playerPos.x, 1.5, arenaState.playerPos.z);
+        } else if (arenaState.cameraMode === 1) {
+          gCam.position.set(arenaState.playerPos.x, 1.65, arenaState.playerPos.z);
+          gCam.lookAt(
+            arenaState.playerPos.x - Math.sin(arenaState.playerYaw) * 14,
+            1.65,
+            arenaState.playerPos.z - Math.cos(arenaState.playerYaw) * 14
+          );
+        } else if (arenaState.cameraMode === 2) {
+          gCam.position.lerp(new THREE.Vector3(arenaState.playerPos.x, 26, arenaState.playerPos.z + 8), 0.15);
+          gCam.lookAt(arenaState.playerPos.x, 0, arenaState.playerPos.z);
+        } else {
+          const t = now * 0.0007;
+          gCam.position.set(arenaState.playerPos.x + Math.cos(t) * 11, 6.5, arenaState.playerPos.z + Math.sin(t) * 11);
+          gCam.lookAt(arenaState.playerPos.x, 1.4, arenaState.playerPos.z);
+        }
+
+        for (let i = arenaState.enemies.length - 1; i >= 0; i--) {
+          const en = arenaState.enemies[i];
+          en.mesh.rotation.y += 2.2 * dt;
+          const toP = new THREE.Vector3().subVectors(arenaState.playerPos, en.mesh.position);
+          toP.y = 0;
+          const d = toP.length();
+          if (d > 2.2) {
+            toP.normalize();
+            en.mesh.position.addScaledVector(toP, en.speed * dt);
+          }
+          if (d < 2.2) {
+            applyPlayerDamage(12 * dt);
+          }
+        }
+
+        if (arenaState.boss) {
+          arenaState.boss.mesh.rotation.y += 1.6 * dt;
+          const toB = new THREE.Vector3().subVectors(arenaState.playerPos, arenaState.boss.mesh.position);
+          toB.y = 0;
+          if (toB.length() > 4) {
+            toB.normalize();
+            arenaState.boss.mesh.position.addScaledVector(toB, arenaState.boss.speed * dt);
+          }
+        }
 
         for (let i = arenaState.bullets.length - 1; i >= 0; i--) {
           const b = arenaState.bullets[i];
-          b.mesh.position.addScaledVector(b.vel, dt);
           b.life -= dt;
+          b.mesh.position.addScaledVector(b.vel, dt);
           let hit = false;
 
-          for (let j = arenaState.enemies.length - 1; j >= 0; j--) {
-            const en = arenaState.enemies[j];
-            if (b.mesh.position.distanceTo(en.mesh.position) < 1.45) {
-              en.hp -= b.dmg;
-              hit = true;
-              if (en.hp <= 0) {
-                playSfx('boom');
-                spawnPickup(en.mesh.position);
-                gScene.remove(en.mesh);
-                arenaState.enemies.splice(j, 1);
-                arenaState.kills++;
-                arenaState.score += 100;
-              }
-              break;
-            }
-          }
+          if (b.fromPlayer) {
+            for (let j = arenaState.enemies.length - 1; j >= 0; j--) {
+              const en = arenaState.enemies[j];
+              if (b.mesh.position.distanceTo(en.mesh.position) < 1.6) {
+                en.hp -= b.dmg;
+                hit = true;
+                if (en.hp <= 0) {
+                  playSfx('boom');
+                  gScene.remove(en.mesh);
+                  arenaState.enemies.splice(j, 1);
+                  arenaState.kills++;
+                  arenaState.score += 100 * arenaState.wave;
 
-          if (!hit && arenaState.boss && b.mesh.position.distanceTo(arenaState.boss.mesh.position) < 2.8) {
-            arenaState.boss.hp -= b.dmg;
-            hit = true;
-            if (arenaState.boss.hp <= 0) {
-              playSfx('boom');
-              gScene.remove(arenaState.boss.mesh);
-              arenaState.boss = null;
-              arenaState.score += 1000;
-              arenaState.kills++;
-              document.getElementById('bossHudBox').classList.add('hidden');
-              showDwToast('تم هزيمة الزعيم OVERLORD-A22!');
+                  if (Math.random() < 0.45) {
+                    const pkMesh = new THREE.Mesh(
+                      new THREE.BoxGeometry(0.8, 0.8, 0.8),
+                      new THREE.MeshBasicMaterial({ color: 0xe879f9 })
+                    );
+                    pkMesh.position.set(en.mesh.position.x, 0.7, en.mesh.position.z);
+                    gScene.add(pkMesh);
+                    arenaState.pickups.push({ mesh: pkMesh });
+                  }
+                }
+                break;
+              }
+            }
+
+            if (!hit && arenaState.boss && b.mesh.position.distanceTo(arenaState.boss.mesh.position) < 3.1) {
+              arenaState.boss.hp -= b.dmg;
+              hit = true;
+              if (arenaState.boss.hp <= 0) {
+                playSfx('boom');
+                gScene.remove(arenaState.boss.mesh);
+                arenaState.boss = null;
+                arenaState.score += 800;
+                document.getElementById('bossHudBox').classList.add('hidden');
+              }
             }
           }
 
@@ -2756,38 +3703,15 @@
           }
         }
 
-        arenaState.enemies.forEach(en => {
-          en.mesh.rotation.y += 2.2 * dt;
-          const toP = new THREE.Vector3().subVectors(arenaState.playerPos, en.mesh.position);
-          toP.y = 0;
-          if (toP.length() > 1.35) {
-            toP.normalize();
-            en.mesh.position.addScaledVector(toP, en.speed * dt);
-          } else {
-            damagePlayer(16 * dt);
-          }
-        });
-
-        if (arenaState.boss) {
-          arenaState.boss.mesh.rotation.y += 1.4 * dt;
-          const toP = new THREE.Vector3().subVectors(arenaState.playerPos, arenaState.boss.mesh.position);
-          toP.y = 0;
-          if (toP.length() > 2.6) {
-            toP.normalize();
-            arenaState.boss.mesh.position.addScaledVector(toP, arenaState.boss.speed * dt);
-          } else {
-            damagePlayer(25 * dt);
-          }
-        }
-
         for (let i = arenaState.pickups.length - 1; i >= 0; i--) {
           const pk = arenaState.pickups[i];
-          pk.mesh.rotation.y += 2.5 * dt;
-          if (pk.mesh.position.distanceTo(arenaState.playerPos) < 1.8) {
+          pk.mesh.rotation.y += 3 * dt;
+          if (pk.mesh.position.distanceTo(new THREE.Vector3(arenaState.playerPos.x, 0.7, arenaState.playerPos.z)) < 2.2) {
             playSfx('pickup');
-            if (pk.type === 'hp') arenaState.hp = Math.min(100, arenaState.hp + 25);
-            if (pk.type === 'shield') arenaState.shield = Math.min(100, arenaState.shield + 35);
-            if (pk.type === 'ammo') { arenaState.ammo[1] += 30; arenaState.ammo[2] += 5; }
+            arenaState.hp = Math.min(100, arenaState.hp + 20);
+            arenaState.shield = Math.min(100, arenaState.shield + 25);
+            arenaState.ammo[1] += 20;
+            arenaState.ammo[2] += 4;
             gScene.remove(pk.mesh);
             arenaState.pickups.splice(i, 1);
           }
@@ -2795,53 +3719,34 @@
 
         if (arenaState.enemies.length === 0 && !arenaState.boss) {
           arenaState.wave++;
-          showDwToast(`المرحلة ${arenaState.wave} بدأت`);
+          playSfx('pickup');
           spawnWaveEnemies(arenaState.wave);
         }
 
-        updateArenaHud();
-        drawMiniRadar();
-      }
-
-      if (gCam && gPlayer) {
-        const p = arenaState.playerPos;
-        const yaw = arenaState.playerYaw;
-        const back = new THREE.Vector3(Math.sin(yaw), 0, Math.cos(yaw));
-
-        if (arenaState.cameraMode === 0) {
-          gCam.position.copy(p).addScaledVector(back, 7.5).add(new THREE.Vector3(0, 4.4, 0));
-          gCam.lookAt(p.x - Math.sin(yaw) * 4, p.y + 1.4, p.z - Math.cos(yaw) * 4);
-        } else if (arenaState.cameraMode === 1) {
-          gCam.position.set(p.x, p.y + 1.65, p.z);
-          gCam.lookAt(p.x - Math.sin(yaw) * 10, p.y + 1.55, p.z - Math.cos(yaw) * 10);
-        } else if (arenaState.cameraMode === 2) {
-          gCam.position.set(p.x, 22, p.z + 8);
-          gCam.lookAt(p.x, 0, p.z);
-        } else {
-          const t = now * 0.0007;
-          gCam.position.set(p.x + Math.cos(t) * 10, 6.2, p.z + Math.sin(t) * 10);
-          gCam.lookAt(p.x, 1.3, p.z);
+        if (arenaState.hp <= 0) {
+          arenaState.running = false;
+          document.getElementById('arenaModalTitle').textContent = 'انتهت المعركة • GAME OVER';
+          document.getElementById('arenaPrimaryActionBtn').textContent = '🔄 العب مرة أخرى';
+          document.getElementById('arenaOverlayModal').classList.remove('hidden');
         }
+
+        updateArenaHud();
       }
 
       gRenderer.render(gScene, gCam);
     }
 
-    function damagePlayer(dmg) {
-      if (arenaState.shield > 0) arenaState.shield = Math.max(0, arenaState.shield - dmg * 1.4);
-      else arenaState.hp = Math.max(0, arenaState.hp - dmg);
-
-      if (arenaState.hp <= 0 && arenaState.running) {
-        arenaState.running = false;
-        arenaState.paused = true;
-        playSfx('boom');
-        document.getElementById('arenaModalTitle').textContent = 'انتهت المعركة';
-        document.getElementById('arenaModalDesc').textContent = `النقاط: ${arenaState.score} • القضاء: ${arenaState.kills} • المرحلة: ${arenaState.wave}`;
-        document.getElementById('arenaPrimaryActionBtn').textContent = '🔄 إعادة المحاولة';
-        document.getElementById('arenaOverlayModal').classList.remove('hidden');
+    function applyPlayerDamage(amount) {
+      if (arenaState.shield > 0) {
+        const absorb = Math.min(arenaState.shield, amount * 0.65);
+        arenaState.shield -= absorb;
+        arenaState.hp -= (amount - absorb);
+      } else {
+        arenaState.hp -= amount;
       }
     }
 
+    syncProfileHeaderBadges();
     renderCurrentView();
   </script>
 </body>
