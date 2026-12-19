@@ -3902,5 +3902,83 @@ box-shadow:0 0 15px #8b00ff;
 ">
 💻 البرمجة والذكاء الاصطناعي
 </a>
+  <style>
+#a22-welcome {
+  position: relative;
+  overflow: hidden;
+  background: #08000e;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  border: 2px solid #9333ea;
+  border-radius: 20px;
+  margin: 20px;
+  direction: rtl;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 0 25px #7e22ce;
+}
+
+#a22-welcome h2 {
+  font-size: clamp(24px, 5vw, 42px);
+  animation: a22-glow 2s infinite alternate;
+}
+
+@keyframes a22-glow {
+  from {
+    text-shadow: 0 0 8px #9333ea;
+  }
+  to {
+    text-shadow: 0 0 15px #c084fc,
+                 0 0 30px #7e22ce;
+  }
+}
+
+.a22-return {
+  display: inline-block;
+  background: linear-gradient(135deg,#9333ea,#160020);
+  color: white !important;
+  padding: 15px 30px;
+  border-radius: 15px;
+  border: 2px solid #c084fc;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 20px;
+  box-shadow: 0 0 20px #9333ea;
+  transition: 0.3s;
+}
+
+.a22-return:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #c084fc;
+}
+
+.a22-lightning {
+  font-size: 35px;
+  color: #c084fc;
+  animation: a22-pulse 1.5s infinite alternate;
+}
+
+@keyframes a22-pulse {
+  from { opacity: 0.4; }
+  to { opacity: 1; text-shadow: 0 0 25px #a855f7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #a22-welcome * { animation: none !important; }
+}
+</style>
+
+<section id="a22-welcome">
+  <div class="a22-lightning">⚡ A22 ⚡</div>
+
+  <h2>أهلا بيك في العالم الرقمي</h2>
+
+  <p>منصة العالم الرقمي</p>
+
+  <a class="a22-return"
+     href="https://abdelrhmansamirmohammed-debug.github.io/dagitalworld/">
+     ↩ الرجوع إلى العالم الرقمي
+  </a>
+</section>
 </body>
 </html>
