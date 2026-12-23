@@ -340,7 +340,7 @@
       <div class="mb-5 text-right space-y-2.5">
         <div>
           <label for="dwVisitorName" class="block text-[11px] text-purple-300/80 mb-1">اسم حسابك وبروفيلك الشخصي (يظهر في سجل الزوار والبروفيل)</label>
-          <input type="text" id="dwVisitorName" maxlength="24" autocomplete="nickname" placeholder="اكتب اسمك" class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-sm focus:outline-none focus:border-fuchsia-400">
+          <input type="text" id="dwVisitorName" maxlength="40" autocomplete="nickname" placeholder="اكتب اسمك الحقيقي (مثال: أحمد محمد)" class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 placeholder-purple-400/50 text-sm focus:outline-none focus:border-fuchsia-400">
           <div id="dwNameHint" class="min-h-[1rem] mt-1 text-[11px] font-bold text-fuchsia-300" role="status"></div>
         </div>
         <div class="flex items-center gap-2">
@@ -1401,6 +1401,51 @@
       ]
     };
 
+    // ===== التحقق من الاسم الحقيقي =====
+    function checkRealName(raw) {
+      const name = String(raw || '').replace(/\s+/g, ' ').trim();
+      if (!name) return 'اكتب اسمك أولًا للدخول إلى العالم الرقمي.';
+      if (/[0-9\u0660-\u0669\u06F0-\u06F9]/.test(name)) return 'غير مسموح بكتابة أرقام في الاسم.';
+      const arabic = /^[\u0621-\u063A\u0641-\u0652 ]+$/.test(name);
+      const latin = /^[A-Za-z ]+$/.test(name);
+      if (!arabic && !latin) return 'اكتب الاسم بحروف عربية فقط أو إنجليزية فقط، بدون رموز.';
+      const words = name.replace(/[\u064B-\u0652]/g, '').split(' ');
+      if (words.length < 2) return 'اكتب اسمك الحقيقي ثنائيًا على الأقل (اسمك واسم والدك).';
+      const fake = /(.)\1\1|asdf|qwer|zxcv|hjkl|شسيب|ضصثق|صثقف|ثقفغ|سيبل/i;
+      const testWords = ['تجربة', 'اختبار', 'مجهول', 'test', 'user', 'name'];
+      for (const w of words) {
+        if (w.length < 2 || new Set(w.toLowerCase()).size < 2 || fake.test(w) ||
+            testWords.includes(w.toLowerCase()) || (latin && !/[aeiouy]/i.test(w))) {
+          return 'هذا لا يبدو اسمًا حقيقيًا، اكتب اسمك الصحيح.';
+        }
+      }
+      return '';
+    }
+
+    // يمنع كتابة أو لصق الأرقام في خانات الاسم
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (el.id !== 'dwVisitorName' && el.id !== 'profDisplayName') return;
+      const clean = el.value.replace(/[0-9\u0660-\u0669\u06F0-\u06F9]/g, '');
+      if (clean === el.value) return;
+      el.value = clean;
+      if (el.id === 'dwVisitorName') document.getElementById('dwNameHint').textContent = 'غير مسموح بكتابة أرقام في الاسم.';
+      else showDwToast('غير مسموح بكتابة أرقام في الاسم.');
+    });
+
+    // ===== أغنية الدخول =====
+    function playEntrySong() {
+      if (document.getElementById('dwSongBox')) return;
+      const box = document.createElement('div');
+      box.id = 'dwSongBox';
+      box.style.cssText = 'position:fixed;top:72px;left:10px;z-index:90;width:220px;background:#120624;border:1px solid #7e22ce;border-radius:12px;overflow:hidden';
+      box.innerHTML = '<button type="button" style="display:block;width:100%;padding:6px;color:#f5d0fe;font-size:12px;font-weight:700;cursor:pointer">✖ إيقاف الأغنية</button>' +
+        '<iframe width="220" height="200" style="display:block;border:0" title="أغنية الدخول" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" ' +
+        'src="https://www.youtube.com/embed/tV7uSXWn6Ws?autoplay=1&loop=1&playlist=tV7uSXWn6Ws&playsinline=1"></iframe>';
+      box.querySelector('button').addEventListener('click', () => box.remove());
+      document.body.appendChild(box);
+    }
+
     function loadUserProfile() {
       try {
         const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
@@ -1666,7 +1711,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
               <div>
                 <label for="profDisplayName" class="block text-xs text-purple-200/80 mb-1">الاسم الظاهر</label>
-                <input type="text" id="profDisplayName" maxlength="32" value="${userProfile.displayName.replace(/"/g, '&quot;')}" class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 focus:outline-none focus:border-fuchsia-400">
+                <input type="text" id="profDisplayName" maxlength="40" value="${userProfile.displayName.replace(/"/g, '&quot;')}" class="w-full px-3.5 py-2.5 rounded-xl bg-black/75 border border-purple-700/70 text-purple-100 focus:outline-none focus:border-fuchsia-400">
               </div>
               <div>
                 <label for="profHandle" class="block text-xs text-purple-200/80 mb-1">المعرف (@handle)</label>
@@ -1948,13 +1993,14 @@
       if (profForm) {
         profForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const nameVal = (document.getElementById('profDisplayName')?.value || '').trim().slice(0, 32);
+          const nameVal = (document.getElementById('profDisplayName')?.value || '').trim().slice(0, 40);
           const handleVal = (document.getElementById('profHandle')?.value || '').trim().slice(0, 24);
           const badgeVal = (document.getElementById('profBadge')?.value || '').trim().slice(0, 40);
           const bioVal = (document.getElementById('profBio')?.value || '').trim().slice(0, 240);
 
-          if (!nameVal) {
-            showDwToast('الاسم الظاهر مطلوب');
+          const nameError = checkRealName(nameVal);
+          if (nameError) {
+            showDwToast(nameError);
             return;
           }
           userProfile.displayName = nameVal;
@@ -2427,9 +2473,10 @@
       });
 
       document.getElementById('enterWorldBtn').addEventListener('click', () => {
-        const cleanName = (nameEl.value || '').replace(/\s+/g, ' ').trim().slice(0, 24);
-        if (!cleanName) {
-          hintEl.textContent = 'اكتب اسمك أولًا للدخول إلى العالم الرقمي.';
+        const cleanName = (nameEl.value || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+        const nameError = checkRealName(cleanName);
+        if (nameError) {
+          hintEl.textContent = nameError;
           nameEl.focus();
           return;
         }
@@ -2450,6 +2497,7 @@
 
         stopHorrorEffects();
         overlay.classList.add('opacity-0', 'pointer-events-none');
+        playEntrySong();
         speakWelcome();
         refreshVisitors(rec);
         spawnLightningBolt(window.innerWidth * 0.5, window.innerHeight * 0.6);
